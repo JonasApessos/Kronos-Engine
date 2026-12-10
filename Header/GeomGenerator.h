@@ -16,40 +16,40 @@ using KronosPrim::uint32;
 //TODO add a equation translator to the generator with a custom number of vertex and generate geometry with it
 /** @class GeomGenerator
 *   @brief Geometry Generator handles the generation of geometry
-*   @details Generate geometry using vertices, 
+*   @details Generate geometry using vertices,
 *    the data generated can be parsed in a mesh class or combine it with other specialized classes in order to generate interesting shapes
 *   @todo add a equation translator to the generator with a custom number of vertex and generate geometry with it
 */
 class GeomGenerator
 {
 public:
-    uint32 iVertexNum = 8;
+    uint32 iVertNum = 8;
 
     GeomGenerator();
-    GeomGenerator(uint32 IniVertexNum, uint32 IniHorizontalSub, uint32 IniVerticalSub);
-    GeomGenerator(GeomGenerator const& InrGeomGenerator);
-    GeomGenerator(GeomGenerator&& InrGeomGenerator);
+    GeomGenerator(uint32 IN_iVertexNum, uint32 IN_iHorizontalSub, uint32 IN_iVerticalSub);
+    GeomGenerator(GeomGenerator const& IN_rGeomGen);
+    GeomGenerator(GeomGenerator&& IN_rGeomGen);
 
-    GeomGenerator operator=(GeomGenerator const& InrGeomGenerator);
-    GeomGenerator operator=(GeomGenerator&& InrGeomGenerator);
+    GeomGenerator operator=(GeomGenerator const& IN_rGeomGen);
+    GeomGenerator operator=(GeomGenerator&& IN_rGeomGen);
 
     ~GeomGenerator();
 
-    constexpr inline void SetVertexNum(uint32 IniVertexNum);
+    constexpr inline void SetVertexNum(uint32 IN_iVertexNum);
 
-    void SetVertexPosition(vec3 const& InrVector);
-    void SetVertexPosition(vector<vec3> const& InrVectorList);
+    void SetVertexPosition(vec3 const& IN_rVector);
+    void SetVertexPosition(vector<vec3> const& IN_rVectorList);
 
-    void TranslateEquation(string const& InrEquation);
+    void TranslateEquation(string const& IN_rEquation);
 
 protected:
     vec3 rLastPosition = vec3(0.0f);
 
-    vector<SVector> rVectorList;
+    vector<SVector> rVectList;
 
     void VertexLoop();
 private:
     void Init();
 };
 
-constexpr inline void GeomGenerator::SetVertexNum(uint32 IniVertexNum) { iVertexNum = IniVertexNum; }
+constexpr inline void GeomGenerator::SetVertexNum(uint32 IN_iVertexNum) { iVertNum = IN_iVertexNum; }

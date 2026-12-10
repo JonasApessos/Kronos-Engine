@@ -13,7 +13,7 @@ class GizmoBase : public Model
 {
 public:
     GizmoBase();
-    virtual void ConstructGizmo() = 0;
+    virtual void GenGizmo() = 0;
 
 protected:
 
@@ -25,7 +25,7 @@ private:
 class GizmoTranslate : public GizmoBase
 {
 public:
-    void ConstructGizmo() override;
+    void GenGizmo() override;
 
 protected:
 
@@ -36,7 +36,7 @@ private:
 class GizmoRotate : public GizmoBase
 {
 public:
-    void ConstructGizmo() override;
+    void GenGizmo() override;
 
 protected:
 
@@ -47,7 +47,7 @@ private:
 class GizmoScale : public GizmoBase
 {
 public:
-    void ConstructGizmo() override;
+    void GenGizmo() override;
 
 protected:
 
@@ -58,13 +58,13 @@ private:
 class GizmoTransform : public GizmoBase
 {
 public:
-    void ConstructGizmo() override;
+    void GenGizmo() override;
 
 protected:
 
-    void ConstructTranslate();
-    void ConstructRotate();
-    void ConstructScale();
+    void GenGizmoTranslate();
+    void GenGizmoRotate();
+    void GenGizmoScale();
 
 private:
 };

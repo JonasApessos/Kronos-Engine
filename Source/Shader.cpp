@@ -1,21 +1,21 @@
 #include "Shader.h"
 
 Shader::Shader(
-    char const* IncVertPath,
-    char const* IncFragPath) :
-    sVertPath(IncVertPath),
-    sFragPath(IncFragPath)
+    char const* IN_pVertPath,
+    char const* IN_pFragPath) :
+    sVertPath(IN_pVertPath),
+    sFragPath(IN_pFragPath)
 {
-    sShaderFile = IncVertPath;
+    sShaderFile = IN_pVertPath;
     string sVertCode, sFragCode;
 
     try
     {
-        rShaderFile.SetFullPath(IncVertPath);
+        rShaderFile.SetFullPath(IN_pVertPath);
 
         sVertCode = rShaderFile.Read();
 
-        rShaderFile.SetFullPath(IncFragPath);
+        rShaderFile.SetFullPath(IN_pFragPath);
 
         sFragCode = rShaderFile.Read();
     }
@@ -24,24 +24,24 @@ Shader::Shader(
         string sError = e.what();
         rLog.WriteAndDisplay(
             "ERROR::SHADER::FILE_NOT_SUCCESFULLY_READ - " + sError,
-            ELogSeverity::ELS_Error);
+            ELogSeverity::K_LOG_SEVERITY_ERROR);
     }
 
-    char const* cVertShaderCode = sVertCode.c_str();
-    char const* cFragShaderCode = sFragCode.c_str();
+    char const* pVertShaderCode = sVertCode.c_str();
+    char const* pFragShaderCode = sFragCode.c_str();
 
     uint32 iVertShaderRef, iFragShaderRef;
-    
-    
+
+
     CompileShader(
         iVertShaderRef,
-        cVertShaderCode,
-        EShaderCompilationType::ESCT_Vertex);
+        pVertShaderCode,
+        EShaderCompilationType::K_SHADER_COMP_TYPE_VERTEX);
 
     CompileShader(
         iFragShaderRef,
-        cFragShaderCode,
-        EShaderCompilationType::ESCT_Fragment);
+        pFragShaderCode,
+        EShaderCompilationType::K_SHADER_COMP_TYPE_FRAGMENT);
 
     CreateShaderProg(iVertShaderRef, iFragShaderRef);
 }
@@ -55,83 +55,83 @@ Shader::~Shader()
 }
 
 void Shader::CompileShader(
-    uint32& IniShaderID,
-    char const* IncShaderCode,
-    EShaderCompilationType IneShaderType)
+    uint32& IN_iShaderID,
+    char const* IN_pShaderCode,
+    EShaderCompilationType IN_eShaderType)
 {
     int32 iSuccess;
     char cInfoLog[512];
 
-    switch (IneShaderType)
+    switch (IN_eShaderType)
     {
-        case EShaderCompilationType::ESCT_Vertex:
-            IniShaderID = glCreateShader(GL_VERTEX_SHADER);
+        case EShaderCompilationType::K_SHADER_COMP_TYPE_VERTEX:
+            IN_iShaderID = glCreateShader(GL_VERTEX_SHADER);
             break;
 
-        case EShaderCompilationType::ESCT_Fragment:
-            IniShaderID = glCreateShader(GL_FRAGMENT_SHADER);
+        case EShaderCompilationType::K_SHADER_COMP_TYPE_FRAGMENT:
+            IN_iShaderID = glCreateShader(GL_FRAGMENT_SHADER);
             break;
-        
+
         //TODO: Geometry shader creation
-        case EShaderCompilationType::ESCT_Geometry:
+        case EShaderCompilationType::K_SHADER_COMP_TYPE_GEOMETRY:
             rLog.WriteAndDisplay("Geometry shader creation not supported yet");
             break;
 
         //TODO: Mesh shader creation
-        case EShaderCompilationType::ESCT_Mesh:
+        case EShaderCompilationType::K_SHADER_COMP_TYPE_MESH:
             rLog.WriteAndDisplay("Mesh shader creation not supported yet");
             break;
-        
+
         //TODO: Raytracing shader creation
-        case EShaderCompilationType::ESCT_Raytracing:
+        case EShaderCompilationType::K_SHADER_COMP_TYPE_RAYTRACING:
             rLog.WriteAndDisplay("RayTracing shader creation not supported yet");
             break;
-        
+
         //TODO: Tesselation shader creation
-        case EShaderCompilationType::ESCT_Tessellation:
+        case EShaderCompilationType::K_SHADER_COMP_TYPE_TESSELLATION:
             rLog.WriteAndDisplay("Tessellation shader creation not supported yet");
             break;
-        
+
         //TODO: Compute shader creation
-        case EShaderCompilationType::ESCT_Compute:
+        case EShaderCompilationType::K_SHADER_COMP_TYPE_COMPUTE:
             rLog.WriteAndDisplay("Compute shader creation not supported yet");
             break;
     }
-    
+
     glShaderSource(
-        IniShaderID,
+        IN_iShaderID,
         1,
-        &IncShaderCode,
+        &IN_pShaderCode,
         nullptr);
 
-    glCompileShader(IniShaderID);
+    glCompileShader(IN_iShaderID);
 
     glGetShaderiv(
-        IniShaderID,
+        IN_iShaderID,
         GL_COMPILE_STATUS,
         &iSuccess);
 
     if (!iSuccess)
     {
-        glGetShaderInfoLog(IniShaderID, 512, nullptr, cInfoLog);
+        glGetShaderInfoLog(IN_iShaderID, 512, nullptr, cInfoLog);
 
         string sInfoLog = cInfoLog;
 
         rLog.WriteAndDisplay("FILE::" + sShaderFile);
         rLog.WriteAndDisplay(
             "ERROR::SHADER::VERTEX::COMPILATION_FAILED: " + sInfoLog,
-            ELogSeverity::ELS_Error);
+            ELogSeverity::K_LOG_SEVERITY_ERROR);
     }
 }
 
-void Shader::CreateShaderProg(uint32& IniVertShaderID, uint32& IniFragShaderID)
+void Shader::CreateShaderProg(uint32& IN_iVertShaderID, uint32& IN_iFragShaderID)
 {
     GLint iSuccess;
     char cInfoLog[512];
 
     iShaderProgID = glCreateProgram();
-    glAttachShader(iShaderProgID, IniVertShaderID);
-    glAttachShader(iShaderProgID, IniFragShaderID);
+    glAttachShader(iShaderProgID, IN_iVertShaderID);
+    glAttachShader(iShaderProgID, IN_iFragShaderID);
     glLinkProgram(iShaderProgID);
 
     glGetProgramiv(
@@ -147,9 +147,9 @@ void Shader::CreateShaderProg(uint32& IniVertShaderID, uint32& IniFragShaderID)
 
         rLog.WriteAndDisplay(
             "ERROR:SHADER::PROGRAM::LINKING_FAILED: " + sInfoLog,
-            ELogSeverity::ELS_Error);
+            ELogSeverity::K_LOG_SEVERITY_ERROR);
     }
 
-    glDeleteShader(IniVertShaderID);
-    glDeleteShader(IniFragShaderID);
+    glDeleteShader(IN_iVertShaderID);
+    glDeleteShader(IN_iFragShaderID);
 }

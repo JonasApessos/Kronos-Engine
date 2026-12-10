@@ -32,11 +32,11 @@ struct SShapePrimBase
     *
     *   @var float fRadius
 	*	@brief Radius of object (can be used for scaling ex. Cube).
-    * 
+    *
     *   @var float fHeight
 	*	@brief Height of Shape (Can be used to non-uniform scale for height).
     *
-    *   @var vector<SVector> rVertices
+    *   @var vector<SVector> rVert
 	*	@brief Height of Shape (Can be used to non-uniform scale for height).
     *
     *   @var vector<uint32> rIndices
@@ -44,50 +44,50 @@ struct SShapePrimBase
     *
     *   @var Model rModel
 	*	@brief Model object that will encapsulate the mesh data.
-    *   
+    *
     *   @fn SetResW
     *   @brief Set width resolution of shape, if used by shape.
-    * 
+    *
     *   @fn SetResH
     *   @brief Set height resolution of shape, if used by shape.
-    * 
+    *
     *   @fn SetRes
     *   @brief Set resolution of shape, if used by shape.
-    * 
+    *
     *   @fn SetRadius
     *   @brief Set radius of shape, if used by shape.
-    * 
+    *
     *   @fn SetHeight
     *   @brief Set Height of shape, if used by shape.
-    * 
+    *
     *   @fn GetResW
     *   @brief get width resolution of shape, if used by shape.
-    * 
+    *
     *   @fn GetResH
     *   @brief get height resolution of shape, if used by shape.
-    * 
+    *
     *   @fn GetRadius
     *   @brief get radius of shape, if used by shape.
-    * 
+    *
     *   @fn GetHeight
     *   @brief get Height of shape, if used by shape.
-    * 
+    *
     *   @fn GetModel
     *   @brief get model with the generated mesh.
-    * 
+    *
     *   @fn Translate
     *   @brief Translate shape.
-    * 
+    *
     *   @fn Rotate
     *   @brief Rotate shape.
-    * 
+    *
     *   @fn Scale
     *   @brief Translate shape.
-    * 
-    *   @fn GenerateVertexData
+    *
+    *   @fn GenVertexData
     *   @brief overridable function to generate specific shape.
-    * 
-    *   @fn GenerateIndicesData
+    *
+    *   @fn GenIndicesData
     *   @brief overridable function to generate specific Indices of shape.
     * */
 
@@ -101,7 +101,7 @@ struct SShapePrimBase
     float fHeight = 1.0f;
 
     //Vertices for the primitive
-    vector<SVector> rVertices;
+    vector<SVector> rVert;
 
     //Indices for drawing order of primitives
     vector<uint32> rIndices;
@@ -112,16 +112,16 @@ struct SShapePrimBase
     Log rLog;
 
     //Set width resolution of shape, if used by shape
-    inline void SetResW(uint32 IniResW) noexcept;
+    inline void SetResW(uint32 IN_iResW) noexcept;
     //Set height resolution of shape, if used by shape
-    inline void SetResH(uint32 IniResH) noexcept;
+    inline void SetResH(uint32 IN_iResH) noexcept;
     //Set resolution of shape, if used by shape
-    inline void SetRes(uint32 IniResW, uint32 IniResH) noexcept;
+    inline void SetRes(uint32 IN_iResW, uint32 IN_iResH) noexcept;
 
     //Set the Radius of the shape
-    inline void SetRadius(float InfRadius) noexcept;
+    inline void SetRadius(float IN_fRadius) noexcept;
     //Set Height if shape
-    inline void SetHeight(float InfHeight) noexcept;
+    inline void SetHeight(float IN_fHeight) noexcept;
 
     //Get width resolution of shape
     inline uint32 GetResW() const noexcept;
@@ -140,24 +140,24 @@ struct SShapePrimBase
     virtual inline Model GetModel() const;
 
     //Translate shape.
-    virtual inline void Translate(vec3 const& InrTranslate);
+    virtual inline void Translate(vec3 const& IN_rTranslate);
     //Rotate shape.
-    virtual inline void Rotate(float fDegrees, vec3 const& InrRotate);
+    virtual inline void Rotate(float IN_fDegrees, vec3 const& IN_rRot);
     //Scale
-    virtual inline void Scale(vec3 const& InrScale);
+    virtual inline void Scale(vec3 const& IN_rScale);
 
     //Overridable function to generate specific shape.
-    virtual void GenerateVertexData() = 0;
+    virtual void GenVertexData() = 0;
     //Overridable function to generate specific Indices of shape.
-    virtual void GenerateIndicesData() = 0;
+    virtual void GenIndicesData() = 0;
 };
 
-inline void SShapePrimBase::SetResW(uint32 IniResW) noexcept { iResW = IniResW; }
-inline void SShapePrimBase::SetResH(uint32 IniResH) noexcept { iResH = IniResH; }
-inline void SShapePrimBase::SetRes(uint32 IniResW, uint32 IniResH) noexcept { iResW = IniResW; iResH = IniResH; }
+inline void SShapePrimBase::SetResW(uint32 IN_iResW) noexcept { iResW = IN_iResW; }
+inline void SShapePrimBase::SetResH(uint32 IN_iResH) noexcept { iResH = IN_iResH; }
+inline void SShapePrimBase::SetRes(uint32 IN_iResW, uint32 IN_iResH) noexcept { iResW = IN_iResW; iResH = IN_iResH; }
 
-inline void SShapePrimBase::SetRadius(float InfRadius) noexcept { fRadius = InfRadius; }
-inline void SShapePrimBase::SetHeight(float InfHeight) noexcept { fHeight = InfHeight; }
+inline void SShapePrimBase::SetRadius(float IN_fRadius) noexcept { fRadius = IN_fRadius; }
+inline void SShapePrimBase::SetHeight(float IN_fHeight) noexcept { fHeight = IN_fHeight; }
 
 inline uint32 SShapePrimBase::GetResW() const noexcept { return iResW; }
 inline uint32 SShapePrimBase::GetResH() const noexcept { return iResH; }
@@ -165,19 +165,19 @@ inline uint32 SShapePrimBase::GetResH() const noexcept { return iResH; }
 inline float SShapePrimBase::GetRadius() const noexcept { return fRadius; }
 inline float SShapePrimBase::GetHeight() const noexcept { return fHeight; }
 
-inline void SShapePrimBase::Translate(vec3 const& InrTranslate) { rModel.Translate(InrTranslate); }
-inline void SShapePrimBase::Rotate(float fDegrees, vec3 const& InrRotate) { rModel.Rotate(fDegrees, InrRotate); }
-inline void SShapePrimBase::Scale(vec3 const& InrScale) { rModel.Scale(InrScale); }
+inline void SShapePrimBase::Translate(vec3 const& IN_rTranslate) { rModel.Translate(IN_rTranslate); }
+inline void SShapePrimBase::Rotate(float IN_fDegrees, vec3 const& IN_rRot) { rModel.Rotate(IN_fDegrees, IN_rRot); }
+inline void SShapePrimBase::Scale(vec3 const& IN_rScale) { rModel.Scale(IN_rScale); }
 
 inline Model SShapePrimBase::GetModel() const { return rModel; }
-inline Mesh SShapePrimBase::GetMesh() 
-{ 
+inline Mesh SShapePrimBase::GetMesh()
+{
     if (!rModel.GetMeshList().empty())
     {
-        return rModel.GetMeshList()[0]; 
+        return rModel.GetMeshList()[0];
     }
-    
-    return Mesh(rVertices, rIndices);
+
+    return Mesh(rVert, rIndices);
 }
 
 /** @struct SShapePrimLine
@@ -186,42 +186,42 @@ inline Mesh SShapePrimBase::GetMesh()
 */
 struct SShapePrimLine : SShapePrimBase
 {
-    SShapePrimLine() { LineConstruction(); }
+    SShapePrimLine() { GenLine(); }
 
-    SShapePrimLine(float InfRadius) 
-    { 
-        SetRadius(InfRadius);
+    SShapePrimLine(float IN_fRadius)
+    {
+        SetRadius(IN_fRadius);
 
-        LineConstruction(); 
+        GenLine();
     }
 
-    void LineConstruction()
+    void GenLine()
     {
         rLog.SetLogName("LogLinePrimGenerator");
 
         rLog.WriteAndDisplay("Generating Line...");
 
-        GenerateVertexData();
-        GenerateIndicesData();
+        GenVertexData();
+        GenIndicesData();
 
-        Mesh rMesh = Mesh(rVertices, rIndices);
+        Mesh rMesh = Mesh(rVert, rIndices);
 
-        rMesh.SetDrawMode(EGLDrawMode::EGLDM_LineStrip);
+        rMesh.SetDrawMode(EDrawMode::K_DRAW_MODE_LINE_STRIP);
 
         rModel.AddMesh(rMesh);
 
         rLog.WriteAndDisplay("Generating Done...");
     }
 
-    void GenerateVertexData() override
+    void GenVertexData() override
     {
-        rVertices = {
+        rVert = {
             SVector(vec3(0.0f, 0.0f, 0.0f), vec3(0.0f, 1.0f, 0.0f), vec2(0.0f, 0.0f)),
             SVector(vec3(1.0f, 0.0f, 0.0f * fRadius), vec3(0.0f, 1.0f, 0.0f), vec2(0.0f, 1.0f))
         };
     }
 
-    void GenerateIndicesData() override
+    void GenIndicesData() override
     {
         rIndices = {
             0,1
@@ -235,71 +235,71 @@ struct SShapePrimLine : SShapePrimBase
 */
 struct SShapePrimCircle : SShapePrimBase
 {
-    SShapePrimCircle() { CyrcleConstruction(); }
+    SShapePrimCircle() { GenCircle(); }
 
-    SShapePrimCircle(uint32 IniResW, float InfRadius) 
-    { 
-        SetResW(IniResW);
-        SetRadius(InfRadius);
+    SShapePrimCircle(uint32 IN_iResW, float IN_fRadius)
+    {
+        SetResW(IN_iResW);
+        SetRadius(IN_fRadius);
 
-        CyrcleConstruction(); 
+        GenCircle();
     }
 
-    void CyrcleConstruction()
+    void GenCircle()
     {
         rLog.SetLogName("LogCirclePrimGenerator");
 
         rLog.WriteAndDisplay("Generating Cyrcle...");
 
-        GenerateVertexData();
-        GenerateIndicesData();
+        GenVertexData();
+        GenIndicesData();
 
-        Mesh rMesh = Mesh(rVertices, rIndices);
+        Mesh rMesh = Mesh(rVert, rIndices);
 
-        rMesh.SetDrawMode(EGLDrawMode::EGLDM_LineLoop);
+        rMesh.SetDrawMode(EDrawMode::K_DRAW_MODE_LINE_LOOP);
 
         rModel.AddMesh(rMesh);
 
         rLog.WriteAndDisplay("Generating Done...");
     }
 
-    void GenerateVertexData() override
+    void GenVertexData() override
     {
-        uint32 iLoopW = 0;
+        uint32 iWidthIndex = 0;
 
-        float fSinDistanceRadius = 0.f, fCosDistanceRadius = 0.f;
+        float fSinRadius = 0.f, fCosRadius = 0.f;
 
-        const float fRadByDiv = TWO_PI_F/static_cast<float>(iResW);
+        const float fRadDiv = TWO_PI_F/static_cast<float>(iResW);
 
-        rVertices.reserve(iResW);
+        rVert.reserve(iResW);
 
-        while(iLoopW < iResW)
+        while(iWidthIndex < iResW)
         {
-            fSinDistanceRadius = sinf(fRadByDiv * static_cast<float>(iLoopW + 1)) * fRadius;
-            fCosDistanceRadius = cosf(fRadByDiv * static_cast<float>(iLoopW + 1)) * fRadius;
+            fSinRadius = sinf(fRadDiv * static_cast<float>(iWidthIndex + 1)) * fRadius;
+            fCosRadius = cosf(fRadDiv * static_cast<float>(iWidthIndex + 1)) * fRadius;
 
             //Bottom
-            rVertices.emplace_back(
+            rVert.emplace_back(
                 SVector(
-                    vec3(fSinDistanceRadius, 0.0f, fCosDistanceRadius),
+                    vec3(fSinRadius, 0.0f, fCosRadius),
                     vec3(0.0f),
                     vec2(0.0f)));
 
-            ++iLoopW;
+            ++iWidthIndex;
         }
     }
 
-    void GenerateIndicesData() override
+    void GenIndicesData() override
     {
-        uint32 iLoopW = 0;
+        uint32 iWidthIndex = 0;
 
         rIndices.reserve(iResW);
 
-        while(iLoopW < iResW)
+        while(iWidthIndex < iResW)
         {
-            rIndices.emplace_back(iLoopW);                
+            rIndices.emplace_back(iWidthIndex);
 
-            ++iLoopW;
+            ++iWidthIndex;
         }
     }
 };
@@ -310,36 +310,36 @@ struct SShapePrimCircle : SShapePrimBase
 */
 struct SShapePrimPlane : SShapePrimBase
 {
-    SShapePrimPlane() { PlaneConstruction(); }
+    SShapePrimPlane() { GenPlane(); }
 
-    SShapePrimPlane(float InfRadius) 
-    { 
-        SetRadius(InfRadius);
+    SShapePrimPlane(float IN_fRadius)
+    {
+        SetRadius(IN_fRadius);
 
-        PlaneConstruction(); 
+        GenPlane();
     }
 
-    void PlaneConstruction()
+    void GenPlane()
     {
         rLog.SetLogName("LogPlanePrimGenerator");
 
         rLog.WriteAndDisplay("Generating Plane...");
 
-        GenerateVertexData();
-        GenerateIndicesData();
+        GenVertexData();
+        GenIndicesData();
 
-        Mesh rMesh = Mesh(rVertices, rIndices);
+        Mesh rMesh = Mesh(rVert, rIndices);
 
-        rMesh.SetDrawMode(EGLDrawMode::EGLDM_TriangleStrip);
+        rMesh.SetDrawMode(EDrawMode::K_DRAW_MODE_TRIANGLE_STRIP);
 
         rModel.AddMesh(rMesh);
 
         rLog.WriteAndDisplay("Generating Done...");
     }
 
-    void GenerateVertexData() override
+    void GenVertexData() override
     {
-        rVertices = {
+        rVert = {
             SVector(vec3(0.0f, 0.0f, 0.0f), vec3(0.0f, 1.0f, 0.0f), vec2(0.0f, 0.0f)),
             SVector(vec3(0.0f, 0.0f, 1.0f * fRadius), vec3(0.0f, 1.0f, 0.0f), vec2(0.0f, 1.0f)),
             SVector(vec3(1.0f * fRadius, 0.0f, 0.0f), vec3(0.0f, 1.0f, 0.0f), vec2(1.0f, 0.0f)),
@@ -347,7 +347,7 @@ struct SShapePrimPlane : SShapePrimBase
         };
     }
 
-    void GenerateIndicesData() override
+    void GenIndicesData() override
     {
         rIndices = {
             0,1,2,3
@@ -362,37 +362,37 @@ struct SShapePrimPlane : SShapePrimBase
 */
 struct SShapePrimCube : SShapePrimBase
 {
-    SShapePrimCube() { BoxConstruction(); }
+    SShapePrimCube() { GenBox(); }
 
-    SShapePrimCube(float InfRadius, float InfHeight)
-    { 
-        SetRadius(InfRadius);
-        SetHeight(InfHeight);
+    SShapePrimCube(float IN_fRadius, float IN_fHeight)
+    {
+        SetRadius(IN_fRadius);
+        SetHeight(IN_fHeight);
 
-        BoxConstruction();
+        GenBox();
     }
 
-    void BoxConstruction()
+    void GenBox()
     {
         rLog.SetLogName("LogCubePrimGenerator");
 
         rLog.WriteAndDisplay("Generating Cube...");
 
-        GenerateVertexData();
-        GenerateIndicesData();
+        GenVertexData();
+        GenIndicesData();
 
-        Mesh rMesh = Mesh(rVertices, rIndices);
+        Mesh rMesh = Mesh(rVert, rIndices);
 
-        rMesh.SetDrawMode(EGLDrawMode::EGLDM_TriangleStrip);
+        rMesh.SetDrawMode(EDrawMode::K_DRAW_MODE_TRIANGLE_STRIP);
 
         rModel.AddMesh(rMesh);
 
         rLog.WriteAndDisplay("Generating Done...");
     }
 
-    void GenerateVertexData() override
+    void GenVertexData() override
     {
-        rVertices = {
+        rVert = {
             SVector(vec3(0.0f, 0.0f, 0.0f), vec3(-1.0f, -1.0f, 1.0f), vec2(0.0f, 0.0f)),
             SVector(vec3(0.0f, fHeight, 0.0f), vec3(-1.0f, 1.0f, 1.0f), vec2(1.0f, 0.0f)),
             SVector(vec3(fRadius, 0.0f, 0.0f), vec3(1.0f, -1.0f, 1.0f), vec2(0.0f, 1.0f)),
@@ -404,7 +404,7 @@ struct SShapePrimCube : SShapePrimBase
         };
     }
 
-    void GenerateIndicesData() override
+    void GenIndicesData() override
     {
         rIndices = {
             1,7,3,5,
@@ -416,9 +416,9 @@ struct SShapePrimCube : SShapePrimBase
         };
     }
 
-    static void GenerateIndicesData2(vector<uint32>* OutIndicesData)
+    static void GenIndicesData2(vector<uint32>* OUT_pIndicesData)
     {
-        *OutIndicesData = {
+        *OUT_pIndicesData = {
             1,7,3,5,
             5,4,3,2,
             3,2,1,0,
@@ -436,19 +436,19 @@ struct SShapePrimCube : SShapePrimBase
 */
 struct SShapePrimSphere : SShapePrimBase
 {
-    SShapePrimSphere() { SetRes(32, 16); SphereConsruction(); }
+    SShapePrimSphere() { SetRes(32, 16); GenSphere(); }
 
-    SShapePrimSphere(uint32 IniResW, uint32 IniResH, float InfRadius, float InfHeight)
+    SShapePrimSphere(uint32 IN_iResW, uint32 IN_iResH, float IN_fRadius, float IN_fHeight)
     {
-        SetRes(IniResW, IniResH);
+        SetRes(IN_iResW, IN_iResH);
 
-        SetRadius(InfRadius);
-        SetHeight(InfHeight);
+        SetRadius(IN_fRadius);
+        SetHeight(IN_fHeight);
 
-        SphereConsruction(); 
+        GenSphere();
     }
 
-    void SphereConsruction()
+    void GenSphere()
     {
         rLog.SetLogName("LogSpherePrimGenerator");
 
@@ -460,80 +460,80 @@ struct SShapePrimSphere : SShapePrimBase
 
         rLog.WriteAndDisplay("Generating Sphere...");
 
-        GenerateVertexData();
-        GenerateIndicesData();
+        GenVertexData();
+        GenIndicesData();
 
-        rModel.AddMesh(Mesh(rVertices, rIndices));
+        rModel.AddMesh(Mesh(rVert, rIndices));
 
         rLog.WriteAndDisplay("Generating Done...");
     }
 
-    void GenerateVertexData() override
+    void GenVertexData() override
     {
-        uint32 iLoopW = 0, iLoopH = 1;
+        uint32 iWidthIndex = 0, iLoopH = 1;
 
         //reserve before operation to avoid memory reservetion with every new element
-        rVertices.reserve(GetResW() * (GetResH()-1) + 2);
+        rVert.reserve(GetResW() * (GetResH()-1) + 2);
 
         const float fFullRad = TWO_PI_F/static_cast<float>(iResW);
         const float fHalfRad = PI_F/static_cast<float>(iResH);
         const float fQuarterRad = HALF_PI_F/static_cast<float>(iResH);
 
-        float fSinDistanceRadius = 0.0f, fCosDistanceRadius = 0.0f, fCurbe = 0.0f;
+        float fSinRadius = 0.0f, fCosRadius = 0.0f, fCurbe = 0.0f;
 
-        rVertices.emplace_back(SVector(vec3(0.0f, 0.0f, 0.0f), vec3(0.0f), vec2(0.0f)));
+        rVert.emplace_back(SVector(vec3(0.0f, 0.0f, 0.0f), vec3(0.0f), vec2(0.0f)));
 
-        while(iLoopW < iResW)
+        while(iWidthIndex < iResW)
         {
-            fSinDistanceRadius = sinf(fFullRad * static_cast<float>(iLoopW));
-            fCosDistanceRadius = cosf(fFullRad * static_cast<float>(iLoopW));
+            fSinRadius = sinf(fFullRad * static_cast<float>(iWidthIndex));
+            fCosRadius = cosf(fFullRad * static_cast<float>(iWidthIndex));
 
             while(iLoopH + 1 < iResH + 1)
             {
                 fCurbe = sinf(fHalfRad * static_cast<float>(iLoopH));
 
-                rVertices.emplace_back(
+                rVert.emplace_back(
                     SVector(
-                    vec3(fCosDistanceRadius * fCurbe * fRadius,
+                    vec3(fCosRadius * fCurbe * fRadius,
                     SquarePow(sinf(fQuarterRad * static_cast<float>(iLoopH))) * fRadius * fHeight * 2.f,
-                    fSinDistanceRadius * fCurbe * fRadius),
+                    fSinRadius * fCurbe * fRadius),
                     vec3(0.0f),
                     vec2(0.0f)));
 
                 ++iLoopH;
             }
 
-            ++iLoopW;
+            ++iWidthIndex;
 
             iLoopH = 1;
         }
 
-        rVertices.emplace_back(SVector(vec3(0.0f, fRadius*fHeight*2.f, 0.0f), vec3(0.0f), vec2(0.0f)));
+        rVert.emplace_back(SVector(vec3(0.0f, fRadius*fHeight*2.f, 0.0f), vec3(0.0f), vec2(0.0f)));
 
-        assert("Number of generated vertices does not correspond what was reserved" && !((GetResW() * (GetResH()-1) + 2) != rVertices.size()));
+        assert("Number of generated vertices does not correspond what was reserved" && !((GetResW() * (GetResH()-1) + 2) != rVert.size()));
 
     }
 
-    void GenerateIndicesData() override
+    void GenIndicesData() override
     {
-        uint32 iLoopW = 0;
+        uint32 iWidthIndex = 0;
         uint32 iLoopH = 0;
 
         uint32 iCurIndice = 1;
 
-        const uint32 iVertexNum = static_cast<uint32>(rVertices.size());
-        
+        const uint32 iVertNum = static_cast<uint32>(rVert.size());
+
         //reserve before operation to avoid memory reservetion with every new element
         rIndices.reserve((GetResW() * (GetResH()-1))*6);
 
         //Loop throught the width of the sphere
-        while(iLoopW < iResW - 1)
+        while(iWidthIndex < iResW - 1)
         {
-            
+
             //Bottom fan Indices
             rIndices.emplace_back(0);
-            rIndices.emplace_back(1 + (iLoopW * (iResH-1)));
-            rIndices.emplace_back(1 + ((iLoopW + 1) * (iResH-1)));
+            rIndices.emplace_back(1 + (iWidthIndex * (iResH-1)));
+            rIndices.emplace_back(1 + ((iWidthIndex + 1) * (iResH-1)));
 
             //Loop throught the height of the sphere at the specific point of the width
             while(iLoopH < iResH - 2)
@@ -549,46 +549,46 @@ struct SShapePrimSphere : SShapePrimBase
 
                 ++iLoopH;
                 ++iCurIndice;
-            }            
+            }
 
             //Top fan Indices
-            rIndices.emplace_back(iVertexNum-1);
-            rIndices.emplace_back(iVertexNum - 2 - (iResH-1) * iLoopW);
-            rIndices.emplace_back(iVertexNum - 2 - (iResH-1) * (iLoopW+1));
+            rIndices.emplace_back(iVertNum-1);
+            rIndices.emplace_back(iVertNum - 2 - (iResH-1) * iWidthIndex);
+            rIndices.emplace_back(iVertNum - 2 - (iResH-1) * (iWidthIndex+1));
 
             iLoopH = 0;
 
-            ++iLoopW;
+            ++iWidthIndex;
 
-            iCurIndice = 1 + iLoopW * (iResH-1);
+            iCurIndice = 1 + iWidthIndex * (iResH-1);
         }
 
         //Looping around heigth indices
-        iLoopW = 0;
+        iWidthIndex = 0;
         iCurIndice = 1 + (iResH-1) * (iResW-1);
 
-        while(iLoopW < iResH-2)
+        while(iWidthIndex < iResH-2)
         {
             rIndices.emplace_back(iCurIndice);
             rIndices.emplace_back(iCurIndice + 1);
-            rIndices.emplace_back(1 + 1 * (iLoopW+1));
-            rIndices.emplace_back(1 + 1 * (iLoopW+1));
-            rIndices.emplace_back((iLoopW+1));
+            rIndices.emplace_back(1 + 1 * (iWidthIndex+1));
+            rIndices.emplace_back(1 + 1 * (iWidthIndex+1));
+            rIndices.emplace_back((iWidthIndex+1));
             rIndices.emplace_back(iCurIndice);
-            
-            ++iLoopW;
+
+            ++iWidthIndex;
             ++iCurIndice;
         }
 
-        //Looping around bottom fan indices 
+        //Looping around bottom fan indices
         rIndices.emplace_back(0);
         rIndices.emplace_back(1 + (iResW-1)*(iResH-1));
         rIndices.emplace_back(1);
-        
+
         //Looping around Top fan indices
-        rIndices.emplace_back(iVertexNum-1);
+        rIndices.emplace_back(iVertNum-1);
         rIndices.emplace_back(iResH-1);
-        rIndices.emplace_back(iVertexNum-2);
+        rIndices.emplace_back(iVertNum-2);
 
         assert("Number of generated indices does not correspond what was reserved" && !(((GetResW() * (GetResH()-1))*6) != rIndices.size()));
     }
@@ -601,88 +601,88 @@ struct SShapePrimSphere : SShapePrimBase
 */
 struct SShapePrimCone : SShapePrimBase
 {
-    SShapePrimCone() { ConeConstruction(); }
+    SShapePrimCone() { GenCone(); }
 
-    SShapePrimCone(uint32 IniResW, float InfRadius, float InfHeight) 
-    { 
-        SetResW(IniResW);
+    SShapePrimCone(uint32 IN_iResW, float IN_fRadius, float IN_fHeight)
+    {
+        SetResW(IN_iResW);
 
-        SetRadius(InfRadius);
-        SetHeight(InfHeight);
+        SetRadius(IN_fRadius);
+        SetHeight(IN_fHeight);
 
-        ConeConstruction();
+        GenCone();
     }
 
-    void ConeConstruction()
+    void GenCone()
     {
         if(iResW < 3)
             iResW = 3;
 
         rLog.WriteAndDisplay("Generating Cone...");
 
-        GenerateVertexData();
-        GenerateIndicesData();
+        GenVertexData();
+        GenIndicesData();
 
-        rModel.AddMesh(Mesh(rVertices, rIndices));
+        rModel.AddMesh(Mesh(rVert, rIndices));
 
         rLog.WriteAndDisplay("Generating Done...");
     }
 
-    void GenerateVertexData() override
+    void GenVertexData() override
     {
-        uint32 iLoopW = 0;
+        uint32 iWidthIndex = 0;
 
-        const float fRadByDiv = TWO_PI_F/static_cast<float>(iResW);
+        const float fRadDiv = TWO_PI_F/static_cast<float>(iResW);
 
-        float fSinDistanceRadius = 0.0f, fCosDistanceRadius = 0.0f;
+        float fSinRadius = 0.0f, fCosRadius = 0.0f;
 
         //reserve before operation to avoid memory reservetion with every new element
-        rVertices.reserve(iResW + 2);
+        rVert.reserve(iResW + 2);
 
-        rVertices.emplace_back(SVector(vec3(0.0f, 0.0f, 0.0f), vec3(0.0f), vec2(0.0f)));
+        rVert.emplace_back(SVector(vec3(0.0f, 0.0f, 0.0f), vec3(0.0f), vec2(0.0f)));
 
-        while(iLoopW < iResW)
+        while(iWidthIndex < iResW)
         {
-            fSinDistanceRadius = sinf(fRadByDiv * static_cast<float>(iLoopW + 1)) * fRadius;
-            fCosDistanceRadius = cosf(fRadByDiv * static_cast<float>(iLoopW + 1)) * fRadius;
+            fSinRadius = sinf(fRadDiv * static_cast<float>(iWidthIndex + 1)) * fRadius;
+            fCosRadius = cosf(fRadDiv * static_cast<float>(iWidthIndex + 1)) * fRadius;
 
             //Bottom
-            rVertices.emplace_back(
+            rVert.emplace_back(
                 SVector(
-                    vec3(fSinDistanceRadius, 0.0f, fCosDistanceRadius),
+                    vec3(fSinRadius, 0.0f, fCosRadius),
                     vec3(0.0f),
                     vec2(0.0f)));
 
-            ++iLoopW;
+            ++iWidthIndex;
         }
 
-        rVertices.emplace_back(
+        rVert.emplace_back(
             SVector(vec3(0.0f, fHeight, 0.0f), vec3(0.0f), vec2(0.0f)));
-        
-        assert("Number of generated vertices does not correspond what was reserved" && !((iResW + 2) != rVertices.size()));
+
+        assert("Number of generated vertices does not correspond what was reserved" && !((iResW + 2) != rVert.size()));
 
     }
 
-    void GenerateIndicesData() override
+    void GenIndicesData() override
     {
-        uint32 iLoopW = 0;
+        uint32 iWidthIndex = 0;
 
         //reserve before operation to avoid memory reservetion with every new element
         rIndices.reserve(iResW * 6);
 
-        while(iLoopW < iResW - 1)
+        while(iWidthIndex < iResW - 1)
         {
             //Bottom
             rIndices.emplace_back(0);
-            rIndices.emplace_back(iResW - iLoopW);
-            rIndices.emplace_back(iResW - (iLoopW+1));
+            rIndices.emplace_back(iResW - iWidthIndex);
+            rIndices.emplace_back(iResW - (iWidthIndex+1));
 
             //Top
             rIndices.emplace_back(iResW + 1);
-            rIndices.emplace_back(iLoopW+1);
-            rIndices.emplace_back(iLoopW+2);
+            rIndices.emplace_back(iWidthIndex+1);
+            rIndices.emplace_back(iWidthIndex+2);
 
-            ++iLoopW;
+            ++iWidthIndex;
         }
 
         //Bottom
@@ -707,19 +707,19 @@ struct SShapePrimCone : SShapePrimBase
 */
 struct SShapePrimCylinder : SShapePrimBase
 {
-    SShapePrimCylinder() { CylinderConstruction(); }
+    SShapePrimCylinder() { GenCylinder(); }
 
-    SShapePrimCylinder(uint32 IniResW, float InfRadius, float InfHeight)
+    SShapePrimCylinder(uint32 IN_iResW, float IN_fRadius, float IN_fHeight)
     {
-        SetResW(IniResW);
+        SetResW(IN_iResW);
 
-        SetRadius(InfRadius);
-        SetHeight(InfHeight);
+        SetRadius(IN_fRadius);
+        SetHeight(IN_fHeight);
 
-        CylinderConstruction();
+        GenCylinder();
     }
 
-    void CylinderConstruction()
+    void GenCylinder()
     {
         rLog.SetLogName("LogCylinderPrimGenerator");
 
@@ -728,86 +728,86 @@ struct SShapePrimCylinder : SShapePrimBase
 
         rLog.WriteAndDisplay("Generating Cylinder...");
 
-        GenerateVertexData();
-        GenerateIndicesData();
+        GenVertexData();
+        GenIndicesData();
 
-        rModel.AddMesh(Mesh(rVertices, rIndices));
+        rModel.AddMesh(Mesh(rVert, rIndices));
 
         rLog.WriteAndDisplay("Generating Done...");
     }
 
-    void GenerateVertexData() override
-    {   
-        uint32 iLoopW = 0;
+    void GenVertexData() override
+    {
+        uint32 iWidthIndex = 0;
 
-        const float fRadByDiv = TWO_PI_F/static_cast<float>(iResW);
+        const float fRadDiv = TWO_PI_F/static_cast<float>(iResW);
 
-        float fSinDistanceRadius = 0.0f, fCosDistanceRadius = 0.0f;
+        float fSinRadius = 0.0f, fCosRadius = 0.0f;
 
         //reserve before operation to avoid memory reservetion with every new element
-        rVertices.reserve(iResW * 2 + 2);
+        rVert.reserve(iResW * 2 + 2);
 
-        rVertices.push_back(SVector(vec3(0.0f, 0.0f, 0.0f), vec3(0.0f), vec2(0.0f)));
+        rVert.push_back(SVector(vec3(0.0f, 0.0f, 0.0f), vec3(0.0f), vec2(0.0f)));
 
-        while(iLoopW < iResW)
+        while(iWidthIndex < iResW)
         {
-            fSinDistanceRadius = sinf(fRadByDiv * static_cast<float>(iLoopW + 1)) * fRadius;
-            fCosDistanceRadius = cosf(fRadByDiv * static_cast<float>(iLoopW + 1)) * fRadius;
+            fSinRadius = sinf(fRadDiv * static_cast<float>(iWidthIndex + 1)) * fRadius;
+            fCosRadius = cosf(fRadDiv * static_cast<float>(iWidthIndex + 1)) * fRadius;
 
             //Bottom
-            rVertices.emplace_back(
+            rVert.emplace_back(
                 SVector(
-                    vec3(fSinDistanceRadius, 0.0f, fCosDistanceRadius),
-                    vec3(0.0f), 
-                    vec2(0.0f)));
-
-            //Top
-            rVertices.emplace_back(
-                SVector(
-                    vec3(fSinDistanceRadius, fHeight, fCosDistanceRadius),
+                    vec3(fSinRadius, 0.0f, fCosRadius),
                     vec3(0.0f),
                     vec2(0.0f)));
 
-            ++iLoopW;
+            //Top
+            rVert.emplace_back(
+                SVector(
+                    vec3(fSinRadius, fHeight, fCosRadius),
+                    vec3(0.0f),
+                    vec2(0.0f)));
+
+            ++iWidthIndex;
         }
 
-        rVertices.emplace_back(
+        rVert.emplace_back(
             SVector(vec3(0.0f, fHeight, 0.0f), vec3(0.0f), vec2(0.0f)));
 
-        assert("Number of generated vertices does not correspond what was reserved" && !((iResW * 2 + 2) != rVertices.size()));
+        assert("Number of generated vertices does not correspond what was reserved" && !((iResW * 2 + 2) != rVert.size()));
     }
 
-    void GenerateIndicesData() override
+    void GenIndicesData() override
     {
-        uint32 iLoopW = 0;
+        uint32 iWidthIndex = 0;
 
         const uint32 iMaxRound = iResW * 2;
 
         //reserve before operation to avoid memory reservetion with every new element
         rIndices.reserve(iResW*12);
 
-        while(iLoopW < iResW - 1)
+        while(iWidthIndex < iResW - 1)
         {
             //Bottom
             rIndices.emplace_back(0);
-            rIndices.emplace_back(iMaxRound + 1 - (2 * (iLoopW+1)));
-            rIndices.emplace_back(iMaxRound + 1 - (2 * (iLoopW+2)));
+            rIndices.emplace_back(iMaxRound + 1 - (2 * (iWidthIndex+1)));
+            rIndices.emplace_back(iMaxRound + 1 - (2 * (iWidthIndex+2)));
 
             //Top
             rIndices.emplace_back(iMaxRound + 1);
-            rIndices.emplace_back(2 * (iLoopW + 1));
-            rIndices.emplace_back(2 * (iLoopW + 2));
+            rIndices.emplace_back(2 * (iWidthIndex + 1));
+            rIndices.emplace_back(2 * (iWidthIndex + 2));
 
             //Round
-            rIndices.emplace_back(iMaxRound - 1 - (2 * iLoopW));
-            rIndices.emplace_back(iMaxRound - (2 * iLoopW));
-            rIndices.emplace_back(iMaxRound - 2 - (2 * iLoopW));
+            rIndices.emplace_back(iMaxRound - 1 - (2 * iWidthIndex));
+            rIndices.emplace_back(iMaxRound - (2 * iWidthIndex));
+            rIndices.emplace_back(iMaxRound - 2 - (2 * iWidthIndex));
 
-            rIndices.emplace_back(iMaxRound - 2 - (2 * iLoopW));
-            rIndices.emplace_back(iMaxRound - 3 - (2 * iLoopW));
-            rIndices.emplace_back(iMaxRound - 1 - (2 * iLoopW));
+            rIndices.emplace_back(iMaxRound - 2 - (2 * iWidthIndex));
+            rIndices.emplace_back(iMaxRound - 3 - (2 * iWidthIndex));
+            rIndices.emplace_back(iMaxRound - 1 - (2 * iWidthIndex));
 
-            ++iLoopW;
+            ++iWidthIndex;
         }
 
         //Bottom

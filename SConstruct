@@ -1,121 +1,140 @@
 import shutil
 import os
 
-AddOption("--build", dest="build", type="string", nargs=1, action="store", help="Build using debug mode")
-AddOption("--linker", dest="linker", type="string", nargs=1, action="store", help="change linker to link with")
-AddOption("--compiler", dest="compiler", type="string", nargs=1, action="store", help="change compiler to build with")
-AddOption("--asm", dest="asm", type="string", nargs=1, action="store", help="export assembler instruction (to analyze generated assembly code, only works in debug)")
+AddOption("--build", dest="build", type="string", nargs=1, action="store", help="Build using debug mode.")
+AddOption("--linker", dest="linker", type="string", nargs=1, action="store", help="change linker to link with.")
+AddOption("--compiler", dest="compiler", type="string", nargs=1, action="store", help="change compiler to build with.")
+AddOption("--asm", dest="asm", action="store_true", help="export assembler instruction (to analyze generated assembly code, only works in debug).")
+AddOption("--strict", dest="strict", action="store_true", help="Activate strict mode, compiler will forgive nothing.")
 
 #c and cpp standards
 c_std = ["-std=c17"]
 cpp_std = ["-std=c++20"]
 
-#Compiler for c
-c_Compiler = "gcc"
-#Compiler for cpp
-cpp_Compiler = "g++"
-
-#Compiler Flags
-c_CCFlags = [
-        "-O2",
-        "-Wall",
-        "-Wpedantic",
-        "-Wextra"]
-
-#Compiler Flags
-cpp_CCFlags = ""
-
-#Dep Flags
-Dep_Flags = ["-O2"]
-
-#Linker type
-Linker = ["-fuse-ld=bfd"]
 
 #Linker Flags
 Link_Flags = ["-pthread"]
 
-#Build path
-Build_Path = "build_release"
 
-if GetOption("build") == "debug":
-    Build_Path = "build"
 
-    Dep_Flags = [
-        "-Og",
-        "-g",
-        "-ggdb3"]
+match(GetOption("build")):
+    case "prod":
+        #Build path
+        Build_Path = "build_production"
 
-    c_CCFlags = [
-        "-Og",
-        "-g",
-        "-Wall",
-        "-Wpedantic",
-        "-Wextra",
-        "-ggdb3"]
-    
-    if GetOption("asm") == "y":
-        c_CCFlags += ["-S", "-fverbose-asm"]
+        #Dep Flags
+        Dep_Flags = ["-O2"]
 
-elif GetOption("build") == "size":
-    Build_Path = "build_size"
+        #Compiler Flags
+        c_CCFlags = [
+                "-O2",
+                "-Wall",
+                "-Wpedantic",
+                "-Wextra"]
 
-    Dep_Flags = ["-Os"]
-    
-    c_CCFlags = [
-        "-Os",
-        "-Wall",
-        "-Wpedantic",
-        "-Wextra"]
-elif GetOption("build") == "ex_size":
-    Build_Path = "build_ex_size"
+        #Compiler Flags
+        cpp_CCFlags = ""
 
-    Dep_Flags = ["-Oz"]
+    case "size":
+        Build_Path = "build_size"
 
-    c_CCFlags = [
-        "-Oz",
-        "-Wall",
-        "-Wpedantic",
-        "-Wextra"]
-elif GetOption("build") == "fast":
-    Build_Path = "build_fast"
+        Dep_Flags = ["-Os"]
 
-    Dep_Flags = ["-O3"]
+        c_CCFlags = [
+            "-Os",
+            "-Wall",
+            "-Wpedantic",
+            "-Wextra"]
 
-    c_CCFlags = [
-        "-O3",
-        "-Wall",
-        "-Wpedantic",
-        "-Wextra"]
-elif GetOption("build") == "ex_fast":
-    Build_Path = "build_ex_fast"
+    case "ex-size":
+        Build_Path = "build_ex_size"
 
-    Dep_Flags = ["-Ofast"]
+        Dep_Flags = ["-Oz"]
 
-    c_CCFlags = [
-        "-Ofast",
-        "-Wall",
-        "-Wpedantic",
-        "-Wextra"]
+        c_CCFlags = [
+            "-Oz",
+            "-Wall",
+            "-Wpedantic",
+            "-Wextra"]
 
-if GetOption("linker") == "mold":
-    Linker = ["-fuse-ld=mold"]
-elif GetOption("linker") == "lld":
-    Linker = ["-fuse-ld=lld"]
-elif GetOption("linker") == "gold":
-    Linker = ["-fuse-ld=gold"]
+    case "fast":
+        Build_Path = "build_fast"
 
-if GetOption("compiler") == "clang":
-    #Compiler for c
-    c_Compiler = "clang"
-    #Compiler for cpp
-    cpp_Compiler = "clang++"
+        Dep_Flags = ["-O3"]
+
+        c_CCFlags = [
+            "-O3",
+            "-Wall",
+            "-Wpedantic",
+            "-Wextra"]
+
+    case "ex_fast":
+        Build_Path = "build_ex_fast"
+
+        Dep_Flags = ["-Ofast"]
+
+        c_CCFlags = [
+            "-Ofast",
+            "-Wall",
+            "-Wpedantic",
+            "-Wextra"]
+
+    case _:
+        Build_Path = "build_debug"
+
+        Dep_Flags = [
+            "-Og",
+            "-g",
+            "-ggdb3"]
+
+        c_CCFlags = [
+            "-Og",
+            "-g",
+            "-Wall",
+            "-Wpedantic",
+            "-Wextra",
+            "-ggdb3"]
+
+        if GetOption("asm"):
+            c_CCFlags += ["-S", "-fverbose-asm"]
+
+
+if GetOption("strict"):
+    c_CCFlags += ["-Werror", "-pedantic-errors"]
+
+
+match(GetOption("linker")):
+    case "mold":
+        Linker = ["-fuse-ld=mold"]
+
+    case "lld":
+        Linker = ["-fuse-ld=lld"]
+
+    case "gold":
+        Linker = ["-fuse-ld=gold"]
+
+    case _:
+        #Linker type
+        Linker = ["-fuse-ld=bfd"]
+
+
+match(GetOption("compiler")):
+    case "clang":
+        #Compiler for c
+        c_Compiler = "clang"
+        #Compiler for cpp
+        cpp_Compiler = "clang++"
+
+    case _:
+        #Compiler for c
+        c_Compiler = "gcc"
+        #Compiler for cpp
+        cpp_Compiler = "g++"
 
 cpp_CCFlags = c_CCFlags
 
 #Dependency Environment build
-c_Dep_Env = Environment(COMPILATIONDB_USE_ABSPATH=True)
-c_Dep_Env.Tool('compilation_db')
-c_Dep_Env.CompilationDatabase()
+c_Dep_Env = Environment()
 c_Dep_Env["LINKFLAGS"] += Link_Flags + Linker
 c_Dep_Env["CC"] = c_Compiler
 c_Dep_Env["CXX"] = cpp_Compiler
@@ -125,9 +144,8 @@ cpp_Dep_Env = c_Dep_Env.Clone()
 cpp_Dep_Env["CCFLAGS"] = Dep_Flags + cpp_std
 
 #Kronos Engine Environment build
-Kronos_Env = Environment(COMPILATIONDB_USE_ABSPATH=True)
+Kronos_Env = Environment()
 Kronos_Env.Tool('compilation_db')
-Kronos_Env.CompilationDatabase()
 Kronos_Env["LINKFLAGS"] += Link_Flags + Linker
 Kronos_Env["CC"] = c_Compiler
 Kronos_Env["CXX"] = cpp_Compiler
@@ -161,6 +179,8 @@ Libs = [
 
 #Link All
 Kronos_Env.Program(Build_Path + "/KronosEngine", Source, LIBS=Libs, LIBPATH=LibPath)
+
+Kronos_Env.CompilationDatabase()
 
 #Copy needed resource for program to access during runtime
 if not os.path.exists(Build_Path + "/Resource"):

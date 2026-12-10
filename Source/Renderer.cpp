@@ -3,7 +3,7 @@
 
 Renderer::Renderer()
 {
-	Initialize();
+	Init();
 }
 
 Renderer::~Renderer()
@@ -11,120 +11,120 @@ Renderer::~Renderer()
 
 }
 
-void Renderer::Initialize()
+void Renderer::Init()
 {
 }
 
-void Renderer::EnableMode(EGLEnable IneEnable, bool InbEnable)
+void Renderer::EnableMode(EEnableMode IN_eEnable, bool IN_bEnable)
 {
-	if (InbEnable && !IsModeEnabled(IneEnable))
+	if (IN_bEnable && !IsModeEnabled(IN_eEnable))
 	{
-		glEnable(static_cast<GLenum>(IneEnable));
-		
-		rLog.WriteAndDisplay("Mode " + TransModeToStr(IneEnable)  + " is Enabled");
-	}
-	else if (!InbEnable && IsModeEnabled(IneEnable))
-	{
-		glDisable(static_cast<GLenum>(IneEnable));
+		glEnable(static_cast<GLenum>(IN_eEnable));
 
-		rLog.WriteAndDisplay("Mode " + TransModeToStr(IneEnable)  + " is Disabled");
+		rLog.WriteAndDisplay("Mode " + TransModeToStr(IN_eEnable)  + " is Enabled");
+	}
+	else if (!IN_bEnable && IsModeEnabled(IN_eEnable))
+	{
+		glDisable(static_cast<GLenum>(IN_eEnable));
+
+		rLog.WriteAndDisplay("Mode " + TransModeToStr(IN_eEnable)  + " is Disabled");
 	}
 	else
 	{
-		string sTemp = (IsModeEnabled(IneEnable) ? "Enabled" : "Disabled");
+		string sTemp = (IsModeEnabled(IN_eEnable) ? "Enabled" : "Disabled");
 
-		rLog.WriteAndDisplay("Mode " + TransModeToStr(IneEnable)  + " is already " + sTemp);
+		rLog.WriteAndDisplay("Mode " + TransModeToStr(IN_eEnable)  + " is already " + sTemp);
 	}
 
 	DisplayAllGLError();
 }
 
-string Renderer::TransModeToStr(EGLEnable IneEnable)
+string Renderer::TransModeToStr(EEnableMode IN_eEnable)
 {
-	switch(IneEnable)
+	switch(IN_eEnable)
 	{
-		case EGLEnable::EGLE_Blend:
+		case EEnableMode::K_ENABLE_MODE_BLEND:
 			return "GL_BLEND";
 
-		case EGLEnable::EGLE_ClipDistance:
+		case EEnableMode::K_ENABLE_MODE_CLIP_DISTANCE:
 			return "GL_CLIP_DISTANCE";
 
-		case EGLEnable::EGLE_ColorLogicOP:
+		case EEnableMode::K_ENABLE_MODE_COLOR_LOGIC_OP:
 			return "GL_COLOR_LOGIC_OP";
 
-		case EGLEnable::EGLE_CullFace:
+		case EEnableMode::K_ENABLE_MODE_CULL_FACE:
 			return "GL_CULL_FACE";
 
-		case EGLEnable::EGLE_DebugOutput:
+		case EEnableMode::K_ENABLE_MODE_DEBUG_OUTPUT:
 			return "GL_DEBUG_OUTPUT";
 
-		case EGLEnable::EGLE_DebugOutputSynchronous:
+		case EEnableMode::K_ENABLE_MODE_DEBUG_OUTPUT_SYNCHRONOUS:
 			return "GL_DEBUG_OUTPUT_SYNCHRONOUS";
 
-		case EGLEnable::EGLE_DepthClamp:
+		case EEnableMode::K_ENABLE_MODE_DEPTH_CLAMP:
 			return "GL_DEPTH_CLAMP";
 
-		case EGLEnable::EGLE_DepthTest:
+		case EEnableMode::K_ENABLE_MODE_DEPTH_TEST:
 			return "GL_DEPTH_TEST";
 
-		case EGLEnable::EGLE_Dither:
+		case EEnableMode::K_ENABLE_MODE_DITHER:
 			return "GL_DITHER";
 
-		case EGLEnable::EGLE_FramebufferSRGB:
+		case EEnableMode::K_ENABLE_MODE_FRAMEBUFFER_SRGB:
 			return "GL_FRAMEBUFFER_SRGB";
 
-		case EGLEnable::EGLE_LineSmooth:
+		case EEnableMode::K_ENABLE_MODE_LINE_SMOOTH:
 			return "GL_LINE_SMOOTH";
 
-		case EGLEnable::EGLE_Multisample:
+		case EEnableMode::K_ENABLE_MODE_MULTISAMPLE:
 			return "GL_MULTISAMPLE";
 
-		case EGLEnable::EGLE_PolygonOffsetFill:
+		case EEnableMode::K_ENABLE_MODE_POLYGON_OFFSET_FILL:
 			return "GL_POLYGON_OFFSET_FILL";
 
-		case EGLEnable::EGLE_PolygonOffsetLine:
+		case EEnableMode::K_ENABLE_MODE_POLYGON_OFFSET_LINE:
 			return "GL_POLYGON_OFFSET_LINE";
 
-		case EGLEnable::EGLE_PolygonOffsetPoint:
+		case EEnableMode::K_ENABLE_MODE_POLYGON_OFFSET_POINT:
 			return "GL_POLYGON_OFFSET_POINT";
 
-		case EGLEnable::EGLE_PolygonSmooth:
+		case EEnableMode::K_ENABLE_MODE_POLYGON_SMOOTH:
 			return "GL_POLYGON_SMOOTH";
 
-		case EGLEnable::EGLE_PrimitiveRestart:
+		case EEnableMode::K_ENABLE_MODE_PRIMITIVE_RESTART:
 			return "GL_PRIMITIVE_RESTART";
 
-		case EGLEnable::EGLE_PrimitiveRestartFixedIndex:
+		case EEnableMode::K_ENABLE_MODE_PRIMITIVE_RESTART_FIXED_INDEX:
 			return "GL_PRIMITIVE_RESTART_FIXED_INDEX";
 
-		case EGLEnable::EGLE_ProgramPointSize:
+		case EEnableMode::K_ENABLE_MODE_PROGRAM_POINT_SIZE:
 			return "GL_PROGRAM_POINT_SIZE";
 
-		case EGLEnable::EGLE_RasterizerDiscard:
+		case EEnableMode::K_ENABLE_MODE_RASTERIZER_DISCARD:
 			return "GL_RASTERIZER_DISCARD";
 
-		case EGLEnable::EGLE_SampleAlphaToCoverage:
+		case EEnableMode::K_ENABLE_MODE_SAMPLE_ALPHA_TO_COVERAGE:
 			return "GL_SAMPLE_ALPHA_TO_COVERAGE";
 
-		case EGLEnable::EGLE_SampleAlphaToOne:
+		case EEnableMode::K_ENABLE_MODE_SAMPLE_ALPHA_TO_ONE:
 			return "GL_SAMPLE_ALPHA_TO_ONE";
 
-		case EGLEnable::EGLE_SampleCoverage:
+		case EEnableMode::K_ENABLE_MODE_SAMPLE_COVERAGE:
 			return "GL_SAMPLE_COVERAGE";
 
-		case EGLEnable::EGLE_SampleMask:
+		case EEnableMode::K_ENABLE_MODE_SAMPLE_MASK:
 			return "GL_SAMPLE_MASK";
 
-		case EGLEnable::EGLE_SampleShading:
+		case EEnableMode::K_ENABLE_MODE_SAMPLE_SHADING:
 			return "GL_SAMPLE_SHADING";
 
-		case EGLEnable::EGLE_ScissorTest:
+		case EEnableMode::K_ENABLE_MODE_SCISSOR_TEST:
 			return "GL_SCISSOR_TEST";
 
-		case EGLEnable::EGLE_StencilTest:
+		case EEnableMode::K_ENABLE_MODE_STENCIL_TEST:
 			return "GL_STENCIL_TEST";
 
-		case EGLEnable::EGLE_TextureCubemapSeamless:
+		case EEnableMode::K_ENABLE_MODE_TEXTURE_CUBEMAP_SEAMLESS:
 			return "GL_TEXTURE_CUBEMAP_SEAMPLESS";
 	}
 

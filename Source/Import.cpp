@@ -1,173 +1,175 @@
 #include "Import.h"
+#include "Texture.h"
+#include <assimp/material.h>
 
 Log Import::rLog("LogImport");
 
-Import* Import::rImport = nullptr;
+Import* Import::pImport = nullptr;
 
 Import::Import() {}
 
-void Import::LoadModel(char const* InsPath, Model& InrModel)
+void Import::LoadModel(char const* IN_sPath, Model& IN_rModel)
 {
     Importer rImporter;
 
     vector<Mesh> rMeshes;
 
-    string const sDirectory = string(InsPath).substr(0, string(InsPath).find_last_of("/"));
+    string const sDirectory = string(IN_sPath).substr(0, string(IN_sPath).find_last_of("/"));
 
-    aiScene const* rScene = rImporter.ReadFile(InsPath, aiProcess_Triangulate | aiProcess_FlipUVs);
+    aiScene const* pScene = rImporter.ReadFile(IN_sPath, aiProcess_Triangulate | aiProcess_FlipUVs);
 
-    if (!rScene || rScene->mFlags & AI_SCENE_FLAGS_INCOMPLETE || !rScene->mRootNode)
+    if (!pScene || pScene->mFlags & AI_SCENE_FLAGS_INCOMPLETE || !pScene->mRootNode)
     {
         string ErrorMsg = "ERROR::ASSIMP::";
 
-        rLog.WriteAndDisplay(ErrorMsg.append(rImporter.GetErrorString()), ELogSeverity::ELS_Error);
+        rLog.WriteAndDisplay(ErrorMsg.append(rImporter.GetErrorString()), ELogSeverity::K_LOG_SEVERITY_ERROR);
     }
 
-    ProcessNode(sDirectory, rScene->mRootNode, rScene, rMeshes);
+    ProcessNode(sDirectory, pScene->mRootNode, pScene, rMeshes);
 
-    InrModel.SetMeshList(rMeshes);
+    IN_rModel.SetMeshList(rMeshes);
 }
 
 Import* Import::GetInstance()
-{ 
-    if(rImport == nullptr)
-        rImport = new Import();
-        
-    return rImport; 
+{
+    if(pImport == nullptr)
+        pImport = new Import();
+
+    return pImport;
 }
 
 //Process scene nodes
-void Import::ProcessNode(string const& InsDirectory, aiNode* InrNode, aiScene const* InrScene, vector<Mesh>& InrMeshes)
+void Import::ProcessNode(string const& IN_sDir, aiNode* IN_rNode, aiScene const* IN_rScene, vector<Mesh>& IN_rMeshes)
 {
     uint64 iMeshIndex = 0;
 
-    while(iMeshIndex < InrNode->mNumMeshes)
+    while(iMeshIndex < IN_rNode->mNumMeshes)
     {
-        aiMesh* rMesh = InrScene->mMeshes[InrNode->mMeshes[iMeshIndex]];
-        InrMeshes.push_back(ProcessMesh(InsDirectory, rMesh, InrScene));
+        aiMesh* rMesh = IN_rScene->mMeshes[IN_rNode->mMeshes[iMeshIndex]];
+        IN_rMeshes.push_back(ProcessMesh(IN_sDir, rMesh, IN_rScene));
 
         ++iMeshIndex;
     }
 
     iMeshIndex = 0;
 
-    while(iMeshIndex < InrNode->mNumChildren)
+    while(iMeshIndex < IN_rNode->mNumChildren)
     {
-        ProcessNode(InsDirectory, InrNode->mChildren[iMeshIndex], InrScene, InrMeshes);
+        ProcessNode(IN_sDir, IN_rNode->mChildren[iMeshIndex], IN_rScene, IN_rMeshes);
 
         ++iMeshIndex;
     }
 }
 
 //Load mesh object
-Mesh Import::ProcessMesh(string const& InsDirectory, aiMesh* InrMesh, aiScene const* InrScene)
+Mesh Import::ProcessMesh(string const& IN_sDir, aiMesh* IN_rMesh, aiScene const* IN_rScene)
 {
-    vector<SVector> rVertices;
+    vector<SVector> rVert;
     vector<uint32> rIndices;
-    vector<Texture> rTempTextures;
+    vector<Texture> rTempTex;
 
-    uint32 iIndex = 0;
-    uint32 iSubIndex = 0;
+    uint32 iVertIndex = 0;
 
     SVector rVertex;
     aiFace rFace;
 
-    //Get Vertices, rNormal and UV from mesh
-    while(iIndex < InrMesh->mNumVertices)
+    //Get Vertices, rNorm and UV from mesh
+    while(iVertIndex < IN_rMesh->mNumVertices)
     {
-        rVertex.rPosition.x = InrMesh->mVertices[iIndex].x;
-        rVertex.rPosition.y = InrMesh->mVertices[iIndex].y;
-        rVertex.rPosition.z = InrMesh->mVertices[iIndex].z;
+        rVertex.rPos.x = IN_rMesh->mVertices[iVertIndex].x;
+        rVertex.rPos.y = IN_rMesh->mVertices[iVertIndex].y;
+        rVertex.rPos.z = IN_rMesh->mVertices[iVertIndex].z;
 
-        rVertex.rNormal.x = InrMesh->mNormals[iIndex].x;
-        rVertex.rNormal.y = InrMesh->mNormals[iIndex].y;
-        rVertex.rNormal.z = InrMesh->mNormals[iIndex].z;
+        rVertex.rNorm.x = IN_rMesh->mNormals[iVertIndex].x;
+        rVertex.rNorm.y = IN_rMesh->mNormals[iVertIndex].y;
+        rVertex.rNorm.z = IN_rMesh->mNormals[iVertIndex].z;
 
-        if (InrMesh->mTextureCoords[0] != nullptr)
+        if (IN_rMesh->mTextureCoords[0] != nullptr)
         {
-            rVertex.rTexCoords.x = InrMesh->mTextureCoords[0][iIndex].x;
-            rVertex.rTexCoords.y = InrMesh->mTextureCoords[0][iIndex].y;
+            rVertex.rTexCoords.x = IN_rMesh->mTextureCoords[0][iVertIndex].x;
+            rVertex.rTexCoords.y = IN_rMesh->mTextureCoords[0][iVertIndex].y;
         }
         else
             rVertex.rTexCoords = vec2(0.0f, 0.0f);
 
-        rVertices.push_back(rVertex);
+        rVert.push_back(rVertex);
 
-        ++iIndex;
+        ++iVertIndex;
     }
 
-    iIndex = 0;
+    uint32 iMeshIndex = 0;
+    uint32 iIndicesIndex = 0;
 
     //Get Faces from mesh
-    while(iIndex < InrMesh->mNumFaces)
+    while(iMeshIndex < IN_rMesh->mNumFaces)
     {
-        rFace = InrMesh->mFaces[iIndex];
+        rFace = IN_rMesh->mFaces[iMeshIndex];
 
-        while(iSubIndex < rFace.mNumIndices)
+        while(iIndicesIndex < rFace.mNumIndices)
         {
-            rIndices.push_back(rFace.mIndices[iSubIndex]);
+            rIndices.push_back(rFace.mIndices[iIndicesIndex]);
 
-            ++iSubIndex;
+            ++iIndicesIndex;
         }
 
-        iSubIndex = 0;
+        iIndicesIndex = 0;
 
-        ++iIndex;
+        ++iMeshIndex;
     }
 
     //Detect materials and load necessary linked textures to materials
-    if (InrMesh->mMaterialIndex > 0)
+    if (IN_rMesh->mMaterialIndex > 0)
     {
-        aiMaterial* rMaterial = InrScene->mMaterials[InrMesh->mMaterialIndex];
+        aiMaterial* rMat = IN_rScene->mMaterials[IN_rMesh->mMaterialIndex];
 
-        vector<Texture> rDiffuseMaps = LoadMaterialTextures(InsDirectory, rMaterial, aiTextureType_DIFFUSE);
-        rTempTextures.insert(rTempTextures.end(), rDiffuseMaps.begin(), rDiffuseMaps.end());
+        vector<Texture> rDiffuseMaps = LoadMaterialTextures(IN_sDir, rMat, static_cast<aiTextureType>(ETexType::K_TEX_TYPE_DIFFUSE));
+        rTempTex.insert(rTempTex.end(), rDiffuseMaps.begin(), rDiffuseMaps.end());
 
-        vector<Texture> rSpecularMaps = LoadMaterialTextures(InsDirectory, rMaterial, aiTextureType_SPECULAR);
-        rTempTextures.insert(rTempTextures.end(), rSpecularMaps.begin(), rSpecularMaps.end());
+        vector<Texture> rSpecularMaps = LoadMaterialTextures(IN_sDir, rMat, static_cast<aiTextureType>(ETexType::K_TEX_TYPE_SPECULAR));
+        rTempTex.insert(rTempTex.end(), rSpecularMaps.begin(), rSpecularMaps.end());
     }
 
-    return Mesh(rVertices, rIndices, rTempTextures);
+    return Mesh(rVert, rIndices, rTempTex);
 }
 
 //Load texture for material linking
-vector<Texture> Import::LoadMaterialTextures(string const& InsDirectory, aiMaterial* InrMat, aiTextureType InrType)
+vector<Texture> Import::LoadMaterialTextures(string const& IN_sDir, aiMaterial* IN_rMat, aiTextureType IN_rType)
 {
-    vector<Texture> rTempTextures;
+    vector<Texture> rTempTex;
 
-    uint32 const iTexCount = InrMat->GetTextureCount(InrType);
+    uint32 const iTexCount = IN_rMat->GetTextureCount(IN_rType);
 
     aiString sStr;
 
     string TempPath = "";
 
-    uint32 iIndex = 0;
+    uint32 iTexIndex = 0;
     uint32 iSubIndex = 0;
 
-    while(iIndex < iTexCount)
+    while(iTexIndex < iTexCount)
     {
-        InrMat->GetTexture(InrType, iIndex, &sStr);
+        IN_rMat->GetTexture(IN_rType, iTexIndex, &sStr);
 
         TempPath = "";
 
-        TempPath.append(InsDirectory);
+        TempPath.append(IN_sDir);
         TempPath.append("/");
         TempPath.append(sStr.C_Str());
 
-        while(iSubIndex < rTempTextures.size())
+        while(iSubIndex < rTempTex.size())
         {
-            if (rTempTextures[iSubIndex].sPath == TempPath)
-                cout << rTempTextures[iSubIndex].sPath << "\r\n";
+            if (rTempTex[iSubIndex].sPath == TempPath)
+                cout << rTempTex[iSubIndex].sPath << "\r\n";
 
             ++iSubIndex;
         }
 
         iSubIndex = 0;
 
-        rTempTextures.push_back(Texture(TempPath.c_str(), InrType, EGLTextureDataType::EGLTDT_Texture2D, EGLTextureSlot::EGLTS_Slot0));
+        rTempTex.push_back(Texture(TempPath.c_str(), IN_rType, ETexDataType::K_TEX_DATA_TYPE_1D, ETexSlot::K_TEX_SLOT0));
 
-        ++iIndex;
+        ++iTexIndex;
     }
 
-    return rTempTextures;
+    return rTempTex;
 }

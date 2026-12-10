@@ -4,102 +4,102 @@
 bool Texture::bInvertYOnLoad = true;
 
 Texture::Texture(
-    int32 IniWidth,
-    int32 IniHeight,
-    ETextureType IneTextureType,
-    EGLTextureDataType IneTextureDataType,
-    EGLTextureSlot IneTextureSlot,
-    EGLTextureFormat IneTextureFormat) : 
-    iWidth(IniWidth),
-    iHeight(IniHeight),
-    eTextureType(IneTextureType), 
-    eTextureDataType(IneTextureDataType), 
-    eTextureSlot(IneTextureSlot),
-    eTextureFormat(IneTextureFormat),
-    eTextureInternalFormat(IneTextureFormat)
+    int32 IN_iWidth,
+    int32 IN_iHeight,
+    ETexType IN_eTexType,
+    ETexDataType IN_eTextureDataType,
+    ETexSlot IN_eTextureSlot,
+    ETexFormat IN_eTextureFormat) :
+    iWidth(IN_iWidth),
+    iHeight(IN_iHeight),
+    eTexType(IN_eTexType),
+    eTexDataType(IN_eTextureDataType),
+    eTexSlot(IN_eTextureSlot),
+    eTexFormat(IN_eTextureFormat),
+    eTexInternalFormat(IN_eTextureFormat)
 {
     Init();
 }
 
 Texture::Texture(
-    char const* IncImagePath,
-    ETextureType IneTextureType,
-    EGLTextureDataType IneTextureDataType,
-    EGLTextureSlot IneTextureSlot,
-    EGLTextureFormat IneTextureFormat) :
-    sPath(IncImagePath),
-    eTextureType(IneTextureType),
-    eTextureDataType(IneTextureDataType),
-    eTextureSlot(IneTextureSlot),
-    eTextureFormat(IneTextureFormat),
-    eTextureInternalFormat(IneTextureFormat)
+    char const* IN_pImagePath,
+    ETexType IN_eTexType,
+    ETexDataType IN_eTextureDataType,
+    ETexSlot IN_eTextureSlot,
+    ETexFormat IN_eTextureFormat) :
+    sPath(IN_pImagePath),
+    eTexType(IN_eTexType),
+    eTexDataType(IN_eTextureDataType),
+    eTexSlot(IN_eTextureSlot),
+    eTexFormat(IN_eTextureFormat),
+    eTexInternalFormat(IN_eTextureFormat)
 {
     stbi_set_flip_vertically_on_load(bInvertYOnLoad);
 
-    PixelData = stbi_load(sPath.c_str(), &iWidth, &iHeight, &iChannels, 0);
+    pPixelData = stbi_load(sPath.c_str(), &iWidth, &iHeight, &iChannels, 0);
 
-    if (PixelData)
+    if (pPixelData)
         Init();
     else
-        rLog->WriteAndDisplay("Failed to load image");
+        pLog->WriteAndDisplay("Failed to load image");
 
-    stbi_image_free(PixelData);
+    stbi_image_free(pPixelData);
 }
 
 Texture::Texture(
-    char const* IncImagePath,
-    ETextureType IneTextureType,
-    EGLTextureDataType IneTextureDataType,
-    EGLTextureSlot IneTextureSlot,
-    EGLTextureFormat IneTextureFormat,
-    EGLTextureFormat IneInternalFormat) : 
-    sPath(IncImagePath),
-    eTextureType(IneTextureType),
-    eTextureDataType(IneTextureDataType),
-    eTextureSlot(IneTextureSlot),
-    eTextureFormat(IneTextureFormat),
-    eTextureInternalFormat(IneInternalFormat)
+    char const* IN_pImagePath,
+    ETexType IN_eTexType,
+    ETexDataType IN_eTextureDataType,
+    ETexSlot IN_eTextureSlot,
+    ETexFormat IN_eTextureFormat,
+    ETexFormat IN_eInternalFormat) :
+    sPath(IN_pImagePath),
+    eTexType(IN_eTexType),
+    eTexDataType(IN_eTextureDataType),
+    eTexSlot(IN_eTextureSlot),
+    eTexFormat(IN_eTextureFormat),
+    eTexInternalFormat(IN_eInternalFormat)
 {
     stbi_set_flip_vertically_on_load(bInvertYOnLoad);
 
-    PixelData = stbi_load(sPath.c_str(), &iWidth, &iHeight, &iChannels, 0);
+    pPixelData = stbi_load(sPath.c_str(), &iWidth, &iHeight, &iChannels, 0);
 
-    if (PixelData)
+    if (pPixelData)
         Init();
     else
-        rLog->WriteAndDisplay("Failed to load image");
+        pLog->WriteAndDisplay("Failed to load image");
 
-    stbi_image_free(PixelData);
+    stbi_image_free(pPixelData);
 }
 
 Texture::Texture(
-    char const* IncImagePath,
-    ETextureType IneTextureType,
-    EGLTextureDataType IneTextureDataType,
-    EGLTextureSlot IneTextureSlot) :
-    sPath(IncImagePath),
-    eTextureType(IneTextureType),
-    eTextureDataType(IneTextureDataType),
-    eTextureSlot(IneTextureSlot)
+    char const* IN_pImagePath,
+    ETexType IN_eTexType,
+    ETexDataType IN_eTextureDataType,
+    ETexSlot IN_eTextureSlot) :
+    sPath(IN_pImagePath),
+    eTexType(IN_eTexType),
+    eTexDataType(IN_eTextureDataType),
+    eTexSlot(IN_eTextureSlot)
 {
     stbi_set_flip_vertically_on_load(bInvertYOnLoad);
 
-    PixelData = stbi_load(sPath.c_str(), &iWidth, &iHeight, &iChannels, 0);
+    pPixelData = stbi_load(sPath.c_str(), &iWidth, &iHeight, &iChannels, 0);
 
-    if (PixelData)
+    if (pPixelData)
     {
         switch (iChannels)
         {
         case 1:
-            eTextureFormat = EGLTextureFormat::EGLTF_RED;
+            eTexFormat = ETexFormat::K_TEX_FORMAT_RED;
             break;
 
         case 3:
-            eTextureFormat = EGLTextureFormat::EGLTF_RGB;
+            eTexFormat = ETexFormat::K_TEX_FORMAT_RGB;
             break;
 
         case 4:
-            eTextureFormat = EGLTextureFormat::EGLTF_RGBA;
+            eTexFormat = ETexFormat::K_TEX_FORMAT_RGBA;
             break;
         }
 
@@ -107,41 +107,41 @@ Texture::Texture(
     }
     else
     {
-        if(rLog != nullptr)
-            rLog->WriteAndDisplay("Failed to load image");
+        if(pLog != nullptr)
+            pLog->WriteAndDisplay("Failed to load image");
     }
 
-    stbi_image_free(PixelData);
+    stbi_image_free(pPixelData);
 }
 
 Texture::Texture(
-    char const* IncImagePath,
-    aiTextureType IneTextureType,
-    EGLTextureDataType IneTextureDataType,
-    EGLTextureSlot IneTextureSlot) :
-    sPath(IncImagePath),
-    eTextureType(static_cast<ETextureType>(IneTextureType)),
-    eTextureDataType(IneTextureDataType),
-    eTextureSlot(IneTextureSlot)
+    char const* IN_pImagePath,
+    aiTextureType IN_eTexType,
+    ETexDataType IN_eTextureDataType,
+    ETexSlot IN_eTextureSlot) :
+    sPath(IN_pImagePath),
+    eTexType(static_cast<ETexType>(IN_eTexType)),
+    eTexDataType(IN_eTextureDataType),
+    eTexSlot(IN_eTextureSlot)
 {
     stbi_set_flip_vertically_on_load(bInvertYOnLoad);
 
-    PixelData = stbi_load(sPath.c_str(), &iWidth, &iHeight, &iChannels, 0);
+    pPixelData = stbi_load(sPath.c_str(), &iWidth, &iHeight, &iChannels, 0);
 
-    if (PixelData)
+    if (pPixelData)
     {
         switch (iChannels)
         {
         case 1:
-            eTextureFormat = EGLTextureFormat::EGLTF_RED;
+            eTexFormat = ETexFormat::K_TEX_FORMAT_RED;
             break;
 
         case 3:
-            eTextureFormat = EGLTextureFormat::EGLTF_RGB;
+            eTexFormat = ETexFormat::K_TEX_FORMAT_RGB;
             break;
 
         case 4:
-            eTextureFormat = EGLTextureFormat::EGLTF_RGBA;
+            eTexFormat = ETexFormat::K_TEX_FORMAT_RGBA;
             break;
         }
 
@@ -149,162 +149,162 @@ Texture::Texture(
     }
     else
     {
-        if(rLog != nullptr)
-            rLog->WriteAndDisplay("Failed to load image");
+        if(pLog != nullptr)
+            pLog->WriteAndDisplay("Failed to load image");
     }
 
-    stbi_image_free(PixelData);
+    stbi_image_free(pPixelData);
 }
 
-Texture::Texture(Texture const& InrTexture) :
-    iTextureId(InrTexture.iTextureId),
-    iWidth(InrTexture.iWidth),
-    iHeight(InrTexture.iHeight),
-    iChannels(InrTexture.iChannels),
-    eTextureType(InrTexture.eTextureType),
-    eTextureDataType(InrTexture.eTextureDataType),
-    eTextureSlot(InrTexture.eTextureSlot),
-    eTextureWrapS(InrTexture.eTextureWrapS),
-    eTextureWrapT(InrTexture.eTextureWrapT),
-    eTextureMinFilter(InrTexture.eTextureMinFilter),
-    eTextureMagFilter(InrTexture.eTextureMagFilter)
+Texture::Texture(Texture const& IN_rTex) :
+    iTexId(IN_rTex.iTexId),
+    iWidth(IN_rTex.iWidth),
+    iHeight(IN_rTex.iHeight),
+    iChannels(IN_rTex.iChannels),
+    eTexType(IN_rTex.eTexType),
+    eTexDataType(IN_rTex.eTexDataType),
+    eTexSlot(IN_rTex.eTexSlot),
+    eTexWrapS(IN_rTex.eTexWrapS),
+    eTexWrapT(IN_rTex.eTexWrapT),
+    eTexMinFilter(IN_rTex.eTexMinFilter),
+    eTexMagFilter(IN_rTex.eTexMagFilter)
 {
-    rLog = InrTexture.rLog;
+    pLog = IN_rTex.pLog;
 }
 
-Texture::Texture(Texture&& InrTexture) :
-    iTextureId(InrTexture.iTextureId),
-    iWidth(InrTexture.iWidth),
-    iHeight(InrTexture.iHeight),
-    iChannels(InrTexture.iChannels),
-    eTextureType(InrTexture.eTextureType),
-    eTextureDataType(InrTexture.eTextureDataType),
-    eTextureSlot(InrTexture.eTextureSlot),
-    eTextureWrapS(InrTexture.eTextureWrapS),
-    eTextureWrapT(InrTexture.eTextureWrapT),
-    eTextureMinFilter(InrTexture.eTextureMinFilter),
-    eTextureMagFilter(InrTexture.eTextureMagFilter)
+Texture::Texture(Texture&& IN_rTex) :
+    iTexId(IN_rTex.iTexId),
+    iWidth(IN_rTex.iWidth),
+    iHeight(IN_rTex.iHeight),
+    iChannels(IN_rTex.iChannels),
+    eTexType(IN_rTex.eTexType),
+    eTexDataType(IN_rTex.eTexDataType),
+    eTexSlot(IN_rTex.eTexSlot),
+    eTexWrapS(IN_rTex.eTexWrapS),
+    eTexWrapT(IN_rTex.eTexWrapT),
+    eTexMinFilter(IN_rTex.eTexMinFilter),
+    eTexMagFilter(IN_rTex.eTexMagFilter)
 {
-    rLog = InrTexture.rLog;
+    pLog = IN_rTex.pLog;
 
-    InrTexture.rLog = nullptr;
+    IN_rTex.pLog = nullptr;
 }
 
-Texture Texture::operator=(Texture&& InrTexture)
+Texture Texture::operator=(Texture&& IN_rTex)
 {
-    if(this != &InrTexture)
+    if(this != &IN_rTex)
     {
-        iTextureId = InrTexture.iTextureId;
-        iWidth = InrTexture.iWidth;
-        iHeight = InrTexture.iHeight;
-        iChannels = InrTexture.iChannels;
-        eTextureType = InrTexture.eTextureType;
-        eTextureDataType = InrTexture.eTextureDataType;
-        eTextureSlot = InrTexture.eTextureSlot;
-        eTextureWrapS = InrTexture.eTextureWrapS;
-        eTextureWrapT = InrTexture.eTextureWrapT;
-        eTextureMinFilter = InrTexture.eTextureMinFilter;
-        eTextureMagFilter = InrTexture.eTextureMagFilter; 
-        rLog = InrTexture.rLog;
+        iTexId = IN_rTex.iTexId;
+        iWidth = IN_rTex.iWidth;
+        iHeight = IN_rTex.iHeight;
+        iChannels = IN_rTex.iChannels;
+        eTexType = IN_rTex.eTexType;
+        eTexDataType = IN_rTex.eTexDataType;
+        eTexSlot = IN_rTex.eTexSlot;
+        eTexWrapS = IN_rTex.eTexWrapS;
+        eTexWrapT = IN_rTex.eTexWrapT;
+        eTexMinFilter = IN_rTex.eTexMinFilter;
+        eTexMagFilter = IN_rTex.eTexMagFilter;
+        pLog = IN_rTex.pLog;
 
-        InrTexture.rLog = nullptr;
+        IN_rTex.pLog = nullptr;
     }
 
-    return InrTexture;
+    return IN_rTex;
 }
 
-Texture Texture::operator=(Texture const& InrTexture)
+Texture Texture::operator=(Texture const& IN_rTex)
 {
-    iTextureId = InrTexture.iTextureId;
-    iWidth = InrTexture.iWidth;
-    iHeight = InrTexture.iHeight;
-    iChannels = InrTexture.iChannels;
-    eTextureType = InrTexture.eTextureType;
-    eTextureDataType = InrTexture.eTextureDataType;
-    eTextureSlot = InrTexture.eTextureSlot;
-    eTextureWrapS = InrTexture.eTextureWrapS;
-    eTextureWrapT = InrTexture.eTextureWrapT;
-    eTextureMinFilter = InrTexture.eTextureMinFilter;
-    eTextureMagFilter = InrTexture.eTextureMagFilter; 
-    rLog = InrTexture.rLog;
+    iTexId = IN_rTex.iTexId;
+    iWidth = IN_rTex.iWidth;
+    iHeight = IN_rTex.iHeight;
+    iChannels = IN_rTex.iChannels;
+    eTexType = IN_rTex.eTexType;
+    eTexDataType = IN_rTex.eTexDataType;
+    eTexSlot = IN_rTex.eTexSlot;
+    eTexWrapS = IN_rTex.eTexWrapS;
+    eTexWrapT = IN_rTex.eTexWrapT;
+    eTexMinFilter = IN_rTex.eTexMinFilter;
+    eTexMagFilter = IN_rTex.eTexMagFilter;
+    pLog = IN_rTex.pLog;
 
-    return InrTexture;
+    return IN_rTex;
 }
 
 Texture::~Texture()
 {
-    glDeleteTextures(1, &iTextureId);
+    glDeleteTextures(1, &iTexId);
 
-    if(rLog != nullptr)
-        delete rLog;
+    if(pLog != nullptr)
+        delete pLog;
 }
 
 void Texture::Init()
 {
     Active();
 
-    glGenTextures(1, &iTextureId);
-    glBindTexture(static_cast<GLenum>(eTextureDataType), iTextureId);
+    glGenTextures(1, &iTexId);
+    glBindTexture(static_cast<GLenum>(eTexDataType), iTexId);
 
-    switch (eTextureDataType)
+    switch (eTexDataType)
     {
-    case EGLTextureDataType::EGLTDT_Texture1D:
+    case ETexDataType::K_TEX_DATA_TYPE_1D:
         glTexImage1D(
-            static_cast<GLenum>(eTextureDataType),
+            static_cast<GLenum>(eTexDataType),
             0,
-            static_cast<GLint>(eTextureInternalFormat),
+            static_cast<GLint>(eTexInternalFormat),
             iWidth,
             0,
-            static_cast<GLint>(eTextureFormat),
+            static_cast<GLint>(eTexFormat),
             GL_UNSIGNED_BYTE,
-            PixelData);
+            pPixelData);
         break;
 
-    case EGLTextureDataType::EGLTDT_Texture2D:
+    case ETexDataType::K_TEX_DATA_TYPE_2D:
         glTexImage2D(
-            static_cast<GLenum>(eTextureDataType),
+            static_cast<GLenum>(eTexDataType),
             0,
-            static_cast<GLint>(eTextureInternalFormat),
+            static_cast<GLint>(eTexInternalFormat),
             iWidth,
             iHeight,
             0,
-            static_cast<GLint>(eTextureFormat),
+            static_cast<GLint>(eTexFormat),
             GL_UNSIGNED_BYTE,
-            PixelData);
+            pPixelData);
         break;
 
-    case EGLTextureDataType::EGLTDT_Texture3D:
+    case ETexDataType::K_TEX_DATA_TYPE_3D:
         glTexImage3D(
-            static_cast<GLenum>(eTextureDataType),
+            static_cast<GLenum>(eTexDataType),
             0,
-            static_cast<GLint>(eTextureInternalFormat),
+            static_cast<GLint>(eTexInternalFormat),
             iWidth,
             iHeight,
             0,
             0,
-            static_cast<GLint>(eTextureFormat),
+            static_cast<GLint>(eTexFormat),
             GL_UNSIGNED_BYTE,
-            PixelData);
+            pPixelData);
         break;
 
     default:
         glTexImage2D(
-            static_cast<GLenum>(eTextureDataType),
+            static_cast<GLenum>(eTexDataType),
             0,
-            static_cast<GLint>(eTextureInternalFormat),
+            static_cast<GLint>(eTexInternalFormat),
             iWidth,
             iHeight,
             0,
-            static_cast<GLint>(eTextureFormat),
+            static_cast<GLint>(eTexFormat),
             GL_UNSIGNED_BYTE,
-            PixelData);
+            pPixelData);
     }
 
     if (bGenerateMipMap)
     {
-        glGenerateMipmap(static_cast<GLenum>(eTextureDataType));
+        glGenerateMipmap(static_cast<GLenum>(eTexDataType));
 
-        SetTextureWrap(EGLTextureWrap::EGLTW_Repeat);
-        SetTextureMinMagFilter(EGLTextureMinFilter::EGLTMF_Linear, EGLTextureMagFilter::EGLTMF_Linear);
+        SetTexWrap(ETexWrap::K_TEX_WRAP_REPEAT);
+        SetTexMinMagFilter(ETexMinFilter::K_TEX_MIN_FILTER_LINEAR, ETexMagFilter::K_TEX_MAG_FILTER_LINEAR);
     }
 }

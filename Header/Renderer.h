@@ -8,121 +8,121 @@
 
 using KronosPrim::uint32;
 
-/** @enum EGLEnable
+/** @enum EEnableMode
 	@brief Enable types for glEnable() for opengl*/
-enum class EGLEnable : uint32
+enum class EEnableMode : uint32
 {
-	EGLE_Blend = GL_BLEND,
-	EGLE_ClipDistance = GL_CLIP_DISTANCE0,
-	EGLE_ColorLogicOP = GL_COLOR_LOGIC_OP,
-	EGLE_CullFace = GL_CULL_FACE,
-	EGLE_DebugOutput = GL_DEBUG_OUTPUT,
-	EGLE_DebugOutputSynchronous = GL_DEBUG_OUTPUT_SYNCHRONOUS,
-	EGLE_DepthClamp = GL_DEPTH_CLAMP,
-	EGLE_DepthTest = GL_DEPTH_TEST,
-	EGLE_Dither = GL_DITHER,
-	EGLE_FramebufferSRGB = GL_FRAMEBUFFER_SRGB,
-	EGLE_LineSmooth = GL_LINE_SMOOTH,
-	EGLE_Multisample = GL_MULTISAMPLE,
-	EGLE_PolygonOffsetFill = GL_POLYGON_OFFSET_FILL,
-	EGLE_PolygonOffsetLine = GL_POLYGON_OFFSET_LINE,
-	EGLE_PolygonOffsetPoint = GL_POLYGON_OFFSET_POINT,
-	EGLE_PolygonSmooth = GL_POLYGON_SMOOTH,
-	EGLE_PrimitiveRestart = GL_PRIMITIVE_RESTART,
-	EGLE_PrimitiveRestartFixedIndex = GL_PRIMITIVE_RESTART_FIXED_INDEX,
-	EGLE_RasterizerDiscard = GL_RASTERIZER_DISCARD,
-	EGLE_SampleAlphaToCoverage = GL_SAMPLE_ALPHA_TO_COVERAGE,
-	EGLE_SampleAlphaToOne = GL_SAMPLE_ALPHA_TO_ONE,
-	EGLE_SampleCoverage = GL_SAMPLE_COVERAGE,
-	EGLE_SampleShading = GL_SAMPLE_SHADING,
-	EGLE_SampleMask = GL_SAMPLE_MASK,
-	EGLE_ScissorTest = GL_SCISSOR_TEST,
-	EGLE_StencilTest = GL_STENCIL_TEST,
-	EGLE_TextureCubemapSeamless = GL_TEXTURE_CUBE_MAP_SEAMLESS,
-	EGLE_ProgramPointSize = GL_PROGRAM_POINT_SIZE
+	K_ENABLE_MODE_BLEND = GL_BLEND,
+	K_ENABLE_MODE_CLIP_DISTANCE = GL_CLIP_DISTANCE0,
+	K_ENABLE_MODE_COLOR_LOGIC_OP = GL_COLOR_LOGIC_OP,
+	K_ENABLE_MODE_CULL_FACE = GL_CULL_FACE,
+	K_ENABLE_MODE_DEBUG_OUTPUT = GL_DEBUG_OUTPUT,
+	K_ENABLE_MODE_DEBUG_OUTPUT_SYNCHRONOUS = GL_DEBUG_OUTPUT_SYNCHRONOUS,
+	K_ENABLE_MODE_DEPTH_CLAMP = GL_DEPTH_CLAMP,
+	K_ENABLE_MODE_DEPTH_TEST = GL_DEPTH_TEST,
+	K_ENABLE_MODE_DITHER = GL_DITHER,
+	K_ENABLE_MODE_FRAMEBUFFER_SRGB = GL_FRAMEBUFFER_SRGB,
+	K_ENABLE_MODE_LINE_SMOOTH = GL_LINE_SMOOTH,
+	K_ENABLE_MODE_MULTISAMPLE = GL_MULTISAMPLE,
+	K_ENABLE_MODE_POLYGON_OFFSET_FILL = GL_POLYGON_OFFSET_FILL,
+	K_ENABLE_MODE_POLYGON_OFFSET_LINE = GL_POLYGON_OFFSET_LINE,
+	K_ENABLE_MODE_POLYGON_OFFSET_POINT = GL_POLYGON_OFFSET_POINT,
+	K_ENABLE_MODE_POLYGON_SMOOTH = GL_POLYGON_SMOOTH,
+	K_ENABLE_MODE_PRIMITIVE_RESTART = GL_PRIMITIVE_RESTART,
+	K_ENABLE_MODE_PRIMITIVE_RESTART_FIXED_INDEX = GL_PRIMITIVE_RESTART_FIXED_INDEX,
+	K_ENABLE_MODE_RASTERIZER_DISCARD = GL_RASTERIZER_DISCARD,
+	K_ENABLE_MODE_SAMPLE_ALPHA_TO_COVERAGE = GL_SAMPLE_ALPHA_TO_COVERAGE,
+	K_ENABLE_MODE_SAMPLE_ALPHA_TO_ONE = GL_SAMPLE_ALPHA_TO_ONE,
+	K_ENABLE_MODE_SAMPLE_COVERAGE = GL_SAMPLE_COVERAGE,
+	K_ENABLE_MODE_SAMPLE_SHADING = GL_SAMPLE_SHADING,
+	K_ENABLE_MODE_SAMPLE_MASK = GL_SAMPLE_MASK,
+	K_ENABLE_MODE_SCISSOR_TEST = GL_SCISSOR_TEST,
+	K_ENABLE_MODE_STENCIL_TEST = GL_STENCIL_TEST,
+	K_ENABLE_MODE_TEXTURE_CUBEMAP_SEAMLESS = GL_TEXTURE_CUBE_MAP_SEAMLESS,
+	K_ENABLE_MODE_PROGRAM_POINT_SIZE = GL_PROGRAM_POINT_SIZE
 };
 
-/** @enum EGLDrawBuffer
+/** @enum EDrawBuffer
 	@brief Draw for frame buffer for opengl*/
-enum class EGLDrawBuffer : uint32
+enum class EDrawBuffer : uint32
 {
-	EGLDB_None = GL_NONE,
-	EGLDB_FrontLeft = GL_FRONT_LEFT,
-	EGLDB_FrontRight = GL_FRONT_RIGHT,
-	EGLDB_BackLeft = GL_BACK_LEFT,
-	EGLDB_BackRight = GL_BACK_RIGHT,
-	EGLDB_Front = GL_FRONT,
-	EGLDB_Back = GL_BACK,
-	EGLDB_Left = GL_LEFT,
-	EGLDB_Right = GL_RIGHT,
-	EGLDB_FrontAndBack = GL_FRONT_AND_BACK,
+	K_DRAW_BUFFER_NONE = GL_NONE,
+	K_DRAW_BUFFER_FRONT_LEFT = GL_FRONT_LEFT,
+	K_DRAW_BUFFER_FRONT_RIGHT = GL_FRONT_RIGHT,
+	K_DRAW_BUFFER_BACK_LEFT = GL_BACK_LEFT,
+	K_DRAW_BUFFER_BACK_RIGHT = GL_BACK_RIGHT,
+	K_DRAW_BUFFER_FRONT = GL_FRONT,
+	K_DRAW_BUFFER_BACK = GL_BACK,
+	K_DRAW_BUFFER_LEFT = GL_LEFT,
+	K_DRAW_BUFFER_RIGHT = GL_RIGHT,
+	K_DRAW_BUFFER_FRONT_AND_BACK = GL_FRONT_AND_BACK,
 };
 
-/** @enum EGLFunc
+/** @enum EFunc
 	@brief Logic func for opengl*/
-enum class EGLFunc : uint32
+enum class EFunc : uint32
 {
-	EGLDF_Never = GL_NEVER,
-	EGLDF_Less = GL_LESS,
-	EGLDF_Equal = GL_EQUAL,
-	EGLDF_LEqual = GL_LEQUAL,
-	EGLDF_Greater = GL_GREATER,
-	EGLDF_NotEqual = GL_NOTEQUAL,
-	EGLDF_GEqual = GL_GEQUAL,
-	EGLDF_Always = GL_ALWAYS
+	K_FUNC_NEVER = GL_NEVER,
+	K_FUNC_LESS = GL_LESS,
+	K_FUNC_EQUAL = GL_EQUAL,
+	K_FUNC_LEQUAL = GL_LEQUAL,
+	K_FUNC_GREATER = GL_GREATER,
+	K_FUNC_NOTEQUAL = GL_NOTEQUAL,
+	K_FUNC_GEQUAL = GL_GEQUAL,
+	K_FUNC_ALWAYS = GL_ALWAYS
 };
 
-/** @enum EGLCullFace
+/** @enum ECullFace
 	@brief face culling type for opengl*/
-enum class EGLCullFace : uint32
+enum class ECullFace : uint32
 {
-	EGLCF_Back = GL_BACK,
-	EGLCF_Face = GL_CULL_FACE,
-	EGLCF_FrontAndBack = GL_FRONT_AND_BACK
+	K_CULL_BACK = GL_BACK,
+	K_CULL_FACE = GL_CULL_FACE,
+	K_CULL_FRONT_AND_BACK = GL_FRONT_AND_BACK
 };
 
-/** @enum EGLStencilOp
+/** @enum EStencilOp
 	@brief stencil operation for opengl*/
-enum class EGLStencilOp : uint32
+enum class EStencilOp : uint32
 {
-	EGLSO_Keep = GL_KEEP,
-	EGLSO_Zero = GL_ZERO,
-	EGLSO_Replace = GL_REPLACE,
-	EGLSO_Incr = GL_INCR,
-	EGLSO_IncrWrap = GL_INCR_WRAP,
-	EGLSO_Decr = GL_DECR,
-	EGLSO_DecrWrap = GL_DECR_WRAP,
-	EGLSO_Invert = GL_INVERT
+	K_STENCIL_KEEP = GL_KEEP,
+	K_STENCIL_ZERO = GL_ZERO,
+	K_STENCIL_REPLACE = GL_REPLACE,
+	K_STENCIL_INCR = GL_INCR,
+	K_STENCIL_INCR_WRAP = GL_INCR_WRAP,
+	K_STENCIL_DECR = GL_DECR,
+	K_STENCIL_DECR_WRAP = GL_DECR_WRAP,
+	K_STENCIL_INVERT = GL_INVERT
 };
 
-/** @enum EGLPolygonMode
+/** @enum EPolygonMode
 	@brief polygon mode type for opengl*/
-enum class EGLPolygonMode : uint32
+enum class EPolygonMode : uint32
 {
-	EGLP_Point = GL_POINT,
-	EGLP_Line = GL_LINE,
-	EGLP_Fill = GL_FILL
+	K_POLY_MODE_POINT = GL_POINT,
+	K_POLY_MODE_LINE = GL_LINE,
+	K_POLY_MODE_FILL = GL_FILL
 };
 
-/** @enum EGLClearBuffer
+/** @enum EClearBuffer
 	@brief clear buffer type for opengl*/
-enum EGLClearBuffer : uint32
+enum EClearBuffer : uint32
 {
-	EGLC_ColorBufferBit = GL_COLOR_BUFFER_BIT,
-	EGLC_DepthBufferBit = GL_DEPTH_BUFFER_BIT,
-	EGLC_StencilBufferBit = GL_STENCIL_BUFFER_BIT
+	K_CLEAR_BUFFER_COLOR_BIT = GL_COLOR_BUFFER_BIT,
+	K_CLEAR_BUFFER_DEPTH_BIT = GL_DEPTH_BUFFER_BIT,
+	K_CLEAR_BUFFER_STENCIL_BIT = GL_STENCIL_BUFFER_BIT
 };
 
 /** @enum EViewMode
 	@brief view mode type*/
 enum class EViewMode : uint32
 {
-	EVM_Solid = 0,
-	EVM_Unlit = 1,
-	EVM_Wireframe = 2,
-	EVM_Color = 3,
-	EVM_Shadow = 4,
-	EVM_Preview = 5
+	K_VIEW_MODE_SOLID = 0,
+	K_VIEW_MODE_UNLIT = 1,
+	K_VIEW_MODE_WIREFRAME = 2,
+	K_VIEW_MODE_COLOR = 3,
+	K_VIEW_MODE_SHADOW = 4,
+	K_VIEW_MODE_PREVIEW = 5
 };
 
 //TODO:Extend documentation
@@ -137,128 +137,125 @@ public:
 
 	~Renderer();
 
-	void Initialize();
+	void Init();
 
-	void EnableMode(EGLEnable IneEnable, bool InbEnable);
+	void EnableMode(EEnableMode IN_eEnable, bool IN_bEnable);
 
 	inline void Clear();
 
-	inline void EnableDepthMask(bool InbEnable);
+	inline void EnableDepthMask(bool IN_bEnable);
 
-	inline bool IsModeEnabled(EGLEnable IneEnable);
+	inline bool IsModeEnabled(EEnableMode IN_eEnable);
 
-	inline void SetCullFace(EGLCullFace IneCullFace);
+	inline void SetCullFace(ECullFace IN_eCullFace);
 
-	inline void SetStencilMask(uint32 IniStencilMask);
+	inline void SetStencilMask(uint32 IN_iStencilMask);
 
-	inline void SetStencilFunc(EGLFunc IneFunc, int32 IniRef);
-	inline void SetStencilFunc(EGLFunc IneFunc, int32 IniRef, uint32 IniMask);
+	inline void SetStencilFunc(EFunc IN_eFunc, int32 IN_iRef);
+	inline void SetStencilFunc(EFunc IN_eFunc, int32 IN_iRef, uint32 IN_iMask);
 
-	inline void SetStencilOp(EGLStencilOp IneStencilOp);
-	inline void SetStencilOp(EGLStencilOp IneStencilOpFail, EGLStencilOp IneStencilOpZFail, EGLStencilOp IneStencilOpPass);
+	inline void SetStencilOp(EStencilOp IN_eStencilOp);
+	inline void SetStencilOp(EStencilOp IN_eStencilOpFail, EStencilOp IN_eStencilOpZFail, EStencilOp IN_eStencilOpPass);
 
-	inline void SetPolygonMode(EGLCullFace IneCullFace, EGLPolygonMode InePolygoneMode);
+	inline void SetPolygonMode(ECullFace IN_eCullFace, EPolygonMode IN_ePolygoneMode);
 
-	inline void SetDepthFunc(EGLFunc const InrFlag);
+	inline void SetDepthFunc(EFunc const IN_rFlag);
 
-	inline void SetClearBuffer(uint32 IniClearFlag);
+	inline void SetClearBuffer(uint32 IN_iClearFlag);
 
-	inline void SetClearColor(float InfRGB, float InfAlpha);
-	inline void SetClearColor(float InfR, float InfG, float InfB, float InfAlpha);
-	inline void SetClearColor(vec3 const& InrColor, float InfAlpha);
+	inline void SetClearColor(float IN_fRGB, float IN_fAlpha);
+	inline void SetClearColor(float IN_fR, float IN_fG, float IN_fB, float IN_fAlpha);
+	inline void SetClearColor(vec3 const& IN_rColor, float IN_fAlpha);
 
 	inline EViewMode GetViewMode() const;
 
-	inline EGLCullFace GetCullFace() const;
-	inline EGLDrawBuffer GetDrawBuffer() const;
-	
+	inline ECullFace GetCullFace() const;
+	inline EDrawBuffer GetDrawBuffer() const;
+
 
 protected:
 	//TODO: in the future there will be a factory class making those!
 	Log rLog = Log("LogRenderer");
 
-	string TransModeToStr(EGLEnable IneEnable);
+	string TransModeToStr(EEnableMode IN_eEnable);
 
 private:
-	
-	uint32 iClearBufferBit = EGLClearBuffer::EGLC_ColorBufferBit;
+
+	uint32 iClearBufferBit = EClearBuffer::K_CLEAR_BUFFER_COLOR_BIT;
 
 	uint32 iStencilMask = 0xFF;
 
-	EGLCullFace eCullFace = EGLCullFace::EGLCF_Back;
-	EGLDrawBuffer eDrawBuffer = EGLDrawBuffer::EGLDB_Front;
-	EGLFunc eDepthFunc = EGLFunc::EGLDF_Less;
-	EGLFunc eStencilFunc = EGLFunc::EGLDF_GEqual;
-	EGLStencilOp eStencilOp = EGLStencilOp::EGLSO_Keep;
-	EGLPolygonMode ePolygonMode = EGLPolygonMode::EGLP_Fill;
-	EViewMode eViewMode = EViewMode::EVM_Solid;
+	ECullFace eCullFace = ECullFace::K_CULL_BACK;
+	EDrawBuffer eDrawBuffer = EDrawBuffer::K_DRAW_BUFFER_FRONT;
+	EFunc eDepthFunc = EFunc::K_FUNC_LESS;
+	EFunc eStencilFunc = EFunc::K_FUNC_GEQUAL;
+	EStencilOp eStencilOp = EStencilOp::K_STENCIL_KEEP;
+	EPolygonMode ePolygonMode = EPolygonMode::K_POLY_MODE_FILL;
+	EViewMode eViewMode = EViewMode::K_VIEW_MODE_SOLID;
 
 };
 
-inline void Renderer::EnableDepthMask(bool InbEnable) { glDepthMask(static_cast<GLboolean>(InbEnable)); }
+inline void Renderer::EnableDepthMask(bool IN_bEnable) { glDepthMask(static_cast<GLboolean>(IN_bEnable)); }
 
 inline void Renderer::Clear() { glClear(iClearBufferBit); }
 
-inline bool Renderer::IsModeEnabled(EGLEnable IneEnable) { return static_cast<bool>(glIsEnabled(static_cast<GLenum>(IneEnable))); }
+inline bool Renderer::IsModeEnabled(EEnableMode IN_eEnable) { return static_cast<bool>(glIsEnabled(static_cast<GLenum>(IN_eEnable))); }
 
-inline void Renderer::SetCullFace(EGLCullFace IneCullFace) { eCullFace = IneCullFace;  glCullFace(static_cast<GLenum>(eCullFace)); }
+inline void Renderer::SetCullFace(ECullFace IN_eCullFace) { eCullFace = IN_eCullFace;  glCullFace(static_cast<GLenum>(eCullFace)); }
 
-inline void Renderer::SetStencilMask(uint32 IniStencilMask) { iStencilMask = IniStencilMask;  glStencilMask(static_cast<GLuint>(iStencilMask)); }
+inline void Renderer::SetStencilMask(uint32 IN_iStencilMask) { iStencilMask = IN_iStencilMask;  glStencilMask(static_cast<GLuint>(iStencilMask)); }
 
-inline void Renderer::SetStencilFunc(EGLFunc IneFunc, int32 IniRef)
+inline void Renderer::SetStencilFunc(EFunc IN_eFunc, int32 IN_iRef)
 {
-	glStencilFunc(static_cast<GLenum>(IneFunc), static_cast<GLint>(IniRef), static_cast<GLuint>(iStencilMask));
+	glStencilFunc(static_cast<GLenum>(IN_eFunc), static_cast<GLint>(IN_iRef), static_cast<GLuint>(iStencilMask));
 }
 
-inline void Renderer::SetStencilFunc(EGLFunc IneFunc, int32 IniRef, uint32 IniMask) 
-{ 
-	glStencilFunc(static_cast<GLenum>(IneFunc), static_cast<GLint>(IniRef), static_cast<GLuint>(IniMask)); 
+inline void Renderer::SetStencilFunc(EFunc IN_eFunc, int32 IN_iRef, uint32 IN_iMask)
+{
+	glStencilFunc(static_cast<GLenum>(IN_eFunc), static_cast<GLint>(IN_iRef), static_cast<GLuint>(IN_iMask));
 }
 
-inline void Renderer::SetStencilOp(EGLStencilOp IneStencilOp)
+inline void Renderer::SetStencilOp(EStencilOp IN_eStencilOp)
 {
-	eStencilOp = IneStencilOp;
+	eStencilOp = IN_eStencilOp;
 	glStencilOp(static_cast<GLenum>(eStencilOp), static_cast<GLenum>(eStencilOp), static_cast<GLenum>(eStencilOp));
 }
 
-inline void Renderer::SetStencilOp(EGLStencilOp IneStencilOpFail, EGLStencilOp IneStencilOpZFail, EGLStencilOp IneStencilOpPass) 
-{ 
-	eStencilOp = IneStencilOpPass;
-
-	glStencilOp(static_cast<GLenum>(IneStencilOpFail), static_cast<GLenum>(IneStencilOpZFail), static_cast<GLenum>(eStencilOp));
-}
-
-inline void Renderer::SetPolygonMode(EGLCullFace IneCullFace, EGLPolygonMode InePolygoneMode)
+inline void Renderer::SetStencilOp(EStencilOp IN_eStencilOpFail, EStencilOp IN_eStencilOpZFail, EStencilOp IN_eStencilOpPass)
 {
-	ePolygonMode = InePolygoneMode;
-	glPolygonMode(static_cast<GLenum>(IneCullFace), static_cast<GLenum>(InePolygoneMode));
+	eStencilOp = IN_eStencilOpPass;
+
+	glStencilOp(static_cast<GLenum>(IN_eStencilOpFail), static_cast<GLenum>(IN_eStencilOpZFail), static_cast<GLenum>(eStencilOp));
+}
+
+inline void Renderer::SetPolygonMode(ECullFace IN_eCullFace, EPolygonMode IN_ePolygoneMode)
+{
+	ePolygonMode = IN_ePolygoneMode;
+	glPolygonMode(static_cast<GLenum>(IN_eCullFace), static_cast<GLenum>(IN_ePolygoneMode));
 }
 
 
-inline void Renderer::SetClearColor(float InfRGB, float InfAlpha) 
-{ 
-	glClearColor(static_cast<GLclampf>(InfRGB), static_cast<GLclampf>(InfRGB), static_cast<GLclampf>(InfRGB), static_cast<GLclampf>(InfAlpha));
+inline void Renderer::SetClearColor(float IN_fRGB, float IN_fAlpha)
+{
+	glClearColor(static_cast<GLclampf>(IN_fRGB), static_cast<GLclampf>(IN_fRGB), static_cast<GLclampf>(IN_fRGB), static_cast<GLclampf>(IN_fAlpha));
 }
 
-inline void Renderer::SetClearColor(float InfR, float InfG, float InfB, float InfAlpha) 
-{ 
-	glClearColor(static_cast<GLclampf>(InfR), static_cast<GLclampf>(InfG), static_cast<GLclampf>(InfB), static_cast<GLclampf>(InfAlpha));
+inline void Renderer::SetClearColor(float IN_fR, float IN_fG, float IN_fB, float IN_fAlpha)
+{
+	glClearColor(static_cast<GLclampf>(IN_fR), static_cast<GLclampf>(IN_fG), static_cast<GLclampf>(IN_fB), static_cast<GLclampf>(IN_fAlpha));
 }
 
-inline void Renderer::SetClearColor(vec3 const& InrColor, float InfAlpha) 
-{ 
-	glClearColor(static_cast<GLclampf>(InrColor.r), static_cast<GLclampf>(InrColor.g), static_cast<GLclampf>(InrColor.b), static_cast<GLclampf>(InfAlpha));
+inline void Renderer::SetClearColor(vec3 const& IN_rColor, float IN_fAlpha)
+{
+	glClearColor(static_cast<GLclampf>(IN_rColor.r), static_cast<GLclampf>(IN_rColor.g), static_cast<GLclampf>(IN_rColor.b), static_cast<GLclampf>(IN_fAlpha));
 }
 
-inline void Renderer::SetDepthFunc(EGLFunc const IneFunc) { glDepthFunc(static_cast<GLenum>(IneFunc)); }
+inline void Renderer::SetDepthFunc(EFunc const IN_eFunc) { glDepthFunc(static_cast<GLenum>(IN_eFunc)); }
 
-inline void Renderer::SetClearBuffer(uint32 IniClearFlag) { iClearBufferBit = IniClearFlag; }
+inline void Renderer::SetClearBuffer(uint32 IN_iClearFlag) { iClearBufferBit = IN_iClearFlag; }
 
 inline EViewMode Renderer::GetViewMode() const { return eViewMode;  }
 
-inline EGLCullFace Renderer::GetCullFace() const { return eCullFace; }
+inline ECullFace Renderer::GetCullFace() const { return eCullFace; }
 
-inline EGLDrawBuffer Renderer::GetDrawBuffer() const { return eDrawBuffer; }
-
-
-
+inline EDrawBuffer Renderer::GetDrawBuffer() const { return eDrawBuffer; }

@@ -14,10 +14,10 @@ class MaterialBase
 public:
     MaterialBase();
 
-    virtual inline void SetShader(Shader* InShader) noexcept = 0;
-    virtual inline void SetTextureList(vector<Texture> const& InTextureList) noexcept = 0;
+    virtual inline void SetShader(Shader* IN_pShader) noexcept = 0;
+    virtual inline void SetTextureList(vector<Texture> const& IN_rTextureList) noexcept = 0;
 
-    virtual inline void AddTexture(Texture const& InTexture) noexcept = 0;
+    virtual inline void AddTexture(Texture const& IN_rTexture) noexcept = 0;
 
     virtual inline void ClearTextureList() noexcept = 0;
 
@@ -28,7 +28,7 @@ public:
 
 
 protected:
-    Shader* rShader;
+    Shader* pShader;
     vector<Texture> rTextureList;
 
 private:
@@ -43,10 +43,10 @@ class Material : MaterialBase
 {
     Material();
 
-    inline void SetShader(Shader* InShader) noexcept;
-    inline void SetTextureList(vector<Texture> const& InTextureList) noexcept;
+    inline void SetShader(Shader* IN_pShader) noexcept;
+    inline void SetTextureList(vector<Texture> const& IN_rTextureList) noexcept;
 
-    inline void AddTexture(Texture const& InTexture) noexcept;
+    inline void AddTexture(Texture const& IN_rTexture) noexcept;
 
     inline void ClearTextureList() noexcept;
 
@@ -58,12 +58,12 @@ class Material : MaterialBase
 };
 
 
-inline void Material::SetShader(Shader* InShader) noexcept {rShader = InShader;}
-inline void Material::SetTextureList(vector<Texture> const& InTextureList) noexcept {rTextureList = InTextureList;}
+inline void Material::SetShader(Shader* IN_pShader) noexcept {pShader = IN_pShader;}
+inline void Material::SetTextureList(vector<Texture> const& IN_rTextureList) noexcept {rTextureList = IN_rTextureList;}
 
-inline void Material::AddTexture(Texture const& InTexture) noexcept {rTextureList.push_back(InTexture);}
+inline void Material::AddTexture(Texture const& IN_rTexture) noexcept {rTextureList.push_back(IN_rTexture);}
 
 inline void Material::ClearTextureList() noexcept {rTextureList.clear();}
 
-inline Shader* Material::GetShader() const noexcept {return rShader;}
+inline Shader* Material::GetShader() const noexcept {return pShader;}
 inline vector<Texture> Material::GetTextureList() const noexcept {return rTextureList;}

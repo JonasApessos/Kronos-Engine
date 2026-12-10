@@ -8,16 +8,16 @@
 #include "Log.h"
 #include "Canvas.h"
 
-using std::string;
+using std::string, std::to_string;
 
 /** @class App
 * 	@brief class to manage the application
-* 
+*
 */
 class App
 {
 public:
-	App(int iniCommandIndex, char** IncCommandArguments); /*!< @brief default constructor*/
+	App(int IN_iCommandIndex, char** IN_cCommandArguments); /*!< @brief default constructor*/
 
 	~App(); /*!< @brief default destructor*/
 
@@ -29,7 +29,7 @@ public:
 
 	bool Init(Canvas const* InrCanvas);
 
-	inline bool IsInitSuccess() const; /*!< @return bool @brief true on succesful init*/
+	inline bool IsInitSuccess() const; /*!< @return bool @brief true on succesful IN_it*/
 
 	inline string GetAppName() const;
 
@@ -58,7 +58,7 @@ private:
 
 	void DestroyImguiContext();
 
-	void GLFWErrorCallback(int IniErrorCode, const char* IncDescription);
+	void GLFWErrorCallback(int IN_iErrorCode, const char* IN_cDescription);
 };
 
 inline bool App::IsInitSuccess() const { return bIsInitSuccess; }

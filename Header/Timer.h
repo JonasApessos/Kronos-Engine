@@ -21,9 +21,9 @@ callback*/
 struct SInfoTimer
 {
     uint64 iHashID = 0;
-    char* cName = nullptr;
-    Timer* rTimer = nullptr;
-    void (*rCallback)() = nullptr;
+    char* pName = nullptr;
+    Timer* pTimer = nullptr;
+    void (*pCallback)() = nullptr;
 };
 
 /** @class Timer
@@ -36,7 +36,7 @@ public:
     bool bAutostart = true;
 
     Timer();
-    Timer(bool InbRunOnce, bool InbAutostart);
+    Timer(bool IN_bRunOnce, bool IN_bAutostart);
 
     inline void Start();
     inline void End();
@@ -73,7 +73,7 @@ inline duration<double> Timer::GetElapsedTime()
 class ManagerTimer
 {
     public:
-        int8 Queue(SInfoTimer & InrInfoTimer);
+        int8 Queue(SInfoTimer & IN_rInfoTimer);
 
         void ExecQueue();
 

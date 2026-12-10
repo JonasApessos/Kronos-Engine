@@ -2,60 +2,60 @@
 
 GeomGenerator::GeomGenerator() { Init(); }
 
-GeomGenerator::GeomGenerator(uint32 IniVertexNum, uint32 IniHorizontalSub, uint32 IniVerticalSub) :
-iVertexNum(IniVertexNum) { Init(); }
+GeomGenerator::GeomGenerator(uint32 IN_iVertNum, uint32 IN_iHorizontalSub, uint32 IN_iVerticalSub) :
+iVertNum(IN_iVertNum) { Init(); }
 
-GeomGenerator::GeomGenerator(GeomGenerator const& InrGeomGenerator)
+GeomGenerator::GeomGenerator(GeomGenerator const& IN_rGeomGen)
 {
-    iVertexNum = InrGeomGenerator.iVertexNum;
+    iVertNum = IN_rGeomGen.iVertNum;
 
     Init();
 }
 
-GeomGenerator::GeomGenerator(GeomGenerator&& InrGeomGenerator)
+GeomGenerator::GeomGenerator(GeomGenerator&& IN_rGeomGen)
 {
-    if(this != &InrGeomGenerator)
-        iVertexNum = InrGeomGenerator.iVertexNum;
+    if(this != &IN_rGeomGen)
+        iVertNum = IN_rGeomGen.iVertNum;
 }
 
-GeomGenerator GeomGenerator::operator=(GeomGenerator const& InrGeomGenerator)
+GeomGenerator GeomGenerator::operator=(GeomGenerator const& IN_rGeomGen)
 {
-    iVertexNum = InrGeomGenerator.iVertexNum;
+    iVertNum = IN_rGeomGen.iVertNum;
 
-    return InrGeomGenerator;
+    return IN_rGeomGen;
 }
 
-GeomGenerator GeomGenerator::operator=(GeomGenerator&& InrGeomGenerator)
+GeomGenerator GeomGenerator::operator=(GeomGenerator&& IN_rGeomGen)
 {
-    if(this != &InrGeomGenerator)
-        iVertexNum = InrGeomGenerator.iVertexNum;
+    if(this != &IN_rGeomGen)
+        iVertNum = IN_rGeomGen.iVertNum;
 
     return *this;
 }
 
-void GeomGenerator::SetVertexPosition(vec3 const& InrVector) 
+void GeomGenerator::SetVertexPosition(vec3 const& IN_rVect)
 {
-    uint32 iLoopIndex = 0;
+    uint32 iVertIndex = 0;
 
-    while(iLoopIndex < rVectorList.size())
+    while(iVertIndex < rVectList.size())
     {
-        rVectorList[iLoopIndex].SetPosition(InrVector);
+        rVectList[iVertIndex].SetPosition(IN_rVect);
 
-        ++iLoopIndex;
+        ++iVertIndex;
     }
 }
 
-void GeomGenerator::SetVertexPosition(vector<vec3> const& InrVectorList) 
+void GeomGenerator::SetVertexPosition(vector<vec3> const& IN_rVectList)
 {
-    uint32 iLoopIndex = 0;
+    uint32 iVertIndex = 0;
 
-    uint32 iSize = static_cast<uint32>((rVectorList.size() - InrVectorList.size()) ? rVectorList.size() : InrVectorList.size());
+    uint32 iSize = static_cast<uint32>((rVectList.size() - IN_rVectList.size()) ? rVectList.size() : IN_rVectList.size());
 
-    while(iLoopIndex < iSize)
+    while(iVertIndex < iSize)
     {
-        rVectorList[iLoopIndex].SetPosition(InrVectorList[iLoopIndex]);
+        rVectList[iVertIndex].SetPosition(IN_rVectList[iVertIndex]);
 
-        ++iLoopIndex;
+        ++iVertIndex;
     }
 }
 
@@ -64,14 +64,14 @@ void GeomGenerator::VertexLoop()
 
 }
 
-void GeomGenerator::Init() 
+void GeomGenerator::Init()
 {
-    uint32 iLoopIndex = 0;
+    uint32 iVertIndex = 0;
 
-    while(iLoopIndex < iVertexNum)
+    while(iVertIndex < iVertNum)
     {
-        rVectorList.push_back(SVector());
+        rVectList.push_back(SVector());
 
-        ++iLoopIndex;
+        ++iVertIndex;
     }
 }

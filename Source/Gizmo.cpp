@@ -6,7 +6,7 @@ GizmoBase::GizmoBase()
 }
 
 //-------------<GIZMO TRANSLATE>-------------//
-void GizmoTranslate::ConstructGizmo()
+void GizmoTranslate::GenGizmo()
 {
     SShapePrimCone rCone(4, 0.1f, 0.2f);
     SShapePrimLine rLine(1.0f);
@@ -66,7 +66,7 @@ void GizmoTranslate::ConstructGizmo()
 
 
 //-------------<GIZMO ROTATE>-------------//
-void GizmoRotate::ConstructGizmo()
+void GizmoRotate::GenGizmo()
 {
     SShapePrimCircle rCircle(64, 1.f);
     SShapePrimSphere rSphere(16,16,0.05f,1.0f);
@@ -120,7 +120,7 @@ void GizmoRotate::ConstructGizmo()
 }
 
 //-------------<GIZMO SCALE>-------------//
-void GizmoScale::ConstructGizmo()
+void GizmoScale::GenGizmo()
 {
     SShapePrimCube rCube(0.1f, 0.1f);
     SShapePrimLine rLine(1.f);
@@ -173,14 +173,14 @@ void GizmoScale::ConstructGizmo()
 }
 
 //-------------<GIZMO TRANSFORM>-------------//
-void GizmoTransform::ConstructGizmo()
+void GizmoTransform::GenGizmo()
 {
-    ConstructTranslate();
-    ConstructRotate();
-    ConstructScale();
+    GenGizmoTranslate();
+    GenGizmoRotate();
+    GenGizmoScale();
 }
 
-void GizmoTransform::ConstructTranslate()
+void GizmoTransform::GenGizmoTranslate()
 {
     SShapePrimCone rCone(4, 0.1f, 0.2f);
     SShapePrimLine rLine(1.0f);
@@ -237,7 +237,7 @@ void GizmoTransform::ConstructTranslate()
     AddMesh(rMesh);
 }
 
-void GizmoTransform::ConstructRotate()
+void GizmoTransform::GenGizmoRotate()
 {
     SShapePrimCircle rCircle(64, 1.f);
     SShapePrimSphere rSphere(16,16,0.05f,1.0f);
@@ -289,7 +289,7 @@ void GizmoTransform::ConstructRotate()
     AddMesh(rMesh);
 }
 
-void GizmoTransform::ConstructScale()
+void GizmoTransform::GenGizmoScale()
 {
     SShapePrimCube rCube(0.1f, 0.1f);
     SShapePrimLine rLine(1.f);

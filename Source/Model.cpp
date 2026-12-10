@@ -1,25 +1,25 @@
 #include "Model.h"
 
-Model::Model() : 
+Model::Model() :
 rLog() {}
 
-Model::Model(vector<Mesh> const& InrMeshes) : 
-rMeshes(InrMeshes) {}
+Model::Model(vector<Mesh> const& IN_rMeshes) :
+rMeshes(IN_rMeshes) {}
 
-Model::Model(Model const& InrModel) : 
-rLog(InrModel.rLog),
-rMeshes(InrModel.rMeshes),
-rTransform(InrModel.rTransform) {}
+Model::Model(Model const& IN_rModel) :
+rLog(IN_rModel.rLog),
+rMeshes(IN_rModel.rMeshes),
+rTransform(IN_rModel.rTransform) {}
 
-Model::Model(Model&& InrModel)
+Model::Model(Model&& IN_rModel)
 {
-    if(this != &InrModel)
+    if(this != &IN_rModel)
     {
-        rLog = InrModel.rLog;
-        rMeshes = InrModel.rMeshes;
-        rTransform = InrModel.rTransform;
+        rLog = IN_rModel.rLog;
+        rMeshes = IN_rModel.rMeshes;
+        rTransform = IN_rModel.rTransform;
 
-        InrModel.rMeshes.clear();
+        IN_rModel.rMeshes.clear();
     }
 }
 
@@ -27,46 +27,46 @@ Model::~Model() { Destroy(); }
 
 void Model::Destroy() {}
 
-Model Model::operator=(Model const& InrModel)
+Model Model::operator=(Model const& IN_rModel)
 {
-    rLog = InrModel.rLog;
-    rMeshes = InrModel.rMeshes;
-    rTransform = InrModel.rTransform;
+    rLog = IN_rModel.rLog;
+    rMeshes = IN_rModel.rMeshes;
+    rTransform = IN_rModel.rTransform;
 
-    return InrModel;
+    return IN_rModel;
 }
 
-Model& Model::operator=(Model&& InrModel)
+Model& Model::operator=(Model&& IN_rModel)
 {
-    if(this != &InrModel)
+    if(this != &IN_rModel)
     {
-        rLog = InrModel.rLog;
-        rMeshes = InrModel.rMeshes;
-        rTransform = InrModel.rTransform;
+        rLog = IN_rModel.rLog;
+        rMeshes = IN_rModel.rMeshes;
+        rTransform = IN_rModel.rTransform;
     }
 
-    return InrModel;
+    return IN_rModel;
 }
 
-void Model::Draw(Shader& InrShader)
+void Model::Draw(Shader& IN_rShader)
 {
     vector<Mesh>::iterator rIt = rMeshes.begin();
 
     while(rIt != rMeshes.end())
-    {        
-        rIt->Draw(InrShader);
+    {
+        rIt->Draw(IN_rShader);
 
         ++rIt;
     }
 }
 
-void Model::RemoveMesh(uint64 IniHash)
+void Model::RemoveMesh(uint64 IN_iHash)
 {
 	vector<Mesh>::iterator rIt = rMeshes.begin();
 
 	while(rIt != rMeshes.end())
 	{
-		if(static_cast<Mesh>(*rIt).GetHash() == IniHash)
+		if(static_cast<Mesh>(*rIt).GetHash() == IN_iHash)
 		{
 			rMeshes.erase(rIt);
 
@@ -78,15 +78,15 @@ void Model::RemoveMesh(uint64 IniHash)
 }
 
 //Get Mesh from the Model by id
-bool Model::GetMesh(uint64 IniHash, Mesh& InrMesh)
+bool Model::GetMesh(uint64 IN_iHash, Mesh& IN_rMesh)
 {
 	vector<Mesh>::iterator rIt = rMeshes.begin();
 
 	while(rIt != rMeshes.end())
 	{
-		if(static_cast<Mesh>(*rIt).GetHash() == IniHash)		
+		if(static_cast<Mesh>(*rIt).GetHash() == IN_iHash)
         {
-			InrMesh = *rIt;
+			IN_rMesh = *rIt;
 
             return true;
         }

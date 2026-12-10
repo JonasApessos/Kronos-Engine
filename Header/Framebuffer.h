@@ -10,61 +10,61 @@
 using KronosPrim::int32, KronosPrim::uint32;
 using std::cout, std::cerr, std::to_string;
 
-/** @enum EGLFramebufferStatus
+/** @enum EFramebufferStatus
 * 	@brief enum for opengl framebuffer status*/
-enum class EGLFramebufferStatus : uint32
+enum class EFramebufferStatus : uint32
 {
-	EGLFS_Complete = GL_FRAMEBUFFER_COMPLETE,
-	EGLFS_Undefined = GL_FRAMEBUFFER_UNDEFINED,
-	EGLFS_IncompleteAttachment = GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT,
-	EGLFS_IncompleteMissingAttachment = GL_FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT,
-	EGLFS_IncompleteDrawBuffer = GL_FRAMEBUFFER_INCOMPLETE_DRAW_BUFFER,
-	EGLFS_IncompleteReadBuffer = GL_FRAMEBUFFER_INCOMPLETE_READ_BUFFER,
-	EGLFS_Unsupported = GL_FRAMEBUFFER_UNSUPPORTED,
-	EGLFS_IncompleteMultisample = GL_FRAMEBUFFER_INCOMPLETE_MULTISAMPLE,
-	EGLFS_IncompleteLayerTargets = GL_FRAMEBUFFER_INCOMPLETE_LAYER_TARGETS
+	K_FRAMEBUFFER_STATUS_COMPLETE = GL_FRAMEBUFFER_COMPLETE,
+	K_FRAMEBUFFER_STATUS_UNDEFINED = GL_FRAMEBUFFER_UNDEFINED,
+	K_FRAMEBUFFER_STATUS_INCOMPLETE_ATTACHMENT = GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT,
+	K_FRAMEBUFFER_STATUS_INCOMPLETE_MISSING_ATTACHMENT = GL_FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT,
+	K_FRAMEBUFFER_STATUS_INCOMPLETE_DRAW_BUFFER = GL_FRAMEBUFFER_INCOMPLETE_DRAW_BUFFER,
+	K_FRAMEBUFFER_STATUS_INCOMPLETE_READ_BUFFER = GL_FRAMEBUFFER_INCOMPLETE_READ_BUFFER,
+	K_FRAMEBUFFER_STATUS_UNSUPPORTED = GL_FRAMEBUFFER_UNSUPPORTED,
+	K_FRAMEBUFFER_STATUS_INCOMPLETE_MULTISAMPLE = GL_FRAMEBUFFER_INCOMPLETE_MULTISAMPLE,
+	K_FRAMEBUFFER_STATUS_INCOMPLETE_LAYER_TARGETS = GL_FRAMEBUFFER_INCOMPLETE_LAYER_TARGETS
 };
 
-/** @enum EGLFramebufferOp
+/** @enum EFramebufferOp
 * 	@brief enum for opengl framebuffer operation*/
-enum class EGLFramebufferOp : uint32
+enum class EFramebufferOp : uint32
 {
-	EGLFO_Draw = GL_DRAW_FRAMEBUFFER,
-	EGLFO_Read = GL_READ_FRAMEBUFFER,
-	EGLFO_FrameBuffer = GL_FRAMEBUFFER
+	K_FRAMEBUFFER_OP_DRAW = GL_DRAW_FRAMEBUFFER,
+	K_FRAMEBUFFER_OP_READ = GL_READ_FRAMEBUFFER,
+	K_FRAMEBUFFER_OP_FRAMEBUFFER = GL_FRAMEBUFFER
 };
 
-/** @enum EGLFramebufferAttach
+/** @enum EFramebufferAttach
 * 	@brief enum for opengl framebuffer attachment type*/
-enum class EGLFramebufferAttach : uint32
+enum class EFramebufferAttach : uint32
 {
-	EGLFA_Color = GL_COLOR_ATTACHMENT0,
-	EGLFA_Depth = GL_DEPTH_ATTACHMENT,
-	EGLFA_Stencil = GL_STENCIL_ATTACHMENT,
-	EGLFA_DepthStencil = GL_DEPTH_STENCIL_ATTACHMENT,
+	K_FRAMEBUFFER_ATTACH_COLOR = GL_COLOR_ATTACHMENT0,
+	K_FRAMEBUFFER_ATTACH_DEPTH = GL_DEPTH_ATTACHMENT,
+	K_FRAMEBUFFER_ATTACH_STENCIL = GL_STENCIL_ATTACHMENT,
+	K_FRAMEBUFFER_ATTACH_DEPTH_STENCIL = GL_DEPTH_STENCIL_ATTACHMENT,
 };
 
-/** @enum EGLFrambufferCubemap
+/** @enum EFrambufferCubemap
 * 	@brief enum for opengl framebuffer Cubemap coord*/
-enum class EGLFrambufferCubemap : uint32
+enum class EFrambufferCubemap : uint32
 {
-	EGLFC_TexturePosX = GL_TEXTURE_CUBE_MAP_POSITIVE_X,
-	EGLFC_TextureNegX = GL_TEXTURE_CUBE_MAP_NEGATIVE_X,
-	EGLFC_TexturePosY = GL_TEXTURE_CUBE_MAP_POSITIVE_Y,
-	EGLFC_TextureNegY = GL_TEXTURE_CUBE_MAP_NEGATIVE_Y,
-	EGLFC_TexturePosZ = GL_TEXTURE_CUBE_MAP_POSITIVE_Z,
-	EGLFC_TextureNegZ = GL_TEXTURE_CUBE_MAP_NEGATIVE_Z
+	K_FRAMEBUFFER_CUBEMAP_TEX_POS_X = GL_TEXTURE_CUBE_MAP_POSITIVE_X,
+	K_FRAMEBUFFER_CUBEMAP_TEX_NEG_X = GL_TEXTURE_CUBE_MAP_NEGATIVE_X,
+	K_FRAMEBUFFER_CUBEMAP_TEX_POS_Y = GL_TEXTURE_CUBE_MAP_POSITIVE_Y,
+	K_FRAMEBUFFER_CUBEMAP_TEX_NEG_Y = GL_TEXTURE_CUBE_MAP_NEGATIVE_Y,
+	K_FRAMEBUFFER_CUBEMAP_TEX_POS_Z = GL_TEXTURE_CUBE_MAP_POSITIVE_Z,
+	K_FRAMEBUFFER_CUBEMAP_TEX_NEG_Z = GL_TEXTURE_CUBE_MAP_NEGATIVE_Z
 };
 
-/** @enum EGLFramebufferTex
+/** @enum EFramebufferTex
 * 	@brief enum for opengl framebuffer texture type*/
-enum class EGLFramebufferTex : uint32
+enum class EFramebufferTex : uint32
 {
-	EGLFT_Texture1D = GL_TEXTURE_1D,
-	EGLFT_Texture2D = GL_TEXTURE_2D,
-	EGLFT_Texture3D = GL_TEXTURE_3D,
-	EGLFT_TextureRect = GL_TEXTURE_RECTANGLE,	
-	EGLFT_Texture2DMultisample = GL_TEXTURE_2D_MULTISAMPLE
+	K_FRAMEBUFFER_TEX_1D = GL_TEXTURE_1D,
+	K_FRAMEBUFFER_TEX_2D = GL_TEXTURE_2D,
+	K_FRAMEBUFFER_TEX_3D = GL_TEXTURE_3D,
+	K_FRAMEBUFFER_TEX_RECT = GL_TEXTURE_RECTANGLE,
+	K_FRAMEBUFFER_TEX_2D_MULTISAMPLE = GL_TEXTURE_2D_MULTISAMPLE
 };
 
 /** @class Framebuffer
@@ -74,17 +74,17 @@ class Framebuffer
 public:
 	uint32 iFrameBufferID = 0;
 
-	EGLFramebufferOp eFramebufferOp = EGLFramebufferOp::EGLFO_FrameBuffer;
-	EGLFramebufferAttach eFramebufferAttach = EGLFramebufferAttach::EGLFA_Color;
-	EGLFramebufferTex eFramebufferTex = EGLFramebufferTex::EGLFT_Texture2D;
+	EFramebufferOp eFramebufferOp = EFramebufferOp::K_FRAMEBUFFER_OP_FRAMEBUFFER;
+	EFramebufferAttach eFramebufferAttach = EFramebufferAttach::K_FRAMEBUFFER_ATTACH_COLOR;
+	EFramebufferTex eFramebufferTex = EFramebufferTex::K_FRAMEBUFFER_TEX_2D;
 
 	int32 iLevel = 0;
 
-	Framebuffer(EGLFramebufferOp IneFrameBufferOp, EGLFramebufferAttach IneFramebufferAttach, EGLFramebufferTex IneFramebufferTex, Texture* InrTexture, int32 IniLevel);
-	Framebuffer(Framebuffer const& InrFramebuffer);
-	Framebuffer(Framebuffer&& InrFramebuffer) noexcept;
+	Framebuffer(EFramebufferOp IN_eFrameBufferOp, EFramebufferAttach IN_eFramebufferAttach, EFramebufferTex IN_eFramebufferTex, Texture* IN_pTexture, int32 IN_iLevel);
+	Framebuffer(Framebuffer const& IN_rFramebuffer);
+	Framebuffer(Framebuffer&& IN_rFramebuffer) noexcept;
 
-	Framebuffer& operator=(Framebuffer&& InrFramebuffer) noexcept;
+	Framebuffer& operator=(Framebuffer&& IN_rFramebuffer) noexcept;
 
 	~Framebuffer();
 
@@ -95,28 +95,28 @@ public:
 	void CheckFramebufferState();
 
 	//Set
-	inline void SetLevel(int32 IniLevel) noexcept;
+	inline void SetLevel(int32 IN_iLevel) noexcept;
 
-	inline void SetTexture(Texture* InrTexture) noexcept;
+	inline void SetTexture(Texture* IN_pTexture) noexcept;
 
-	inline void SetFramebufferOp(EGLFramebufferOp IneFramebufferOp) noexcept;
-	inline void SetFramebufferAttach(EGLFramebufferAttach IneFramebufferAttach) noexcept;
-	inline void SetFramebufferTex(EGLFramebufferTex IneFramebufferTex) noexcept;
+	inline void SetFramebufferOp(EFramebufferOp IN_eFramebufferOp) noexcept;
+	inline void SetFramebufferAttach(EFramebufferAttach IN_eFramebufferAttach) noexcept;
+	inline void SetFramebufferTex(EFramebufferTex IN_eFramebufferTex) noexcept;
 
 	//Get
 	constexpr inline int32 GetLevel() const noexcept;
 
 	constexpr inline Texture& GetTexture() const noexcept;
 
-	constexpr inline EGLFramebufferOp GetFramebufferOp() const noexcept;
-	constexpr inline EGLFramebufferAttach GetFramebufferAttach() const noexcept;
-	constexpr inline EGLFramebufferTex GetFramebufferTex() const noexcept;
-	
-	
+	constexpr inline EFramebufferOp GetFramebufferOp() const noexcept;
+	constexpr inline EFramebufferAttach GetFramebufferAttach() const noexcept;
+	constexpr inline EFramebufferTex GetFramebufferTex() const noexcept;
+
+
 protected:
 	Log rLog = Log("LogFrameBuffer");
 
-	Texture* rTexture;
+	Texture* pTexture;
 
 	void CreateBuffer();
 
@@ -125,14 +125,14 @@ private:
 };
 
 
-inline void Framebuffer::SetLevel(int32 IniLevel) noexcept { iLevel = IniLevel; }
-inline void Framebuffer::SetTexture(Texture* InrTexture) noexcept { rTexture = InrTexture; }
-inline void Framebuffer::SetFramebufferOp(EGLFramebufferOp IneFramebufferOp) noexcept { eFramebufferOp = IneFramebufferOp; }
-inline void Framebuffer::SetFramebufferAttach(EGLFramebufferAttach IneFramebufferAttach) noexcept { eFramebufferAttach = IneFramebufferAttach; }
-inline void Framebuffer::SetFramebufferTex(EGLFramebufferTex IneFramebufferTex) noexcept { eFramebufferTex = IneFramebufferTex; }
+inline void Framebuffer::SetLevel(int32 IN_iLevel) noexcept { iLevel = IN_iLevel; }
+inline void Framebuffer::SetTexture(Texture* IN_pTexture) noexcept { pTexture = IN_pTexture; }
+inline void Framebuffer::SetFramebufferOp(EFramebufferOp IN_eFramebufferOp) noexcept { eFramebufferOp = IN_eFramebufferOp; }
+inline void Framebuffer::SetFramebufferAttach(EFramebufferAttach IN_eFramebufferAttach) noexcept { eFramebufferAttach = IN_eFramebufferAttach; }
+inline void Framebuffer::SetFramebufferTex(EFramebufferTex IN_eFramebufferTex) noexcept { eFramebufferTex = IN_eFramebufferTex; }
 
 constexpr int32 Framebuffer::GetLevel() const noexcept { return iLevel; }
-constexpr inline Texture& Framebuffer::GetTexture() const noexcept { return *rTexture; }
-constexpr inline EGLFramebufferOp Framebuffer::GetFramebufferOp() const noexcept { return eFramebufferOp; }
-constexpr inline EGLFramebufferAttach Framebuffer::GetFramebufferAttach() const noexcept { return eFramebufferAttach; }
-constexpr inline EGLFramebufferTex Framebuffer::GetFramebufferTex() const noexcept { return eFramebufferTex; }
+constexpr inline Texture& Framebuffer::GetTexture() const noexcept { return *pTexture; }
+constexpr inline EFramebufferOp Framebuffer::GetFramebufferOp() const noexcept { return eFramebufferOp; }
+constexpr inline EFramebufferAttach Framebuffer::GetFramebufferAttach() const noexcept { return eFramebufferAttach; }
+constexpr inline EFramebufferTex Framebuffer::GetFramebufferTex() const noexcept { return eFramebufferTex; }

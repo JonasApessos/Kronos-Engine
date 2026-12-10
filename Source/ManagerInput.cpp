@@ -10,86 +10,90 @@ SMouseScrollInputFrame ManagerInput::rMouseScrollInputFrame = SMouseScrollInputF
 
 uint64 ManagerInput::iInputHandlerID = 0;
 
-GLFWwindow* ManagerInput::rCurrentWindowInput = nullptr;
+GLFWwindow* ManagerInput::pCurrentWindowInput = nullptr;
 
-ManagerInput* ManagerInput::rInputManager = nullptr;
+ManagerInput* ManagerInput::pInputManager = nullptr;
 
 ManagerInput* ManagerInput::GetInstance()
 {
-	if(rInputManager == nullptr)
-		rInputManager = new ManagerInput();
+	if(pInputManager == nullptr)
+		pInputManager = new ManagerInput();
 
-	return rInputManager;
+	return pInputManager;
 }
 
-void ManagerInput::BindInput(string const& InsName,
-EInputKey IneInputKey,
-EInputState IneInputState,
-void (*InrCallback)())
+void ManagerInput::BindInput(string const& IN_sName,
+EInputKey IN_eInputKey,
+EInputState IN_eInputState,
+void (*IN_pCallback)())
 {
-	rKeyboardKeyList[EDeviceType::EDT_Keyboard].push_back(
+	rKeyboardKeyList[EDeviceType::K_DEVICE_TYPE_KEYBOARD].push_back(
 		SInputInfo(
-			InsName,
-			static_cast<int32>(IneInputKey),
-			static_cast<int32>(IneInputState),
+			IN_sName,
+			static_cast<int32>(IN_eInputKey),
+			static_cast<int32>(IN_eInputState),
 			0,
-			*InrCallback));
+			*IN_pCallback));
 }
 
-void ManagerInput::BindInput(string const& InsName,
-EMouseKey IneInputMouseKey,
-EInputState IneInputState,
-void (*InrCallback)())
+void ManagerInput::BindInput(string const& IN_sName,
+EMouseKey IN_eInputMouseKey,
+EInputState IN_eInputState,
+void (*IN_pCallback)())
 {
-	rKeyboardKeyList[EDeviceType::EDT_Mouse].push_back(
+	rKeyboardKeyList[EDeviceType::K_DEVICE_TYPE_MOUSE].push_back(
 		SInputInfo(
-			InsName,
-			static_cast<int32>(IneInputMouseKey),
-			static_cast<int32>(IneInputState),
+			IN_sName,
+			static_cast<int32>(IN_eInputMouseKey),
+			static_cast<int32>(IN_eInputState),
 			0,
-			*InrCallback));
+			*IN_pCallback));
 }
 
-void ManagerInput::BindInput(string const& InsName, EDeviceType IneDeviceType, void (*InrCallback)())
+void ManagerInput::BindInput(string const& IN_sName, EDeviceType IN_eDeviceType, void (*IN_pCallback)())
 {
-	rKeyboardKeyList[IneDeviceType].push_back(SInputInfo(InsName, 0, 0, 0, *InrCallback));
+	rKeyboardKeyList[IN_eDeviceType].push_back(SInputInfo(IN_sName, 0, 0, 0, *IN_pCallback));
 }
 
-void ManagerInput::OnKey(GLFWwindow* InrWindow, int IniKeyCode, int IniScanCode, int IniAction, int IniMods)
+//TODO: Organize and improve key detection and execution!
+void ManagerInput::OnKey(GLFWwindow* IN_rWindow, int IN_iKeyCode, int IN_iScanCode, int IN_iAction, int IN_iMods)
 {
 	for (map<EDeviceType, vector<SInputInfo>>::iterator::value_type &rIt : rKeyboardKeyList)
 	{
 		for(size_t i = 0; i < rIt.second.size(); i++)
 		{
-			rIt.second[i].iCurrentInputState = glfwGetKey(InrWindow, rIt.second[i].iInputKey);
-			rIt.second[i].bIsInputConsumed = !(static_cast<EInputState>(rIt.second[i].iCurrentInputState) == EInputState::EIS_Press);
+		    if (IN_iKeyCode == rIt.second[i].iInputKey)
+            {
+    			rIt.second[i].iCurrentInputState = glfwGetKey(IN_rWindow, rIt.second[i].iInputKey);
+    			rIt.second[i].bIsInputConsumed = !(static_cast<EInputState>(rIt.second[i].iCurrentInputState) == EInputState::K_INPUT_STATE_PRESS);
+			}
 		}
 	}
 }
 
-void ManagerInput::OnMousePos(GLFWwindow* InrWindow, double IndPosX, double IndPosY)
+void ManagerInput::OnMousePos(GLFWwindow* IN_rWindow, double IN_dPosX, double IN_dPosY)
 {
-	rMouseMotionInputFrame.dXPos = IndPosX;
-	rMouseMotionInputFrame.dYPos = IndPosY;
+	rMouseMotionInputFrame.dXPos = IN_dPosX;
+	rMouseMotionInputFrame.dYPos = IN_dPosY;
 
-	rMouseMotionInputFrame.IsInputConsumed = false;
+	rMouseMotionInputFrame.bIsInputConsumed = false;
 }
 
-void ManagerInput::OnMouseButton(GLFWwindow* InrWindow, int IniButton, int IniAction, int IniMods)
+void ManagerInput::OnMouseButton(GLFWwindow* IN_rWindow, int IN_iButton, int IN_iAction, int IN_iMods)
 {
-	rMouseInputFrame.eMouseKey = static_cast<EMouseKey>(IniButton);
-	rMouseInputFrame.eInputState = static_cast<EInputState>(IniAction);
-	rMouseInputFrame.iMods = static_cast<EMod>(IniMods);
+	rMouseInputFrame.eMouseKey = static_cast<EMouseKey>(IN_iButton);
+	rMouseInputFrame.eInputState = static_cast<EInputState>(IN_iAction);
+	rMouseInputFrame.iMods = static_cast<EMod>(IN_iMods);
 
-	rMouseInputFrame.IsInputConsumed = false;
+	rMouseInputFrame.bIsInputConsumed = false;
 }
 
-void ManagerInput::OnScroll(GLFWwindow* InrWindow, double IndOffsetX, double IndOffsetY)
+void ManagerInput::OnScroll(GLFWwindow* IN_rWindow, double IN_dOffsetX, double IN_dOffsetY)
 {
-	rMouseScrollInputFrame.dScrollX = IndOffsetX;
-	rMouseScrollInputFrame.dScrollY = IndOffsetY;
+	rMouseScrollInputFrame.dScrollX = IN_dOffsetX;
+	rMouseScrollInputFrame.dScrollY = IN_dOffsetY;
 
-	rMouseScrollInputFrame.IsInputConsumed = false;
+	rMouseScrollInputFrame.bIsInputConsumed = false;
 }
 
 void ManagerInput::ProcessInput()
@@ -98,59 +102,59 @@ void ManagerInput::ProcessInput()
 	{
 		switch(rIt.first)
 		{
-			case EDeviceType::EDT_Keyboard:
+			case EDeviceType::K_DEVICE_TYPE_KEYBOARD:
 				CallKeyInputList(rIt.second);
 				break;
 
-			case EDeviceType::EDT_Mouse:
+			case EDeviceType::K_DEVICE_TYPE_MOUSE:
 				CallMousePosList(rIt.second);
 				CallMouseButtonInputList(rIt.second);
 				CallScrollInputList(rIt.second);
 				break;
 
 			//TODO: Handle gamepad input
-			case EDeviceType::EDT_Gamepad:
+			case EDeviceType::K_DEVICE_TYPE_GAMEPAD:
 				break;
 
 			//TODO: Handle Joystic input
-			case EDeviceType::EDT_Joystic:
+			case EDeviceType::K_DEVICE_TYPE_JOYSTIC:
 				break;
 
 			//TODO: Error binding input device, Unknown device
-			case EDeviceType::EDT_Unknown:
+			case EDeviceType::K_DEVICE_TYPE_UNKNOWN:
 				rLog.WriteAndDisplay("failed to bind device input, unknown device detected. Aborting.");
 				break;
 		}
 	}
 }
 
-void ManagerInput::CallKeyInputList(vector<SInputInfo> & InsInputInfo)
+void ManagerInput::CallKeyInputList(vector<SInputInfo> & IN_sInputInfo)
 {
 	uint32 iLoop = 0;
 
-	while(iLoop < InsInputInfo.size())
+	while(iLoop < IN_sInputInfo.size())
 	{
-		if(!InsInputInfo[iLoop].bIsInputConsumed)
+		if(!IN_sInputInfo[iLoop].bIsInputConsumed)
 		{
-			switch(static_cast<EInputState>(InsInputInfo[iLoop].iInputState))
+			switch(static_cast<EInputState>(IN_sInputInfo[iLoop].iInputState))
 			{
-				case EInputState::EIS_Press:
-				case EInputState::EIS_Release:
+				case EInputState::K_INPUT_STATE_PRESS:
+				case EInputState::K_INPUT_STATE_RELEASE:
 				{
-					if(static_cast<EInputState>(InsInputInfo[iLoop].iCurrentInputState) == static_cast<EInputState>(InsInputInfo[iLoop].iInputState))
+					if(static_cast<EInputState>(IN_sInputInfo[iLoop].iCurrentInputState) == static_cast<EInputState>(IN_sInputInfo[iLoop].iInputState))
 					{
-						InsInputInfo[iLoop].rCallback();
-						InsInputInfo[iLoop].bIsInputConsumed = true;
+						IN_sInputInfo[iLoop].pCallback();
+						IN_sInputInfo[iLoop].bIsInputConsumed = true;
 					}
 					break;
 				}
 
-				case EInputState::EIS_Hold:
+				case EInputState::K_INPUT_STATE_HOLD:
 				{
-					if(static_cast<EInputState>(InsInputInfo[iLoop].iCurrentInputState) == EInputState::EIS_Press)
-						InsInputInfo[iLoop].rCallback();
-					else if(static_cast<EInputState>(InsInputInfo[iLoop].iCurrentInputState) == EInputState::EIS_Release)
-						InsInputInfo[iLoop].bIsInputConsumed = true;
+					if(static_cast<EInputState>(IN_sInputInfo[iLoop].iCurrentInputState) == EInputState::K_INPUT_STATE_PRESS)
+						IN_sInputInfo[iLoop].pCallback();
+					else if(static_cast<EInputState>(IN_sInputInfo[iLoop].iCurrentInputState) == EInputState::K_INPUT_STATE_RELEASE)
+						IN_sInputInfo[iLoop].bIsInputConsumed = true;
 
 					break;
 				}
@@ -168,78 +172,78 @@ void ManagerInput::CallKeyInputList(vector<SInputInfo> & InsInputInfo)
 	}
 }
 
-void ManagerInput::CallMousePosList(vector<SInputInfo> const& InsInputInfo)
+void ManagerInput::CallMousePosList(vector<SInputInfo> const& IN_sInputInfo)
 {
-	if(!rMouseMotionInputFrame.IsInputConsumed)
+	if(!rMouseMotionInputFrame.bIsInputConsumed)
 	{
 		uint32 iLoop = 0;
 
-		while(iLoop < InsInputInfo.size())
+		while(iLoop < IN_sInputInfo.size())
 		{
-			if(InsInputInfo[iLoop].rCallback != nullptr)
-				InsInputInfo[iLoop].rCallback();
+			if(IN_sInputInfo[iLoop].pCallback != nullptr)
+				IN_sInputInfo[iLoop].pCallback();
 
 			++iLoop;
 		}
 
-		rMouseMotionInputFrame.IsInputConsumed = true;
+		rMouseMotionInputFrame.bIsInputConsumed = true;
 	}
 }
 
-void ManagerInput::CallMouseButtonInputList(vector<SInputInfo> const& InsInputInfo)
+void ManagerInput::CallMouseButtonInputList(vector<SInputInfo> const& IN_sInputInfo)
 {
-	if(!rMouseInputFrame.IsInputConsumed)
+	if(!rMouseInputFrame.bIsInputConsumed)
 	{
 		uint32 iLoop = 0;
 
-		while(iLoop < InsInputInfo.size())
+		while(iLoop < IN_sInputInfo.size())
 		{
-			if(static_cast<EMouseKey>(InsInputInfo[iLoop].iInputKey) == rMouseInputFrame.eMouseKey &&
-			static_cast<EInputState>(InsInputInfo[iLoop].iInputState) == rMouseInputFrame.eInputState &&
-			InsInputInfo[iLoop].iInputMod == static_cast<int32>(rMouseInputFrame.iMods) &&
-			InsInputInfo[iLoop].rCallback != nullptr)
+			if(static_cast<EMouseKey>(IN_sInputInfo[iLoop].iInputKey) == rMouseInputFrame.eMouseKey &&
+			static_cast<EInputState>(IN_sInputInfo[iLoop].iInputState) == rMouseInputFrame.eInputState &&
+			IN_sInputInfo[iLoop].iInputMod == static_cast<int32>(rMouseInputFrame.iMods) &&
+			IN_sInputInfo[iLoop].pCallback != nullptr)
 			{
-				InsInputInfo[iLoop].rCallback();
+				IN_sInputInfo[iLoop].pCallback();
 			}
 
 			++iLoop;
 		}
 
-		rMouseInputFrame.IsInputConsumed = true;
+		rMouseInputFrame.bIsInputConsumed = true;
 	}
 }
 
-void ManagerInput::CallScrollInputList(vector<SInputInfo> const& InsInputInfo)
+void ManagerInput::CallScrollInputList(vector<SInputInfo> const& IN_sInputInfo)
 {
-	if(!rMouseScrollInputFrame.IsInputConsumed)
+	if(!rMouseScrollInputFrame.bIsInputConsumed)
 	{
 		uint32 iLoop = 0;
 
-		while(iLoop < InsInputInfo.size())
+		while(iLoop < IN_sInputInfo.size())
 		{
-			if(InsInputInfo[iLoop].rCallback != nullptr)
-				InsInputInfo[iLoop].rCallback();
+			if(IN_sInputInfo[iLoop].pCallback != nullptr)
+				IN_sInputInfo[iLoop].pCallback();
 
 			++iLoop;
 		}
 
-		rMouseScrollInputFrame.IsInputConsumed = true;
+		rMouseScrollInputFrame.bIsInputConsumed = true;
 	}
 }
 
 ManagerInput::ManagerInput()
 {
-	rKeyboardKeyList.emplace(EDeviceType::EDT_Keyboard, vector<SInputInfo>());
-	rKeyboardKeyList.emplace(EDeviceType::EDT_Joystic, vector<SInputInfo>());
-	rKeyboardKeyList.emplace(EDeviceType::EDT_Mouse, vector<SInputInfo>());
-	rKeyboardKeyList.emplace(EDeviceType::EDT_Gamepad, vector<SInputInfo>());
+	rKeyboardKeyList.emplace(EDeviceType::K_DEVICE_TYPE_KEYBOARD, vector<SInputInfo>());
+	rKeyboardKeyList.emplace(EDeviceType::K_DEVICE_TYPE_JOYSTIC, vector<SInputInfo>());
+	rKeyboardKeyList.emplace(EDeviceType::K_DEVICE_TYPE_MOUSE, vector<SInputInfo>());
+	rKeyboardKeyList.emplace(EDeviceType::K_DEVICE_TYPE_GAMEPAD, vector<SInputInfo>());
 
-	if(rCurrentWindowInput != nullptr)
+	if(pCurrentWindowInput != nullptr)
 	{
-		glfwSetKeyCallback(rCurrentWindowInput, ManagerInput::OnKey);
-		glfwSetCursorPosCallback(rCurrentWindowInput, ManagerInput::OnMousePos);
-		//glfwSetCursorEnterCallback(rCurrentWindowInput, ManagerInput::OnCursorEnter);
-		glfwSetMouseButtonCallback(rCurrentWindowInput, ManagerInput::OnMouseButton);
-		glfwSetScrollCallback(rCurrentWindowInput, ManagerInput::OnScroll);
+		glfwSetKeyCallback(pCurrentWindowInput, ManagerInput::OnKey);
+		glfwSetCursorPosCallback(pCurrentWindowInput, ManagerInput::OnMousePos);
+		//glfwSetCursorEnterCallback(pCurrentWindowInput, ManagerInput::OnCursorEnter);
+		glfwSetMouseButtonCallback(pCurrentWindowInput, ManagerInput::OnMouseButton);
+		glfwSetScrollCallback(pCurrentWindowInput, ManagerInput::OnScroll);
 	}
 }

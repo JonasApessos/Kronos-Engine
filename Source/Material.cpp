@@ -12,5 +12,5 @@ Material::Material()
 
 void Material::Draw()
 {
-    rShader->Use();
+    pShader->Use();
 }
