@@ -1,7 +1,7 @@
 # Kronos-Engine
 
 # Installation
-In Linux distributions you can open your terminal and execute the commands below.(every distrubution may need some change for the package manager and permission)
+In Linux distributions you can open your terminal and execute the commands below.(every distribution may need some change for the package manager and permission)
 
 you will need the gcc compilation suite, using Linux distro you can use:
 Debian:<br>
@@ -12,7 +12,7 @@ this will download the basic suit in order to build the project
 Also install:<br>
   <code>sudo apt install scons</code>
 
-if you are using Linux distrubution you can install the following packages with the command below:
+if you are using Linux distribution you can install the following packages with the command below:
 Debian:<br>
   <code>sudo apt install libglfw3-dev libglfw3 libassimp-dev libstb-dev libstb0 libglm-dev</code>
  
@@ -42,41 +42,39 @@ In order to build the project after installing all the necessary libraries, you 
 for the <code> --build="value" </code> option you can use the following:
 <li>prod - for release build</li>
 <li>size - for optimizing size build</li>
-<li>ex-size - for extreme size optimazation build</li>
-<li>fast - for optimized build, using O3 optimazation set</li>
-<li>ex-fast - for extreme optimazation build, using Ofast optimazation set</li>
-
+<li>ex-size - for extreme size optimization build</li>
+<li>fast - for optimized build, using O3 optimization set</li>
+<li>ex-fast - for extreme optimization build, using Ofast optimization set</li>
+<br>
 By default it will build in debug mode.
 
 # Linker
 for the <code> --linker="value" </code> option you can choose the following:
 <li>mold - use the mold linker</li>
-<li>lld - use clang's lld linker</li>
-<li>gold - use gcc's gold linker</li>
-
+<li>lld - use clang lld linker</li>
+<li>gold - use gcc gold linker</li>
+<br>
 by default it uses the gcc bfd linker.
 
 # Compiler
 for the <code> --compiler="value" </code> option you can choose the following:
 <li>clang - use the clang compiler</li>
-
+<br>
 by default it uses the gcc compiler.
 
 # Additional Options
-Use the <code> --strict </code> to tread all warnings as errors.
-Use the <code> --asm </code> to export the assembly code (needs additional setup for proper use).
-
+Use the <code> --strict </code> to treat all warnings as errors.<br>
 
 If you need to use multiple jobs to build the project then add the following argument:
 <code>scons -jn</code>
-Example to run on 8 seperated threads:
+Example to run on 8 separated threads:
 <code>scons -j8</code>
-
+<br>
 change the number of jobs you need to build faster
 
 # Build command example
 <code> scons -j8 --compiler=clang --linker=lld --strict </code>
-
+<br><br>
 After build you will find the executable in the build directory, each build type has as a prefix it's own directory, by example: for --build=prod it creates a directory with the name of build_production, for debug it's named build_debug.<br>
 
 # Optional
