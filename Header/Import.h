@@ -17,7 +17,7 @@ using std::string, std::vector;
 
 using Assimp::Importer;
 
-using KronosPrim::uint32;
+using Kronos::Primitives::uint32;
 
 
 /** @class Import

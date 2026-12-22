@@ -30,7 +30,8 @@ match(GetOption("build")):
                 "-O2",
                 "-Wall",
                 "-Wpedantic",
-                "-Wextra"]
+                "-Wextra",
+                "-s"]
 
         #Compiler Flags
         cpp_CCFlags = ""
@@ -44,7 +45,8 @@ match(GetOption("build")):
             "-Os",
             "-Wall",
             "-Wpedantic",
-            "-Wextra"]
+            "-Wextra",
+            "-s"]
 
     case "ex-size":
         Build_Path = "build_ex_size"
@@ -55,7 +57,8 @@ match(GetOption("build")):
             "-Oz",
             "-Wall",
             "-Wpedantic",
-            "-Wextra"]
+            "-Wextra",
+            "-s"]
 
     case "fast":
         Build_Path = "build_fast"
@@ -66,7 +69,8 @@ match(GetOption("build")):
             "-O3",
             "-Wall",
             "-Wpedantic",
-            "-Wextra"]
+            "-Wextra",
+            "-s"]
 
     case "ex_fast":
         Build_Path = "build_ex_fast"
@@ -77,7 +81,8 @@ match(GetOption("build")):
             "-Ofast",
             "-Wall",
             "-Wpedantic",
-            "-Wextra"]
+            "-Wextra",
+            "-s"]
 
     case _:
         Build_Path = "build_debug"

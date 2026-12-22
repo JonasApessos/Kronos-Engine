@@ -10,7 +10,7 @@
 
 using std::map, std::vector, std::to_string, std::thread;
 
-using KronosPrim::uint64, KronosPrim::uint8;
+using Kronos::Primitives::uint64, Kronos::Primitives::uint8;
 
 /** @enum EInputKey
 * 	@brief enum for glfw input key map

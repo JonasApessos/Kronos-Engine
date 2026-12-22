@@ -11,7 +11,7 @@
 
 using std::vector, std::string;
 using glm::vec3;
-using KronosPrim::uint32;
+using Kronos::Primitives::uint32;
 
 //TODO add a equation translator to the generator with a custom number of vertex and generate geometry with it
 /** @class GeomGenerator

@@ -8,7 +8,7 @@
 
 
 using std::setprecision, std::fixed, std::endl;
-using KronosPrim::uint32;
+using Kronos::Primitives::uint32;
 
 /** @enum EExportType
 * 	@brief Object type of export*/

@@ -17,7 +17,7 @@
 #include "FileHandler.h"
 
 using std::cout, std::string, std::ifstream, std::stringstream, std::to_string;
-using KronosPrim::int32, KronosPrim::uint32;
+using Kronos::Primitives::int32, Kronos::Primitives::uint32;
 using glm::vec3, glm::mat2, glm::mat3, glm::mat4;
 
 /** @enum EShaderInfo

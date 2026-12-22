@@ -23,7 +23,7 @@ using std::filesystem::create_directory,
     std::filesystem::space_info,
     std::stringstream;
 
-using KronosPrim::int32, KronosPrim::uint32;
+using Kronos::Primitives::int32, Kronos::Primitives::uint32;
 
 /** @class FileHandler
 * 	@brief a file handler class to simplify the file management*/

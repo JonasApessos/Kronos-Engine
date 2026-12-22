@@ -15,7 +15,7 @@
 #include "Model.h"
 
 using glm::vec3, glm::mat4;
-using KronosPrim::uint32;
+using Kronos::Primitives::uint32;
 
 /** @struct SShapePrimBase
 *   @brief abstract structure to inherit from

@@ -11,7 +11,7 @@ using std::string, std::hash, std::to_string, std::vector;
 
 using glm::vec3, glm::mat4;
 
-using KronosPrim::uint64;
+using Kronos::Primitives::uint64;
 
 class ObjectBase
 {

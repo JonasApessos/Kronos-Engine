@@ -11,7 +11,7 @@
 #include "Log.h"
 
 using std::cout, std::string, std::cerr, std::to_string;
-using KronosPrim::uint32, KronosPrim::int32, KronosPrim::uint32;
+using Kronos::Primitives::uint32, Kronos::Primitives::int32, Kronos::Primitives::uint32;
 
 
 /** @enum ETexParam
@@ -164,6 +164,77 @@ enum class ETexFormat:uint32
     K_TEX_FORMAT_RGBA = GL_RGBA
 };
 
+
+struct STexProperty
+{
+    ETexType eTexType = ETexType::K_TEX_TYPE_ALBEDO;
+    ETexDataType eTexDataType = ETexDataType::K_TEX_DATA_TYPE_2D;
+    ETexSlot eTexSlot = ETexSlot::K_TEX_SLOT0;
+    ETexWrap eTexWrapS = ETexWrap::K_TEX_WRAP_REPEAT;
+    ETexWrap eTexWrapT = ETexWrap::K_TEX_WRAP_REPEAT;
+    ETexMinFilter eTexMinFilter = ETexMinFilter::K_TEX_MIN_FILTER_NEAREST_MIPMAP_NEAREST;
+    ETexMagFilter eTexMagFilter = ETexMagFilter::K_TEX_MAG_FILTER_NEAREST;
+    ETexFormat eTexFormat = ETexFormat::K_TEX_FORMAT_RGB;
+    ETexFormat eTexInternalFormat = ETexFormat::K_TEX_FORMAT_RGB;
+
+    STexProperty() {};
+
+
+    STexProperty(STexProperty const& IN_rTexProperty):
+         eTexType(IN_rTexProperty.eTexType),
+         eTexDataType(IN_rTexProperty.eTexDataType),
+         eTexSlot(IN_rTexProperty.eTexSlot),
+         eTexWrapS(IN_rTexProperty.eTexWrapS),
+         eTexWrapT(IN_rTexProperty.eTexWrapT),
+         eTexMinFilter(IN_rTexProperty.eTexMinFilter),
+         eTexMagFilter(IN_rTexProperty.eTexMagFilter),
+         eTexFormat(IN_rTexProperty.eTexFormat),
+         eTexInternalFormat(IN_rTexProperty.eTexFormat) {}
+
+    STexProperty(STexProperty const&& IN_rTexProperty):
+         eTexType(IN_rTexProperty.eTexType),
+         eTexDataType(IN_rTexProperty.eTexDataType),
+         eTexSlot(IN_rTexProperty.eTexSlot),
+         eTexWrapS(IN_rTexProperty.eTexWrapS),
+         eTexWrapT(IN_rTexProperty.eTexWrapT),
+         eTexMinFilter(IN_rTexProperty.eTexMinFilter),
+         eTexMagFilter(IN_rTexProperty.eTexMagFilter),
+         eTexFormat(IN_rTexProperty.eTexFormat),
+         eTexInternalFormat(IN_rTexProperty.eTexFormat) {}
+
+
+    STexProperty operator=(STexProperty const& IN_rTexProperty)
+    {
+         eTexType = IN_rTexProperty.eTexType;
+         eTexDataType = IN_rTexProperty.eTexDataType;
+         eTexSlot = IN_rTexProperty.eTexSlot;
+         eTexWrapS = IN_rTexProperty.eTexWrapS;
+         eTexWrapT = IN_rTexProperty.eTexWrapT;
+         eTexMinFilter = IN_rTexProperty.eTexMinFilter;
+         eTexMagFilter = IN_rTexProperty.eTexMagFilter;
+         eTexFormat = IN_rTexProperty.eTexFormat;
+         eTexInternalFormat = IN_rTexProperty.eTexFormat;
+
+         return IN_rTexProperty;
+    }
+
+    STexProperty operator=(STexProperty const&& IN_rTexProperty)
+    {
+         eTexType = IN_rTexProperty.eTexType;
+         eTexDataType = IN_rTexProperty.eTexDataType;
+         eTexSlot = IN_rTexProperty.eTexSlot;
+         eTexWrapS = IN_rTexProperty.eTexWrapS;
+         eTexWrapT = IN_rTexProperty.eTexWrapT;
+         eTexMinFilter = IN_rTexProperty.eTexMinFilter;
+         eTexMagFilter = IN_rTexProperty.eTexMagFilter;
+         eTexFormat = IN_rTexProperty.eTexFormat;
+         eTexInternalFormat = IN_rTexProperty.eTexFormat;
+
+         return IN_rTexProperty;
+    }
+};
+
+
 /** @class Texture
 *   @brief handles textures*/
 class Texture
@@ -174,7 +245,7 @@ public:
 
     uint32 iTexId = 0;
 
-    int32 iWidth = 1024, iHeight = static_cast<int32>(static_cast<float>(iWidth) * (9/16)), iChannels = 0;
+    int32 iWidth = 1024, iHeight = static_cast<int32>(static_cast<float>(iWidth) * (9.f/16.f)), iChannels = 0;
 
     string sPath;
 
@@ -217,6 +288,8 @@ public:
 
     ~Texture();
 
+    void Destroy();
+
 
     //Set
     inline void SetId(uint32 IN_iTexId);
@@ -239,6 +312,8 @@ public:
     inline void SetTexMinFilter(ETexMinFilter IN_eTexFilter);
     inline void SetTexMagFilter(ETexMagFilter IN_eTexFilter);
 
+    inline void SetTexProperty(STexProperty const& IN_rTexProperty);
+
     //Get
     constexpr inline uint32 GetId() const;
 
@@ -252,18 +327,13 @@ public:
     inline ETexType GetTexType() const;
     inline ETexDataType GetTexDataType() const;
 
+    inline STexProperty GetTexProperty() const;
+
     inline void Active() const;
     inline void Use() const;
 
 protected:
-    ETexType eTexType = ETexType::K_TEX_TYPE_ALBEDO;
-    ETexDataType eTexDataType = ETexDataType::K_TEX_DATA_TYPE_2D;
-    ETexSlot eTexSlot = ETexSlot::K_TEX_SLOT0;
-    ETexWrap eTexWrapS = ETexWrap::K_TEX_WRAP_REPEAT, eTexWrapT = ETexWrap::K_TEX_WRAP_REPEAT;
-    ETexMinFilter eTexMinFilter = ETexMinFilter::K_TEX_MIN_FILTER_NEAREST_MIPMAP_NEAREST;
-    ETexMagFilter eTexMagFilter = ETexMagFilter::K_TEX_MAG_FILTER_NEAREST;
-    ETexFormat eTexFormat = ETexFormat::K_TEX_FORMAT_RGB;
-    ETexFormat eTexInternalFormat = ETexFormat::K_TEX_FORMAT_RGB;
+    STexProperty rTexProperty = STexProperty();
 
     Log* pLog = new Log("LogTexture");
 
@@ -293,20 +363,20 @@ inline void Texture::SetTexWrap(ETexWrap IN_eTexWrap)
 
 inline void Texture::SetTexWrapS(ETexWrap IN_eTexWrap)
 {
-    eTexWrapS = IN_eTexWrap;
+    rTexProperty.eTexWrapS = IN_eTexWrap;
 
-    glTexParameteri(static_cast<GLenum>(eTexDataType),
+    glTexParameteri(static_cast<GLenum>(rTexProperty.eTexDataType),
     static_cast<GLenum>(ETexParam::K_TEX_PARAM_WRAP_S),
-    static_cast<GLint>(eTexWrapS));
+    static_cast<GLint>(rTexProperty.eTexWrapS));
 }
 
 inline void Texture::SetTexWrapT(ETexWrap IN_eTexWrap)
 {
-    eTexWrapT = IN_eTexWrap;
+    rTexProperty.eTexWrapT = IN_eTexWrap;
 
-    glTexParameteri(static_cast<GLenum>(eTexDataType),
+    glTexParameteri(static_cast<GLenum>(rTexProperty.eTexDataType),
     static_cast<GLenum>(ETexParam::K_TEX_PARAM_WRAP_T),
-    static_cast<GLint>(eTexWrapT));
+    static_cast<GLint>(rTexProperty.eTexWrapT));
 }
 
 inline void Texture::SetTexMinMagFilter(
@@ -319,39 +389,43 @@ inline void Texture::SetTexMinMagFilter(
 
 inline void Texture::SetTexMinFilter(ETexMinFilter IN_eTexFilter)
 {
-    eTexMinFilter = IN_eTexFilter;
+    rTexProperty.eTexMinFilter = IN_eTexFilter;
 
-    glTexParameteri(static_cast<GLenum>(eTexDataType),
+    glTexParameteri(static_cast<GLenum>(rTexProperty.eTexDataType),
     static_cast<GLenum>(ETexParam::K_TEX_PARAM_MIN_FILTER),
-    static_cast<GLint>(eTexMinFilter));
+    static_cast<GLint>(rTexProperty.eTexMinFilter));
 }
 
 inline void Texture::SetTexMagFilter(ETexMagFilter IN_eTexFilter)
 {
-    eTexMagFilter = IN_eTexFilter;
+    rTexProperty.eTexMagFilter = IN_eTexFilter;
 
-    glTexParameteri(static_cast<GLenum>(eTexDataType),
+    glTexParameteri(static_cast<GLenum>(rTexProperty.eTexDataType),
     static_cast<GLenum>(ETexParam::K_TEX_PARAM_MAG_FILTER),
-    static_cast<GLint>(eTexMagFilter));
+    static_cast<GLint>(rTexProperty.eTexMagFilter));
 }
 
-inline void Texture::SetTexType(ETexType IN_eTexType) { eTexType = IN_eTexType; }
-inline void Texture::SetTexType(aiTextureType IN_eTexType) { eTexType = static_cast<ETexType>(IN_eTexType); }
+inline void Texture::SetTexType(ETexType IN_eTexType) { rTexProperty.eTexType = IN_eTexType; }
+inline void Texture::SetTexType(aiTextureType IN_eTexType) { rTexProperty.eTexType = static_cast<ETexType>(IN_eTexType); }
+
+inline void Texture::SetTexProperty(const STexProperty &IN_rTexProperty) { rTexProperty = IN_rTexProperty; }
 
 constexpr inline uint32 Texture::GetId() const { return iTexId; }
 
-inline ETexWrap Texture::GetTexWrapS() const { return eTexWrapS; }
-inline ETexWrap Texture::GetTexWrapT() const { return eTexWrapT; }
+inline ETexWrap Texture::GetTexWrapS() const { return rTexProperty.eTexWrapS; }
+inline ETexWrap Texture::GetTexWrapT() const { return rTexProperty.eTexWrapT; }
 
-inline ETexMinFilter Texture::GetTexMinFilter() const { return eTexMinFilter; }
-inline ETexMagFilter Texture::GetTexMaxFilter() const { return eTexMagFilter; }
+inline ETexMinFilter Texture::GetTexMinFilter() const { return rTexProperty.eTexMinFilter; }
+inline ETexMagFilter Texture::GetTexMaxFilter() const { return rTexProperty.eTexMagFilter; }
 
-inline ETexSlot Texture::GetTexSlot() const { return eTexSlot; }
+inline ETexSlot Texture::GetTexSlot() const { return rTexProperty.eTexSlot; }
 
-inline ETexType Texture::GetTexType() const { return eTexType; }
-inline ETexDataType Texture::GetTexDataType() const { return eTexDataType; }
+inline ETexType Texture::GetTexType() const { return rTexProperty.eTexType; }
+inline ETexDataType Texture::GetTexDataType() const { return rTexProperty.eTexDataType; }
 
-inline void Texture::Active() const { glActiveTexture(static_cast<GLenum>(eTexSlot)); }
+inline STexProperty Texture::GetTexProperty() const { return rTexProperty; }
+
+inline void Texture::Active() const { glActiveTexture(static_cast<GLenum>(rTexProperty.eTexSlot)); }
 
 inline void Texture::Use() const
 {

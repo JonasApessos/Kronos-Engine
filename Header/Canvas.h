@@ -14,7 +14,7 @@
 
 using std::to_string;
 using glm::vec2;
-using KronosPrim::uint32;
+using Kronos::Primitives::uint32;
 
 /** @enum EHints
 *   @brief GLFW window hint flags*/

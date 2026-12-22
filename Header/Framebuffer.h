@@ -7,7 +7,7 @@
 
 #include "Texture.h"
 
-using KronosPrim::int32, KronosPrim::uint32;
+using Kronos::Primitives::int32, Kronos::Primitives::uint32;
 using std::cout, std::cerr, std::to_string;
 
 /** @enum EFramebufferStatus

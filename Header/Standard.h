@@ -7,7 +7,7 @@
 
 #include "Log.h"
 
-using KronosPrim::uint32;
+using Kronos::Primitives::uint32;
 
 enum class EGLFWError: uint32
 {

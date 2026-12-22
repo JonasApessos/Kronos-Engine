@@ -6,7 +6,7 @@
 #include "Log.h"
 #include "Vector.h"
 
-using KronosPrim::uint32;
+using Kronos::Primitives::uint32;
 
 /** @enum EEnableMode
 	@brief Enable types for glEnable() for opengl*/

@@ -16,7 +16,7 @@ using std::string, std::vector, std::to_string, std::hash, std::end, std::begin,
 
 using glm::vec4, glm::rotate;
 
-using KronosPrim::uint32, KronosPrim::uint64;
+using Kronos::Primitives::uint32, Kronos::Primitives::uint64;
 
 enum class EBufferTarget : uint32
 {

@@ -1,4 +1,5 @@
 #include "Mesh.h"
+#include "Texture.h"
 
 uint64 MeshBase::iNumMeshes = 0;
 
@@ -86,7 +87,18 @@ Mesh Mesh::operator=(Mesh&& IN_rMesh)
 
 Mesh::~Mesh() { Destroy(); }
 
-void Mesh::Destroy() {}
+void Mesh::Destroy()
+{
+    if (!rTex.empty())
+    {
+        vector<Texture>::iterator rIt = rTex.begin();
+
+        for (rIt = rTex.begin(); rIt < rTex.end(); rIt++)
+        {
+            rIt->Destroy();
+        }
+    }
+}
 
 void Mesh::SetupMesh()
 {

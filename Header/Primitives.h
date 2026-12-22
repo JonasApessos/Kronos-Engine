@@ -3,9 +3,14 @@
 #include <stdint.h>
 #include <error.h>
 
-/** @namespace KronosPrim
+namespace Kronos
+{
+
+
+
+/** @namespace Primitives
 * 	@brief namespace containing primitives*/
-namespace KronosPrim
+namespace Primitives
 {
 
 	typedef uint8_t uint8; //!< unsigned integer of size 1 byte
@@ -74,4 +79,6 @@ namespace KronosPrim
 		uint128 exponent; //!< floating point exponent
 		uint128 decimal; //!< floating point decimal
 	};
+}
+
 }

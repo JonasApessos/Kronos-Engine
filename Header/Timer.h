@@ -11,7 +11,7 @@ using std::chrono::time_point, std::chrono::high_resolution_clock;
 using std::chrono::duration, std::chrono::duration_cast;
 using std::vector;
 
-using KronosPrim::uint64, KronosPrim::int8;
+using Kronos::Primitives::uint64, Kronos::Primitives::int8;
 
 class Timer;
 
