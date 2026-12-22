@@ -8,9 +8,22 @@
 #include "Primitives.h"
 
 using std::cout, std::cerr;
-using std::ios_base, std::ostream, std::fstream, std::string, std::getline, std::error_code, std::strerror;
-using std::filesystem::create_directory, std::filesystem::exists, std::filesystem::space, std::filesystem::space_info, std::stringstream;
-using KronosPrim::int32, KronosPrim::uint32;
+
+using std::ios_base,
+    std::ostream,
+    std::fstream,
+    std::string,
+    std::getline,
+    std::error_code,
+    std::strerror;
+
+using std::filesystem::create_directory,
+    std::filesystem::exists,
+    std::filesystem::space,
+    std::filesystem::space_info,
+    std::stringstream;
+
+using Kronos::Primitives::int32, Kronos::Primitives::uint32;
 
 /** @class FileHandler
 * 	@brief a file handler class to simplify the file management*/
@@ -20,13 +33,21 @@ public:
     int32 iBitFlagMode = ios_base::in | ios_base::out | ios_base::app;
 
     FileHandler();
-    FileHandler(char const* IncPath, char const* IncFileName, ios_base::openmode IniFlagType);
-    FileHandler(string const& InsPath, string const& InsFileName, ios_base::openmode IniFlagType);
-    FileHandler(FileHandler const& InrFileHandler);
-    FileHandler(FileHandler && InrFileHandler);
+    FileHandler(
+        char const* IN_cPath,
+        char const* IN_cFileName,
+        ios_base::openmode IN_iFlagType);
 
-    FileHandler operator=(FileHandler const& InrFileHandler);
-    FileHandler operator=(FileHandler && InrFileHandler);
+    FileHandler(
+        string const& IN_sPath,
+        string const& IN_sFileName,
+        ios_base::openmode IN_iFlagType);
+
+    FileHandler(FileHandler const& IN_rFileHandler);
+    FileHandler(FileHandler && IN_rFileHandler);
+
+    FileHandler operator=(FileHandler const& IN_rFileHandler);
+    FileHandler operator=(FileHandler && IN_rFileHandler);
 
     void Init();
 
@@ -34,12 +55,12 @@ public:
     bool CreateDirectory();
 
     //Set
-    inline void SetBitFlagMode(int32 IniBitFlagMode);
-	inline void SetFileName(string const& InsFileName);
-	inline void SetFilePath(string const& InsFileName);
-    inline void SetPrecision(uint32 IniPrecision);
+    inline void SetBitFlagMode(int32 IN_iBitFlagMode);
+	inline void SetFileName(string const& IN_sFileName);
+	inline void SetFilePath(string const& IN_sFileName);
+    inline void SetPrecision(uint32 IN_iPrecision);
 
-    void SetFullPath(string const& InsPath);
+    void SetFullPath(string const& IN_sPath);
 
     //Get
 	inline int32 GetBitFlagMode() const;
@@ -50,8 +71,8 @@ public:
     string Read();
     string ReadCustom();
 
-    bool Write(string const& InsData);
-    bool WriteCustom(string const& InsData);
+    bool Write(string const& IN_sData);
+    bool WriteCustom(string const& IN_sData);
 
 protected:
     string sFileName;
@@ -59,7 +80,7 @@ protected:
 
     uint32 iMinFileSizeBytes = 4194304;
 
-    void ShowErrorCode(string const& InsCustomErrorMessage);
+    void ShowErrorCode(string const& IN_sCustomErrorMessage);
 
     bool Check();
     bool CheckState();
@@ -67,13 +88,13 @@ protected:
 private:
     fstream rFile;
 
-	error_code rErrorCode;
+	error_code rErrCode;
 };
 
-inline void FileHandler::SetBitFlagMode(int32 IniBitFlagMode) { iBitFlagMode = IniBitFlagMode; }
-inline void FileHandler::SetFileName(string const& InsFileName) { sFileName = InsFileName; }
-inline void FileHandler::SetFilePath(string const& InsFilePath) { sFilePath = InsFilePath; }
-inline void FileHandler::SetPrecision(uint32 IniPrecision) { rFile.precision(IniPrecision); }
+inline void FileHandler::SetBitFlagMode(int32 IN_iBitFlagMode) { iBitFlagMode = IN_iBitFlagMode; }
+inline void FileHandler::SetFileName(string const& IN_sFileName) { sFileName = IN_sFileName; }
+inline void FileHandler::SetFilePath(string const& IN_sFilePath) { sFilePath = IN_sFilePath; }
+inline void FileHandler::SetPrecision(uint32 IN_iPrecision) { rFile.precision(IN_iPrecision); }
 
 inline int32 FileHandler::GetBitFlagMode() const { return iBitFlagMode; }
 inline string FileHandler::GetFileName() const { return sFileName; }

@@ -1,76 +1,85 @@
 #include "Mesh.h"
+#include "Texture.h"
 
 uint64 MeshBase::iNumMeshes = 0;
 
-MeshBase::MeshBase(vector<SVector>& InrVertices, vector<uint32>& InrIndices) :
-rVertices(InrVertices),
-rIndices(InrIndices) {}
+MeshBase::MeshBase(vector<SVector>& IN_rVert, vector<uint32>& IN_rIndices) :
+rVert(IN_rVert),
+rIndices(IN_rIndices) {}
 
-MeshBase::MeshBase(vector<SVector>& InrVertices, vector<uint32>& InrIndices, vector<Texture>& InrTextures) :
-rVertices(InrVertices),
-rIndices(InrIndices),
-rTextures(InrTextures) {}
+MeshBase::MeshBase(vector<SVector>& IN_rVert, vector<uint32>& IN_rIndices, vector<Texture>& IN_rTex) :
+rVert(IN_rVert),
+rIndices(IN_rIndices),
+rTex(IN_rTex) {}
 
-MeshBase::MeshBase(MeshBase const& InrMeshBase) : 
-VAO(InrMeshBase.VAO),
-VBO(InrMeshBase.VBO),
-EBO(InrMeshBase.EBO),
-rVertices(InrMeshBase.rVertices),
-rIndices(InrMeshBase.rIndices),
-rTextures(InrMeshBase.rTextures),
-eDrawMode(InrMeshBase.eDrawMode) {}
+MeshBase::MeshBase(MeshBase const& IN_rMeshBase) :
+iVAO(IN_rMeshBase.iVAO),
+iVBO(IN_rMeshBase.iVBO),
+iEBO(IN_rMeshBase.iEBO),
+rVert(IN_rMeshBase.rVert),
+rIndices(IN_rMeshBase.rIndices),
+rTex(IN_rMeshBase.rTex),
+eDrawMode(IN_rMeshBase.eDrawMode) {}
 
-MeshBase::MeshBase(MeshBase&& InrMeshBase)
+MeshBase::MeshBase(MeshBase&& IN_rMeshBase)
 {
-	if(this != &InrMeshBase)
+	if(this != &IN_rMeshBase)
 	{
-		VAO = InrMeshBase.VAO;
-		VBO = InrMeshBase.VBO;
-		EBO = InrMeshBase.EBO;
-		rVertices = InrMeshBase.rVertices;
-		rIndices = InrMeshBase.rIndices;
-		rTextures = InrMeshBase.rTextures;
-		eDrawMode = InrMeshBase.eDrawMode;
+		iVAO = IN_rMeshBase.iVAO;
+		iVBO = IN_rMeshBase.iVBO;
+		iEBO = IN_rMeshBase.iEBO;
+		rVert = IN_rMeshBase.rVert;
+		rIndices = IN_rMeshBase.rIndices;
+		rTex = IN_rMeshBase.rTex;
+		eDrawMode = IN_rMeshBase.eDrawMode;
 	}
 }
 
 MeshBase::~MeshBase() {}
 
-Mesh::Mesh(vector<SVector>& InrVertices, vector<uint32>& InrIndices) : MeshBase(InrVertices, InrIndices) { SetupMesh(); }
+Mesh::Mesh(
+	vector<SVector>& IN_rVert,
+	vector<uint32>& IN_rIndices) :
+	MeshBase(IN_rVert, IN_rIndices)
+	{ SetupMesh(); }
 
-Mesh::Mesh(vector<SVector>& InrVertices, vector<uint32>& InrIndices, vector<Texture>& InrTextures) : 
-MeshBase(InrVertices, InrIndices, InrTextures) { SetupMesh(); }
+Mesh::Mesh(
+	vector<SVector>& IN_rVert,
+	vector<uint32>& IN_rIndices,
+	vector<Texture>& IN_rTex) :
+	MeshBase(IN_rVert, IN_rIndices, IN_rTex)
+	{ SetupMesh(); }
 
-Mesh::Mesh(const Mesh& InrMesh) : 
-MeshBase(InrMesh) { SetupMesh(); }
+Mesh::Mesh(const Mesh& IN_rMesh) :
+MeshBase(IN_rMesh) { SetupMesh(); }
 
-Mesh::Mesh(Mesh&& InrMesh) : 
-MeshBase(InrMesh) {}
+Mesh::Mesh(Mesh&& IN_rMesh) :
+MeshBase(IN_rMesh) {}
 
-Mesh Mesh::operator=(Mesh const& InrMesh)
+Mesh Mesh::operator=(Mesh const& IN_rMesh)
 {
-	VAO = InrMesh.VAO;
-	VBO = InrMesh.VBO;
-	EBO = InrMesh.EBO;
-	rVertices = InrMesh.rVertices;
-	rIndices = InrMesh.rIndices;
-	rTextures = InrMesh.rTextures;
-	eDrawMode = InrMesh.eDrawMode;
+	iVAO = IN_rMesh.iVAO;
+	iVBO = IN_rMesh.iVBO;
+	iEBO = IN_rMesh.iEBO;
+	rVert = IN_rMesh.rVert;
+	rIndices = IN_rMesh.rIndices;
+	rTex = IN_rMesh.rTex;
+	eDrawMode = IN_rMesh.eDrawMode;
 
-	return InrMesh;
+	return IN_rMesh;
 }
 
-Mesh Mesh::operator=(Mesh&& InrMesh)
+Mesh Mesh::operator=(Mesh&& IN_rMesh)
 {
-	if(this != &InrMesh)
+	if(this != &IN_rMesh)
 	{
-		VAO = InrMesh.VAO;
-		VBO = InrMesh.VBO;
-		EBO = InrMesh.EBO;
-		rVertices = InrMesh.rVertices;
-		rIndices = InrMesh.rIndices;
-		rTextures = InrMesh.rTextures;
-		eDrawMode = InrMesh.eDrawMode;
+		iVAO = IN_rMesh.iVAO;
+		iVBO = IN_rMesh.iVBO;
+		iEBO = IN_rMesh.iEBO;
+		rVert = IN_rMesh.rVert;
+		rIndices = IN_rMesh.rIndices;
+		rTex = IN_rMesh.rTex;
+		eDrawMode = IN_rMesh.eDrawMode;
 	}
 
 	return *this;
@@ -78,74 +87,122 @@ Mesh Mesh::operator=(Mesh&& InrMesh)
 
 Mesh::~Mesh() { Destroy(); }
 
-void Mesh::Destroy() {}
+void Mesh::Destroy()
+{
+    if (!rTex.empty())
+    {
+        vector<Texture>::iterator rIt = rTex.begin();
+
+        for (rIt = rTex.begin(); rIt < rTex.end(); rIt++)
+        {
+            rIt->Destroy();
+        }
+    }
+}
 
 void Mesh::SetupMesh()
 {
-	glGenVertexArrays(1, &VAO);
-	glGenBuffers(1, &VBO);
-	glGenBuffers(1, &EBO);
+	glGenVertexArrays(1, &iVAO);
+	glGenBuffers(1, &iVBO);
+	glGenBuffers(1, &iEBO);
 
-	glBindVertexArray(VAO);
-	glBindBuffer(static_cast<GLenum>(EGLBufferTarget::EGLBDT_ArrayBuffer), VBO);
+	glBindVertexArray(iVAO);
+	glBindBuffer(
+		static_cast<GLenum>(EBufferTarget::K_BUFFER_TARGET_ARRAY),
+		iVBO);
 
-	glBufferData(static_cast<GLenum>(EGLBufferTarget::EGLBDT_ArrayBuffer), rVertices.size() * sizeof(SVector), &rVertices[0], static_cast<GLenum>(EGLBufferTUsage::EGLBDU_StaticDraw));
+	glBufferData(
+		static_cast<GLenum>(EBufferTarget::K_BUFFER_TARGET_ARRAY),
+		rVert.size() * sizeof(SVector),
+		&rVert[0],
+		static_cast<GLenum>(EBufferTexUsage::K_BUFFER_TEX_USAGE_STATIC_DRAW));
 
-	glBindBuffer(static_cast<GLenum>(EGLBufferTarget::EGLBDT_ElementArrayBuffer), EBO);
-	glBufferData(static_cast<GLenum>(EGLBufferTarget::EGLBDT_ElementArrayBuffer), rIndices.size() * sizeof(GL_UNSIGNED_INT), &rIndices[0], static_cast<GLenum>(EGLBufferTUsage::EGLBDU_StaticDraw));
+	glBindBuffer(
+		static_cast<GLenum>(EBufferTarget::K_BUFFER_TARGET_ELEMENT_ARRAY),
+		iEBO);
 
-	//Vertex rPosition
+	glBufferData(
+		static_cast<GLenum>(EBufferTarget::K_BUFFER_TARGET_ELEMENT_ARRAY),
+		rIndices.size() * sizeof(GL_UNSIGNED_INT),
+		&rIndices[0],
+		static_cast<GLenum>(EBufferTexUsage::K_BUFFER_TEX_USAGE_STATIC_DRAW));
+
+	//Vertex rPos
 	glEnableVertexAttribArray(0);
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(SVector), (void*) offsetof(SVector, rPosition));
+	glVertexAttribPointer(
+		0,
+		3,
+		GL_FLOAT,
+		GL_FALSE,
+		sizeof(SVector),
+		(void*) offsetof(SVector, rPos));
 
-	//Vertex rNormal
+	//Vertex rNorm
 	glEnableVertexAttribArray(1);
-	glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(SVector), (void*) offsetof(SVector, rNormal));
+	glVertexAttribPointer(
+		1,
+		3,
+		GL_FLOAT,
+		GL_FALSE,
+		sizeof(SVector),
+		(void*) offsetof(SVector, rNorm));
 
 	//Vertex Texture Coords
 	glEnableVertexAttribArray(2);
-	glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(SVector), (void*) offsetof(SVector, rTexCoords));
+	glVertexAttribPointer(
+		2,
+		2,
+		GL_FLOAT,
+		GL_FALSE,
+		sizeof(SVector),
+		(void*) offsetof(SVector, rTexCoords));
 
 	glBindVertexArray(0);
 }
 
-void Mesh::Draw(Shader& InrShader)
+void Mesh::Draw(Shader& IN_rShader)
 {
-	uint32 DiffuseNr = 1;
-	uint32 SpecularNr = 1;
-
-	if (!rTextures.empty())
+	if (!rTex.empty())
 	{
-		uint32 DrawLoop = 0;
+		uint32 iDiffNr = 1;
+		uint32 iSpecNr = 1;
+		uint32 iDrawIndex = 0;
 
 		string Number = "";
 
-		while(DrawLoop < rTextures.size())
+		while(iDrawIndex < rTex.size())
 		{
-			glActiveTexture(static_cast<GLenum>(EGLTextureSlot::EGLTS_Slot0) + DrawLoop);
+			glActiveTexture(static_cast<GLenum>(ETexSlot::K_TEX_SLOT0) + iDrawIndex);
 
-			if (rTextures[DrawLoop].GetTextureType() == ETextureType::ETT_Albedo)
-				Number = to_string(DiffuseNr++);
-			else if (rTextures[DrawLoop].GetTextureType() == ETextureType::ETT_Specular)
-				Number = to_string(SpecularNr++);
+			if (rTex[iDrawIndex].GetTexType() == ETexType::K_TEX_TYPE_ALBEDO)
+				Number = to_string(iDiffNr++);
+			else if (rTex[iDrawIndex].GetTexType() == ETexType::K_TEX_TYPE_SPECULAR)
+				Number = to_string(iSpecNr++);
 
-			InrShader.SetInt(
-				("Material." + to_string(static_cast<int32>(rTextures[DrawLoop].GetTextureType())) + "." + Number).c_str(),
-					static_cast<int32>(DrawLoop));
-					
-			glBindTexture(static_cast<GLenum>(rTextures[DrawLoop].GetTextureDataType()), rTextures[DrawLoop].GetId());
+			IN_rShader.SetInt(
+				("Material." + to_string(static_cast<int32>(rTex[iDrawIndex].GetTexType())) + "." + Number).c_str(),
+					static_cast<int32>(iDrawIndex));
+
+			glBindTexture(
+				static_cast<GLenum>(rTex[iDrawIndex].GetTexDataType()),
+				rTex[iDrawIndex].GetId());
 
 			Number = "";
 
-			++DrawLoop;
+			++iDrawIndex;
 		}
-
-		glActiveTexture(static_cast<GLenum>(EGLTextureSlot::EGLTS_Slot0));
+		glActiveTexture(static_cast<GLenum>(ETexSlot::K_TEX_SLOT0));
 	}
-	
 
 
-	glBindVertexArray(VAO);
-	glDrawElements(static_cast<GLenum>(eDrawMode), static_cast<GLsizei>(rIndices.size()), GL_UNSIGNED_INT, (void*)NULL);
+
+	glBindVertexArray(iVAO);
+
+	glDrawElements(
+		static_cast<GLenum>(eDrawMode),
+		static_cast<GLsizei>(rIndices.size()),
+		GL_UNSIGNED_INT,
+		(void*)NULL);
+
 	glBindVertexArray(0);
 }

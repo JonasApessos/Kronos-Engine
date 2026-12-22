@@ -1,77 +1,77 @@
 #include "Canvas.h"
 
 Canvas::Canvas(
-	int32 IniWidth, 
-	int32 IniHeight, 
-	string const& InsTitle) :
-	iWidth(IniWidth),
-	iHeight(IniHeight),
-	sTitle(InsTitle)
+	int32 IN_iWidth,
+	int32 IN_iHeight,
+	string const& IN_sTitle) :
+	iWidth(IN_iWidth),
+	iHeight(IN_iHeight),
+	sTitle(IN_sTitle)
 {
-	Initialize();
+	Init();
 }
 
-Canvas::Canvas(Canvas&& InrCanvas) noexcept :
-	iRatioX(InrCanvas.iRatioX),
-	iRatioY(InrCanvas.iRatioY),
-	iWidth(InrCanvas.iWidth),
-	iHeight(InrCanvas.iHeight),
-	sTitle(InrCanvas.sTitle),
-	rWindow(InrCanvas.rWindow),
-	rMonitor(InrCanvas.rMonitor),
-	rVidMode(InrCanvas.rVidMode)	
+Canvas::Canvas(Canvas&& IN_rCanvas) noexcept :
+	fRatioX(IN_rCanvas.fRatioX),
+	fRatioY(IN_rCanvas.fRatioY),
+	iWidth(IN_rCanvas.iWidth),
+	iHeight(IN_rCanvas.iHeight),
+	sTitle(IN_rCanvas.sTitle),
+	pWindow(IN_rCanvas.pWindow),
+	pMonitor(IN_rCanvas.pMonitor),
+	rVidMode(IN_rCanvas.rVidMode)
 {
-	InrCanvas.rWindow = nullptr;
-	InrCanvas.rMonitor = nullptr;
+	IN_rCanvas.pWindow = nullptr;
+	IN_rCanvas.pMonitor = nullptr;
 }
 
-Canvas::Canvas(Canvas const& InrCanvas) noexcept :
-	iRatioX(InrCanvas.iRatioX),
-	iRatioY(InrCanvas.iRatioY),
-	iWidth(InrCanvas.iWidth),
-	iHeight(InrCanvas.iHeight),
-	sTitle(InrCanvas.sTitle),
-	rWindow(InrCanvas.rWindow),
-	rMonitor(InrCanvas.rMonitor),
-	rVidMode(InrCanvas.rVidMode) {}
+Canvas::Canvas(Canvas const& IN_rCanvas) noexcept :
+	fRatioX(IN_rCanvas.fRatioX),
+	fRatioY(IN_rCanvas.fRatioY),
+	iWidth(IN_rCanvas.iWidth),
+	iHeight(IN_rCanvas.iHeight),
+	sTitle(IN_rCanvas.sTitle),
+	pWindow(IN_rCanvas.pWindow),
+	pMonitor(IN_rCanvas.pMonitor),
+	rVidMode(IN_rCanvas.rVidMode) {}
 
 Canvas::~Canvas()
 {
 	Destroy();
 }
 
-Canvas& Canvas::operator=(Canvas const& InrCanvas) noexcept
+Canvas& Canvas::operator=(Canvas const& IN_rCanvas) noexcept
 {
-	if (this != &InrCanvas)
+	if (this != &IN_rCanvas)
 	{
-		iWidth = InrCanvas.iWidth;
-		iHeight = InrCanvas.iHeight;
-		iRatioX = InrCanvas.iRatioX;
-		iRatioY = InrCanvas.iRatioY;
-		sTitle = InrCanvas.sTitle;
-		rWindow = InrCanvas.rWindow;
-		rMonitor = InrCanvas.rMonitor;
-		rVidMode = InrCanvas.rVidMode;
+		iWidth = IN_rCanvas.iWidth;
+		iHeight = IN_rCanvas.iHeight;
+		fRatioX = IN_rCanvas.fRatioX;
+		fRatioY = IN_rCanvas.fRatioY;
+		sTitle = IN_rCanvas.sTitle;
+		pWindow = IN_rCanvas.pWindow;
+		pMonitor = IN_rCanvas.pMonitor;
+		rVidMode = IN_rCanvas.rVidMode;
 	}
 
 	return *this;
 }
 
-Canvas& Canvas::operator=(Canvas&& InrCanvas) noexcept
+Canvas& Canvas::operator=(Canvas&& IN_rCanvas) noexcept
 {
-	if (this != &InrCanvas)
+	if (this != &IN_rCanvas)
 	{
-		iWidth = InrCanvas.iWidth;
-		iHeight = InrCanvas.iHeight;
-		iRatioX = InrCanvas.iRatioX;
-		iRatioY = InrCanvas.iRatioY;
-		sTitle = InrCanvas.sTitle;
-		rWindow = InrCanvas.rWindow;
-		rMonitor = InrCanvas.rMonitor;
-		rVidMode = InrCanvas.rVidMode;
+		iWidth = IN_rCanvas.iWidth;
+		iHeight = IN_rCanvas.iHeight;
+		fRatioX = IN_rCanvas.fRatioX;
+		fRatioY = IN_rCanvas.fRatioY;
+		sTitle = IN_rCanvas.sTitle;
+		pWindow = IN_rCanvas.pWindow;
+		pMonitor = IN_rCanvas.pMonitor;
+		rVidMode = IN_rCanvas.rVidMode;
 
-		InrCanvas.rWindow = nullptr;
-		InrCanvas.rMonitor = nullptr;
+		IN_rCanvas.pWindow = nullptr;
+		IN_rCanvas.pMonitor = nullptr;
 	}
 
 	return *this;
@@ -79,58 +79,74 @@ Canvas& Canvas::operator=(Canvas&& InrCanvas) noexcept
 
 void Canvas::Destroy()
 {
-	if (rWindow != nullptr)
+	if (pWindow != nullptr)
 	{
-		glfwDestroyWindow(rWindow);
+		glfwDestroyWindow(pWindow);
 
-		rWindow = nullptr;
+		pWindow = nullptr;
 	}
 
-	if (rMonitor != nullptr)
+	if (pMonitor != nullptr)
 	{
-		delete rMonitor;
+		delete pMonitor;
 
-		rMonitor = nullptr;
+		pMonitor = nullptr;
 	}
 }
 
-void Canvas::SetAspect(float InfAspectScalar)
+void Canvas::SetAspect(float IN_fAspectScalar)
 {
-	iRatioY = iRatioX = (InfAspectScalar > 1) ? InfAspectScalar : iRatioX;
+	fRatioY = fRatioX = (IN_fAspectScalar > 1.0f) ? IN_fAspectScalar : fRatioX;
 
 	SetHeight(GetWidth());
 }
 
-void Canvas::SetAspect(float IniAspectX, float IniAspectY)
+void Canvas::SetAspect(float IN_fAspectX, float IN_fAspectY)
 {
-	iRatioX = (IniAspectX > 1.0f) ? IniAspectX : 1.0f;
-	iRatioY = (IniAspectY > 1.0f) ? IniAspectY : 1.0f;
+	fRatioX = (IN_fAspectX * IN_fAspectX > 1.0f) + (1.0f * IN_fAspectX <= 1.0f);
+	fRatioY = (IN_fAspectY * IN_fAspectY > 1.0f) + (1.0f * IN_fAspectY <= 1.0f);
 
 	iHeight = GetAspectRatioHeight() * GetWidth();
 }
 
-void Canvas::OnResize(GLFWwindow* InrCanvas, int32 IniWidth, int32 IniHeight)
+void Canvas::OnResize(GLFWwindow* IN_rWindow, int32 IN_iWidth, int32 IN_iHeight)
 {
-	glViewport(static_cast<GLint>(IniWidth*0.166), static_cast<GLint>(IniHeight*0.333 - 18), static_cast<GLsizei>(IniWidth - IniWidth*0.333), static_cast<GLsizei>(IniHeight*0.667));
-
-	//glfwSetCanvasSize(InrCanvas, IniWidth, IniHeight);
+	glViewport(
+		static_cast<GLint>(IN_iWidth * 0.166f * 1.0f),
+		static_cast<GLint>(IN_iHeight * 0.333f * 1.0f),
+		static_cast<GLsizei>((IN_iWidth - IN_iWidth * 0.333f) * 1.0f),
+		static_cast<GLsizei>((IN_iHeight * 0.667f) * 1.0f));
 }
 
-void Canvas::Initialize()
+void Canvas::Init()
 {
-	CreateWindow();
+	glfwWindowHint(GLFW_SAMPLES, 4); // 2x antialiasing
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4); // We want OpenGL 4.6
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 6);
+	//glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE); // To make MacOS happy; should not be needed
+	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE); // We don't want the old OpenGL
 
-	if (rWindow == nullptr)
+	pWindow = CreateWindow();
+
+	if (pWindow == nullptr)
 		rLog.WriteAndDisplay("Failed to open GLFW Canvas. If you have an Intel GPU, they are not 3.3 compatible.\n");
 
-	glfwMakeContextCurrent(rWindow);
+	glfwMakeContextCurrent(pWindow);
 
-	//glfwSetCanvasAspectRatio(rWindow, iRatioX, iRatioY);
-	//glfwSetInputMode(rWindow, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
+	glfwSetWindowSizeCallback(pWindow, Canvas::OnResize);
 
-	//glViewport(GetWidth()*0.166, GetHeight()*0.333 - 18, GetWidth() - GetWidth()*0.333, GetHeight()*0.667);
+	glfwGetWindowContentScale(pWindow, &fScaleX, &fScaleY);
+}
 
-	glfwSetWindowSizeCallback(rWindow, Canvas::OnResize);
+void Canvas::SetViewport(vec2 IN_rCoord, vec2 IN_rSize)
+{
+	SetWidth(IN_rSize.x);
+	SetHeight(IN_rSize.y);
+	glViewport(
+		static_cast<GLint>(IN_rCoord.x),
+		static_cast<GLint>(IN_rCoord.y),
+		static_cast<GLsizei>(IN_rSize.x),
+		static_cast<GLsizei>(IN_rSize.y));
 
-	//printf("%s\n", glGetString(GL_VERSION));
+	rLog.WriteAndDisplay("vieport: " + to_string(iWidth) + " " + to_string(GetHeight()));
 }

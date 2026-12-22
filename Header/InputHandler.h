@@ -3,11 +3,10 @@
 #include <string>
 
 #include "Standard.h"
-
 #include "Primitives.h"
 
 using std::string;
-using KronosPrim::uint32, KronosPrim::int32;
+using Kronos::Primitives::uint32, Kronos::Primitives::int32;
 
 /** @enum EGLFWInputKey
 * 	@brief enum for glfw input key map
@@ -149,7 +148,7 @@ using KronosPrim::uint32, KronosPrim::int32;
 
 /** @class Import
 *   @brief Singleton importer class.
-*    
+*
 *   The singleton class imports object from files.
 */
 /*template<typename T, typename ObjectReference>
@@ -192,7 +191,7 @@ inline string InputKeyHandler<T, ObjectReference>::GetName() const { return sNam
 //TODO:Add Error logs on false.
 template<typename T, typename ObjectReference>
 inline void InputKeyHandler<T, ObjectReference>::OnPressed()
-{ 
+{
 	if (OnPressedFuncCallback != nullptr)
 		(rCalleeClass->*OnPressedFuncCallback)();
 }
@@ -200,7 +199,7 @@ inline void InputKeyHandler<T, ObjectReference>::OnPressed()
 //TODO:Add Error logs on false.
 template<typename T, typename ObjectReference>
 inline void InputKeyHandler<T, ObjectReference>::OnContinued()
-{ 
+{
 	if (OnContinuedFuncCallback != nullptr)
 		(rCalleeClass->*OnContinuedFuncCallback)();
 }
@@ -208,7 +207,7 @@ inline void InputKeyHandler<T, ObjectReference>::OnContinued()
 //TODO:Add Error logs on false.
 template<typename T, typename ObjectReference>
 inline void InputKeyHandler<T, ObjectReference>::OnRelease()
-{ 
+{
 	if (OnReleaseFuncCallback != nullptr)
 		(rCalleeClass->*OnReleaseFuncCallback)();
 }*/

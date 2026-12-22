@@ -6,15 +6,13 @@ GizmoBase::GizmoBase()
 }
 
 //-------------<GIZMO TRANSLATE>-------------//
-void GizmoTranslate::ConstructGizmo()
+void GizmoTranslate::GenGizmo()
 {
     SShapePrimCone rCone(4, 0.1f, 0.2f);
     SShapePrimLine rLine(1.0f);
     SShapePrimPlane rPlane(0.5f);
 
     Mesh rMesh = rLine.GetMesh();
-
-    rMesh.SetDrawMode(EGLDrawMode::EGLDM_LineStrip);
 
     AddMesh(rMesh);
 
@@ -45,13 +43,9 @@ void GizmoTranslate::ConstructGizmo()
 
     rMesh.TranslateOffset(vec3(-0.05f, -0.05f, -0.05f));
 
-    rMesh.SetDrawMode(EGLDrawMode::EGLDM_TriangleStrip);
-
     AddMesh(rMesh);
 
     rMesh = rPlane.GetMesh();
-
-    rMesh.SetDrawMode(EGLDrawMode::EGLDM_TriangleStrip);
 
     rMesh.RotateOffset(PI_F, vec3(1.f, 0.f, 0.f));
     rMesh.TranslateOffset(vec3(0.f, 0.f, 0.5f));
@@ -67,12 +61,12 @@ void GizmoTranslate::ConstructGizmo()
     rMesh.RotateOffset(HALF_PI_F, vec3(0.f, 1.f, 0.f));
 
     AddMesh(rMesh);
-    
+
 }
 
 
 //-------------<GIZMO ROTATE>-------------//
-void GizmoRotate::ConstructGizmo()
+void GizmoRotate::GenGizmo()
 {
     SShapePrimCircle rCircle(64, 1.f);
     SShapePrimSphere rSphere(16,16,0.05f,1.0f);
@@ -80,8 +74,6 @@ void GizmoRotate::ConstructGizmo()
 
     //Circle Y
     Mesh rMesh(rCircle.GetMesh());
-
-    rMesh.SetDrawMode(EGLDrawMode::EGLDM_LineLoop);
 
     AddMesh(rMesh);
 
@@ -95,10 +87,8 @@ void GizmoRotate::ConstructGizmo()
 
     AddMesh(rMesh);
 
-    //Cyrcle Control Y
+    //Circle Control Y
     rMesh = rSphere.GetMesh();
-
-    rMesh.SetDrawMode(EGLDrawMode::EGLDM_Triangles);
 
     Mesh rMesh2 = rCone.GetMesh();
 
@@ -130,15 +120,13 @@ void GizmoRotate::ConstructGizmo()
 }
 
 //-------------<GIZMO SCALE>-------------//
-void GizmoScale::ConstructGizmo()
+void GizmoScale::GenGizmo()
 {
     SShapePrimCube rCube(0.1f, 0.1f);
     SShapePrimLine rLine(1.f);
 
     Mesh rMesh = rCube.GetMesh();
 
-    rMesh.SetDrawMode(EGLDrawMode::EGLDM_TriangleStrip);
-    
     rMesh.TranslateOffset(vec3(-0.05));
 
     AddMesh(rMesh);
@@ -157,8 +145,6 @@ void GizmoScale::ConstructGizmo()
 
 
     rMesh = rLine.GetMesh();
-
-    rMesh.SetDrawMode(EGLDrawMode::EGLDM_LineStrip);
 
     AddMesh(rMesh);
 
@@ -187,22 +173,20 @@ void GizmoScale::ConstructGizmo()
 }
 
 //-------------<GIZMO TRANSFORM>-------------//
-void GizmoTransform::ConstructGizmo()
+void GizmoTransform::GenGizmo()
 {
-    ConstructTranslate();
-    ConstructRotate();
-    ConstructScale();
+    GenGizmoTranslate();
+    GenGizmoRotate();
+    GenGizmoScale();
 }
 
-void GizmoTransform::ConstructTranslate()
+void GizmoTransform::GenGizmoTranslate()
 {
     SShapePrimCone rCone(4, 0.1f, 0.2f);
     SShapePrimLine rLine(1.0f);
     SShapePrimPlane rPlane(0.25f);
 
     Mesh rMesh = rLine.GetMesh();
-
-    rMesh.SetDrawMode(EGLDrawMode::EGLDM_LineStrip);
 
     AddMesh(rMesh);
 
@@ -233,13 +217,9 @@ void GizmoTransform::ConstructTranslate()
 
     rMesh.TranslateOffset(vec3(-0.05f, -0.05f, -0.05f));
 
-    rMesh.SetDrawMode(EGLDrawMode::EGLDM_TriangleStrip);
-
     AddMesh(rMesh);
 
     rMesh = rPlane.GetMesh();
-
-    rMesh.SetDrawMode(EGLDrawMode::EGLDM_TriangleStrip);
 
     rMesh.RotateOffset(PI_F, vec3(1.f, 0.f, 0.f));
     rMesh.TranslateOffset(vec3(0.f, 0.f, 0.25f));
@@ -257,7 +237,7 @@ void GizmoTransform::ConstructTranslate()
     AddMesh(rMesh);
 }
 
-void GizmoTransform::ConstructRotate()
+void GizmoTransform::GenGizmoRotate()
 {
     SShapePrimCircle rCircle(64, 1.f);
     SShapePrimSphere rSphere(16,16,0.05f,1.0f);
@@ -265,8 +245,6 @@ void GizmoTransform::ConstructRotate()
 
     //Circle Y
     Mesh rMesh(rCircle.GetMesh());
-
-    rMesh.SetDrawMode(EGLDrawMode::EGLDM_LineLoop);
 
     AddMesh(rMesh);
 
@@ -280,10 +258,8 @@ void GizmoTransform::ConstructRotate()
 
     AddMesh(rMesh);
 
-    //Cyrcle Control Y
+    //Circle Control Y
     rMesh = rSphere.GetMesh();
-
-    rMesh.SetDrawMode(EGLDrawMode::EGLDM_Triangles);
 
     Mesh rMesh2 = rCone.GetMesh();
 
@@ -313,15 +289,13 @@ void GizmoTransform::ConstructRotate()
     AddMesh(rMesh);
 }
 
-void GizmoTransform::ConstructScale()
+void GizmoTransform::GenGizmoScale()
 {
     SShapePrimCube rCube(0.1f, 0.1f);
     SShapePrimLine rLine(1.f);
 
     Mesh rMesh = rCube.GetMesh();
 
-    rMesh.SetDrawMode(EGLDrawMode::EGLDM_TriangleStrip);
-    
     rMesh.TranslateOffset(vec3(-0.05));
 
     AddMesh(rMesh);
@@ -340,8 +314,6 @@ void GizmoTransform::ConstructScale()
 
 
     rMesh = rLine.GetMesh();
-
-    rMesh.SetDrawMode(EGLDrawMode::EGLDM_LineStrip);
 
     rMesh.RotateOffset(HALF_PI_F, vec3(0.f, -1.f, 0.f));
 

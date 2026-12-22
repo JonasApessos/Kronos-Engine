@@ -1,10 +1,10 @@
 #pragma once
 
 template<typename T>
-void Swap(T& InrValueA, T& InrValueB)
+void Swap(T& IN_rValueA, T& IN_rValueB)
 {
-    T rTemp = InrValueA;
+    T rTemp = IN_rValueA;
 
-    InrValueA = InrValueB;
-    InrValueB = rTemp;
+    IN_rValueA = IN_rValueB;
+    IN_rValueB = rTemp;
 };

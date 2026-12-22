@@ -1,71 +1,71 @@
 #pragma once
 
-#include <glm/glm.hpp>
-#include <glm/gtc/matrix_transform.hpp>
+#include "glm/glm.hpp"
+#include "glm/gtc/matrix_transform.hpp"
 
 using glm::vec3, glm::mat4;
 using glm::perspective, glm::normalize, glm::radians, glm::lookAt;
 
 /** @class Camera
 * 	@brief Camera class for 3d space
-* 
+*
 */
 class Camera
 {
 /*! @fn Camera
-	*	@param InrCameraLoc
-	*	@param InrCameraFront
-	*	@param InrCameraUp
-	*	@param InfFOV
-	*	@param InfAspectRatio
-	*	@param InfTravelSpeed
-	*	@param InfNearClip
-	*	@param InfFarClip
+	*	@param IN_rCameraLoc
+	*	@param IN_rCameraFront
+	*	@param IN_rCameraUp
+	*	@param IN_fFOV
+	*	@param IN_fAspectRatio
+	*	@param IN_fTravelSpeed
+	*	@param IN_fNearClip
+	*	@param IN_fFarClip
 	*
 	* 	@brief constructor method
 	* */
 
 public:
 	bool bClampRotation = false; //!< Clamp camera rotation
-	
+
 	Camera(
-		vec3 InrCameraLoc,
-		vec3 InrCameraFront,
-		vec3 InrCameraUp,
-		float InfFOV,
-		float InfAspectRatio,
-		float InfTravelSpeed,
-		float InfNearClip,
-		float InfFarClip);
+		vec3 IN_rCameraLoc,
+		vec3 IN_rCameraFront,
+		vec3 IN_rCameraUp,
+		float IN_fFOV,
+		float IN_fAspectRatio,
+		float IN_fTravelSpeed,
+		float IN_fNearClip,
+		float IN_fFarClip);
 
-	inline void TravelForwards(float InfTravelSpeed); //!< @param InfTravelSpeed @brief Forward traveling vector
-	inline void TravelSideways(float InfTravelSpeed); //!< @param InfTravelSpeed @brief Sideways traveling vector
-	inline void TravelUpwards(float InfTravelSpeed); //!< @param InfTravelSpeed @brief Upwards traveling vector
+	inline void TravelForwards(float IN_fTravelSpeed); //!< @param IN_fTravelSpeed @brief Forward traveling vector
+	inline void TravelSideways(float IN_fTravelSpeed); //!< @param IN_fTravelSpeed @brief Sideways traveling vector
+	inline void TravelUpwards(float IN_fTravelSpeed); //!< @param IN_fTravelSpeed @brief Upwards traveling vector
 
-	inline void AddLocation(vec3 InrVectorLoc); //!< @param InrVectorLoc @brief Add vector location
-	inline void AddLocX(float InfLocX); //!< @param InfLocX @brief Add x location vector
-	inline void AddLocY(float InfLocY); //!< @param InfLocY @brief Add y location vector
-	inline void AddLocZ(float InfLocZ); //!< @param InfLocZ @brief Add z location vector
+	inline void AddLocation(vec3 IN_rVectorLoc); //!< @param IN_rVectorLoc @brief Add vector location
+	inline void AddLocX(float IN_fLocX); //!< @param IN_fLocX @brief Add x location vector
+	inline void AddLocY(float IN_fLocY); //!< @param IN_fLocY @brief Add y location vector
+	inline void AddLocZ(float IN_fLocZ); //!< @param IN_fLocZ @brief Add z location vector
 
-	inline void AddRotation(vec3 InrVectorRot); //!< @param InrVectorRot @brief Add vector rotation
-	inline void AddYaw(float InfYaw); //!< @param InfYaw @brief Add x rotation vector
-	inline void AddPitch(float InfPitch); //!< @param InfPitch @brief Add y rotation vector
-	inline void AddRoll(float InfRoll); //!< @param InfRoll @brief Add z rotation vector
+	inline void AddRotation(vec3 IN_rVectorRot); //!< @param IN_rVectorRot @brief Add vector rotation
+	inline void AddYaw(float IN_fYaw); //!< @param IN_fYaw @brief Add x rotation vector
+	inline void AddPitch(float IN_fPitch); //!< @param IN_fPitch @brief Add y rotation vector
+	inline void AddRoll(float IN_fRoll); //!< @param IN_fRoll @brief Add z rotation vector
 
-	inline void SetLocation(vec3 InrVectorLoc); //!< @param InrVectorLoc @brief Set vector location
-	inline void SetLocX(float InfLocX); //!< @param InfLocX @brief Set x location vector
-	inline void SetLocY(float InfLocY); //!< @param InfLocY @brief Set y location vector
-	inline void SetLocZ(float InfLocZ); //!< @param InfLocZ @brief Set z location vector
+	inline void SetLocation(vec3 IN_rVectorLoc); //!< @param IN_rVectorLoc @brief Set vector location
+	inline void SetLocX(float IN_fLocX); //!< @param IN_fLocX @brief Set x location vector
+	inline void SetLocY(float IN_fLocY); //!< @param IN_fLocY @brief Set y location vector
+	inline void SetLocZ(float IN_fLocZ); //!< @param IN_fLocZ @brief Set z location vector
 
-	inline void SetRotation(vec3 InrVectorRot); //!< @param InrVectorRot @brief Set vector rotation
-	inline void SetYaw(float InfYaw); //!< @param InfYaw @brief Set x rotation vector
-	inline void SetPitch(float InfPitch); //!< @param InfPitch @brief Set y rotation vector
-	inline void SetRoll(float InfRoll); //!< @param InfRoll @brief Set z rotation vector
+	inline void SetRotation(vec3 IN_rVectorRot); //!< @param IN_rVectorRot @brief Set vector rotation
+	inline void SetYaw(float IN_fYaw); //!< @param IN_fYaw @brief Set x rotation vector
+	inline void SetPitch(float IN_fPitch); //!< @param IN_fPitch @brief Set y rotation vector
+	inline void SetRoll(float IN_fRoll); //!< @param IN_fRoll @brief Set z rotation vector
 
-	inline void SetMaxRotation(vec3 InrMaxRotation); //!< @param InrMaxRotation @brief Set maximum rotation vector
-	inline void SetMinRotation(vec3 InrMinRotation); //!< @param InrMinRotation @brief Set Minimum rotation vector
+	inline void SetMaxRotation(vec3 IN_rMaxRotation); //!< @param IN_rMaxRotation @brief Set maximum rotation vector
+	inline void SetMinRotation(vec3 IN_rMinRotation); //!< @param IN_rMinRotation @brief Set Minimum rotation vector
 
-	inline void SetFOV(float InfFOV); //!< @param InfFOV @brief Set camera FOV
+	inline void SetFOV(float IN_fFOV); //!< @param IN_fFOV @brief Set camera FOV
 
 	constexpr inline vec3 GetLocation() const; //!< @return vec3 @brief Get vector location
 	constexpr inline vec3 GetRotation() const; //!< @return vec3 @brief Get vector rotation
@@ -121,35 +121,35 @@ private:
 	inline void UpdateProjectionMatrix();
 };
 
-inline void Camera::TravelForwards(float InfScalar) { AddLocation(((InfScalar * fTravelSpeed) * rCameraFront)); }
+inline void Camera::TravelForwards(float IN_fScalar) { AddLocation(((IN_fScalar * fTravelSpeed) * rCameraFront)); }
 
-inline void Camera::TravelSideways(float InfScalar) { AddLocation(((InfScalar * fTravelSpeed) * normalize(cross(rCameraFront, rCameraUp)))); }
+inline void Camera::TravelSideways(float IN_fScalar) { AddLocation(((IN_fScalar * fTravelSpeed) * normalize(cross(rCameraFront, rCameraUp)))); }
 
-inline void Camera::TravelUpwards(float InfScalar) { AddLocation(((InfScalar * fTravelSpeed) * rCameraUp)); }
+inline void Camera::TravelUpwards(float IN_fScalar) { AddLocation(((IN_fScalar * fTravelSpeed) * rCameraUp)); }
 
-inline void Camera::AddLocation(vec3 InrVectorLoc)
+inline void Camera::AddLocation(vec3 IN_rVectorLoc)
 {
-	AddLocX(InrVectorLoc.x);
-	AddLocY(InrVectorLoc.y);
-	AddLocZ(InrVectorLoc.z);
+	AddLocX(IN_rVectorLoc.x);
+	AddLocY(IN_rVectorLoc.y);
+	AddLocZ(IN_rVectorLoc.z);
 }
 
-inline void Camera::AddLocX(float InfLocX) { rLocation.x += InfLocX; }
+inline void Camera::AddLocX(float IN_fLocX) { rLocation.x += IN_fLocX; }
 
-inline void Camera::AddLocY(float InfLocY) { rLocation.y += InfLocY; }
+inline void Camera::AddLocY(float IN_fLocY) { rLocation.y += IN_fLocY; }
 
-inline void Camera::AddLocZ(float InfLocZ) { rLocation.z += InfLocZ; }
+inline void Camera::AddLocZ(float IN_fLocZ) { rLocation.z += IN_fLocZ; }
 
-inline void Camera::AddRotation(vec3 InrVectorRot)
+inline void Camera::AddRotation(vec3 IN_rVectorRot)
 {
-	AddYaw(InrVectorRot.x);
-	AddPitch(InrVectorRot.y);
-	AddRoll(InrVectorRot.z);
+	AddYaw(IN_rVectorRot.x);
+	AddPitch(IN_rVectorRot.y);
+	AddRoll(IN_rVectorRot.z);
 }
 
-inline void Camera::AddYaw(float InfYaw)
+inline void Camera::AddYaw(float IN_fYaw)
 {
-	rRotation.x += InfYaw;
+	rRotation.x += IN_fYaw;
 
 	if (bClampRotation)
 	{
@@ -160,9 +160,9 @@ inline void Camera::AddYaw(float InfYaw)
 	}
 }
 
-inline void Camera::AddPitch(float InfPitch)
+inline void Camera::AddPitch(float IN_fPitch)
 {
-	rRotation.y += InfPitch;
+	rRotation.y += IN_fPitch;
 
 	if (bClampRotation)
 	{
@@ -173,9 +173,9 @@ inline void Camera::AddPitch(float InfPitch)
 	}
 }
 
-inline void Camera::AddRoll(float InfRoll)
+inline void Camera::AddRoll(float IN_fRoll)
 {
-	rRotation.z += InfRoll;
+	rRotation.z += IN_fRoll;
 
 	if (bClampRotation)
 	{
@@ -186,29 +186,29 @@ inline void Camera::AddRoll(float InfRoll)
 	}
 }
 
-inline void Camera::SetLocation(vec3 InrVectorLoc)
+inline void Camera::SetLocation(vec3 IN_rVectorLoc)
 {
-	SetLocX(InrVectorLoc.x);
-	SetLocY(InrVectorLoc.y);
-	SetLocZ(InrVectorLoc.z);
+	SetLocX(IN_rVectorLoc.x);
+	SetLocY(IN_rVectorLoc.y);
+	SetLocZ(IN_rVectorLoc.z);
 }
 
-inline void Camera::SetLocX(float InrLocX) { rLocation.x = InrLocX; }
+inline void Camera::SetLocX(float IN_rLocX) { rLocation.x = IN_rLocX; }
 
-inline void Camera::SetLocY(float InrLocY) { rLocation.y = InrLocY; }
+inline void Camera::SetLocY(float IN_rLocY) { rLocation.y = IN_rLocY; }
 
-inline void Camera::SetLocZ(float InrLocZ) { rLocation.z = InrLocZ; }
+inline void Camera::SetLocZ(float IN_rLocZ) { rLocation.z = IN_rLocZ; }
 
-inline void Camera::SetRotation(vec3 InrVectorRot)
+inline void Camera::SetRotation(vec3 IN_rVectorRot)
 {
-	SetYaw(InrVectorRot.x);
-	SetPitch(InrVectorRot.y);
-	SetRoll(InrVectorRot.z);
+	SetYaw(IN_rVectorRot.x);
+	SetPitch(IN_rVectorRot.y);
+	SetRoll(IN_rVectorRot.z);
 }
 
-inline void Camera::SetYaw(float InfYaw)
+inline void Camera::SetYaw(float IN_fYaw)
 {
-	rRotation.x = InfYaw;
+	rRotation.x = IN_fYaw;
 
 	if (rRotation.x < rMinRotation.x)
 		rRotation.x = rMinRotation.x;
@@ -216,9 +216,9 @@ inline void Camera::SetYaw(float InfYaw)
 		rRotation.x = rMaxRotation.x;
 }
 
-inline void Camera::SetPitch(float InfPitch)
+inline void Camera::SetPitch(float IN_fPitch)
 {
-	rRotation.y = InfPitch;
+	rRotation.y = IN_fPitch;
 
 	if (rRotation.y < rMinRotation.y)
 		rRotation.y = rMinRotation.y;
@@ -226,9 +226,9 @@ inline void Camera::SetPitch(float InfPitch)
 		rRotation.y = rMaxRotation.y;
 }
 
-inline void Camera::SetRoll(float InfRoll)
+inline void Camera::SetRoll(float IN_fRoll)
 {
-	rRotation.y = InfRoll;
+	rRotation.z = IN_fRoll;
 
 	if (rRotation.z < rMinRotation.z)
 		rRotation.z = rMinRotation.z;
@@ -236,11 +236,11 @@ inline void Camera::SetRoll(float InfRoll)
 		rRotation.z = rMaxRotation.z;
 }
 
-inline void Camera::SetMaxRotation(vec3 InrMaxRotation) { rMaxRotation = InrMaxRotation; }
+inline void Camera::SetMaxRotation(vec3 IN_rMaxRotation) { rMaxRotation = IN_rMaxRotation; }
 
-inline void Camera::SetMinRotation(vec3 InrMinRotation) { rMinRotation = InrMinRotation; }
+inline void Camera::SetMinRotation(vec3 IN_rMinRotation) { rMinRotation = IN_rMinRotation; }
 
-inline void Camera::SetFOV(float InfFOV) { fFOV = InfFOV; }
+inline void Camera::SetFOV(float IN_fFOV) { fFOV = IN_fFOV; }
 
 inline void Camera::UpdateCoordRotation()
 {

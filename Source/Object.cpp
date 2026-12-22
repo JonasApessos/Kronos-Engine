@@ -2,43 +2,37 @@
 
 uint64 ObjectBase::iID = 0;
 
-ObjectBase::ObjectBase() : 
+ObjectBase::ObjectBase() :
 sName("Object_"+to_string(iID)),
 iHash(static_cast<uint64>(hash<string>{}(std::to_string(++iID)))) {}
 
-bool ObjectBase::SetParent(ObjectBase* InrBase)
+bool ObjectBase::SetParent(ObjectBase* IN_pParent)
 {
-    if(InrBase != nullptr)
-        rParent = InrBase;
+    if(IN_pParent != nullptr)
+        rParent = IN_pParent;
     else
         return false;
 
     return true;
 }
 
-bool ObjectBase::AddChild(ObjectBase* InrBase)
+bool ObjectBase::AddChild(ObjectBase* IN_pBase)
 {
-    if(InrBase != nullptr)
-        rChildren.push_back(InrBase);
+    if(IN_pBase != nullptr)
+        rChildren.push_back(IN_pBase);
     else
         return false;
 
     return true;
 }
 
-bool ObjectBase::AddChildren(vector<ObjectBase*>* InrBaseList)
+bool ObjectBase::AddChildren(vector<ObjectBase*>* IN_pList)
 {
-    if(InrBaseList != nullptr)
+    if(IN_pList != nullptr)
     {
-        vector<ObjectBase*>::iterator It = InrBaseList->begin();
+        rChildren.resize(rChildren.size() + IN_pList->size());
 
-        while(It != InrBaseList->end())
-        {
-            if(*It != nullptr)
-                rChildren.push_back(*It);
-
-            ++It;
-        }
+        rChildren.insert(rChildren.end(), IN_pList->begin(), IN_pList->end());
     }
     else
         return false;

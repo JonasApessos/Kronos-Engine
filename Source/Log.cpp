@@ -2,72 +2,72 @@
 
 uint32 Log::iID = 0;
 
-Log::Log() : 
+Log::Log() :
 rLogFile("Log/","Log.txt", ios_base::in | ios_base::out | ios_base::app) { Init(); }
 
-Log::Log(string const& InsLogName) : 
-sLogName(InsLogName),
+Log::Log(string const& IN_rLogName) :
+sLogName(IN_rLogName),
 rLogFile("Log/","Log.txt", ios_base::in | ios_base::out | ios_base::app) { Init(); }
 
 Log::Log(
-	string const& InsLogName,
-	string const& InsFilePath,
-	string const& InsFileName) :
-	sLogName(InsLogName),
-	rLogFile(InsFilePath, InsFileName, ios_base::in | ios_base::out | ios_base::app) { Init(); }
+	string const& IN_rLogName,
+	string const& IN_rFilePath,
+	string const& IN_rFileName) :
+	sLogName(IN_rLogName),
+	rLogFile(IN_rFilePath, IN_rFileName, ios_base::in | ios_base::out | ios_base::app) { Init(); }
 
 Log::Log(
-	string const& InsLogName,
-	string const& InsFilePath,
-	string const& InsFileName,
-	int32 IniBitFlagMode) :
-	sLogName(InsLogName),
-	rLogFile(InsFilePath, InsFileName, static_cast<ios_base::openmode>(IniBitFlagMode)) { Init(); }
+	string const& IN_rLogName,
+	string const& IN_rFilePath,
+	string const& IN_rFileName,
+	int32 IN_iBitFlagMode) :
+	sLogName(IN_rLogName),
+	rLogFile(IN_rFilePath, IN_rFileName, static_cast<ios_base::openmode>(IN_iBitFlagMode)) { Init(); }
 
-Log::Log(Log&& InrLog) noexcept : 
-	sLogName(InrLog.sLogName), 
-	rLogFile(InrLog.rLogFile) {}
+Log::Log(Log&& IN_rLog) noexcept :
+	sLogName(IN_rLog.sLogName),
+	rLogFile(IN_rLog.rLogFile) {}
 
-Log::Log(Log const& InrLog) :
-	sLogName(InrLog.sLogName), 
-	rLogFile(InrLog.rLogFile) {}
+Log::Log(Log const& IN_rLog) :
+	sLogName(IN_rLog.sLogName),
+	rLogFile(IN_rLog.rLogFile) {}
 
 Log::~Log() { --iID; }
 
-Log& Log::operator=(Log&& InrLog) noexcept
+Log& Log::operator=(Log&& IN_rLog) noexcept
 {
-	if (this != &InrLog)
+	if (this != &IN_rLog)
 	{
-		rLogFile = InrLog.rLogFile;
-		sLogName = InrLog.sLogName;
+		rLogFile = IN_rLog.rLogFile;
+		sLogName = IN_rLog.sLogName;
 	}
 
 	return *this;
 }
 
-Log& Log::operator=(Log const& InrLog) noexcept
+Log& Log::operator=(Log const& IN_rLog) noexcept
 {
-	rLogFile = InrLog.rLogFile;
+	rLogFile = IN_rLog.rLogFile;
 
-	sLogName = InrLog.sLogName;
+	sLogName = IN_rLog.sLogName;
 
 	return *this;
 }
 
-bool Log::Write(string const& InsData)
+bool Log::Write(string const& IN_rData)
 {
 	//if pass custom checks and input data is not empty
-	if (!InsData.empty())
+	if (!IN_rData.empty())
 	{
 		ERRORCODE iErrorCode = 0;
-		tm* rTimeStruct;
+		tm* pTimeStruct;
 		string sSeverity = "";
 		string sMsg = "";
 
-		TranslateSeverity(ELogSeverity::ELS_Info, sSeverity);
+		TranslateSeverity(ELogSeverity::K_LOG_SEVERITY_INFO, sSeverity);
 
 		//get time since eppoch using C function
-		rTimeStruct = localtime(&rTime);
+		pTimeStruct = localtime(&rTime);
 
 		//check if localtime_s returned an error code
 		#ifdef _WIN32
@@ -86,9 +86,9 @@ bool Log::Write(string const& InsData)
 		#endif
 
 		//format the eppoch time to a string format with structure date and time
-		strftime(cTimeBuffer, sizeof(cTimeBuffer), "%d/%m/%y - %T", rTimeStruct);
+		strftime(cTimeBuffer, sizeof(cTimeBuffer), "%d/%m/%y - %T", pTimeStruct);
 
-		sMsg.append("[" + sLogName + "]" + "[" + sSeverity + "]" + "[" + cTimeBuffer + "]: " + InsData + "\r\n");
+		sMsg.append("[" + sLogName + "]" + "[" + sSeverity + "]" + "[" + cTimeBuffer + "]: " + IN_rData + "\r\n");
 
 		if(!rLogFile.Write(sMsg))
 		{
@@ -106,22 +106,22 @@ bool Log::Write(string const& InsData)
 
 }
 
-bool Log::Write(string const& InsData, ELogSeverity IneLogSeverity)
+bool Log::Write(string const& IN_rData, ELogSeverity IN_eLogSeverity)
 {
 	//if pass custom checks and input data is not empty
-	if (!InsData.empty())
+	if (!IN_rData.empty())
 	{
 		ERRORCODE iErrorCode = 0;
-		tm* rTimeStruct;
+		tm* pTimeStruct;
 		string sSeverity = "";
 		string sMsg = "";
 
-		TranslateSeverity(IneLogSeverity, sSeverity);
+		TranslateSeverity(IN_eLogSeverity, sSeverity);
 
 		//rLogFile->open(sFilePath + sFileName, static_cast<ios_base::openmode>(iBitFlagMode));
 
 		//get time since eppoch using C function
-		rTimeStruct = localtime(&rTime);
+		pTimeStruct = localtime(&rTime);
 
 		//check if localtime_s returned an error code
 		#ifdef _WIN32
@@ -130,7 +130,7 @@ bool Log::Write(string const& InsData, ELogSeverity IneLogSeverity)
 			strerror_s(cErrorMsg, sizeof(cErrorMsg), iErrorCode);
 			cerr << "[" << sLogName << "][LogException]: " << cErrorMsg << "\r\n";
 		}
-		#elif defined __linux__
+		#elif defined(__linux__)
 		//check if localtime_s returned an error code
 		if (iErrorCode)
 		{
@@ -138,11 +138,11 @@ bool Log::Write(string const& InsData, ELogSeverity IneLogSeverity)
 			cerr << "[" << sLogName << "][LogException]: " << cErrorMsg << "\r\n";
 		}
 		#endif
-		
-		//format the eppoch time to a string format with structure date and time
-		strftime(cTimeBuffer, sizeof(cTimeBuffer), "%d/%m/%y - %T", rTimeStruct);
 
-		sMsg.append("[" + sLogName + "]" + "[" + sSeverity + "]" + "[" + cTimeBuffer + "]: " + InsData + "\r\n");
+		//format the eppoch time to a string format with structure date and time
+		strftime(cTimeBuffer, sizeof(cTimeBuffer), "%d/%m/%y - %T", pTimeStruct);
+
+		sMsg.append("[" + sLogName + "]" + "[" + sSeverity + "]" + "[" + cTimeBuffer + "]: " + IN_rData + "\r\n");
 
 		if(!rLogFile.Write(sMsg))
 		{
@@ -159,20 +159,20 @@ bool Log::Write(string const& InsData, ELogSeverity IneLogSeverity)
 	return false;
 }
 
-bool Log::WriteAndDisplay(string const& InsData)
+bool Log::WriteAndDisplay(string const& IN_rData)
 {
 	//if pass custom checks and input data is not empty
-	if (!InsData.empty())
+	if (!IN_rData.empty())
 	{
 		ERRORCODE iErrorCode = 0;
-		tm* rTimeStruct;
+		tm* pTimeStruct;
 		string sSeverity = "";
 		string sMsg = "";
 
-		TranslateSeverity(ELogSeverity::ELS_Info, sSeverity);
+		TranslateSeverity(ELogSeverity::K_LOG_SEVERITY_INFO, sSeverity);
 
 		//get time since eppoch using C function
-		rTimeStruct = localtime(&rTime);
+		pTimeStruct = localtime(&rTime);
 
 		//check if localtime_s returned an error code
 		#ifdef _WIN32
@@ -181,7 +181,7 @@ bool Log::WriteAndDisplay(string const& InsData)
 			strerror_s(cErrorMsg, sizeof(cErrorMsg), iErrorCode);
 			cerr << "[" << sLogName << "][LogException]: " << cErrorMsg << "\r\n";
 		}
-		#elif defined __linux__
+		#elif defined(__linux__)
 		//check if localtime_s returned an error codes
 		if (iErrorCode)
 		{
@@ -189,11 +189,11 @@ bool Log::WriteAndDisplay(string const& InsData)
 			cerr << "[" << sLogName << "][LogException]: " << cErrorMsg << "\r\n";
 		}
 		#endif
-		
-		//format the eppoch time to a string format with structure date and time
-		strftime(cTimeBuffer, sizeof(cTimeBuffer), "%d/%m/%y - %T", rTimeStruct);
 
-		sMsg.append("[" + sLogName + "]" + "[" + sSeverity + "]" + "[" + cTimeBuffer + "]: " + InsData + "\r\n");
+		//format the eppoch time to a string format with structure date and time
+		strftime(cTimeBuffer, sizeof(cTimeBuffer), "%d/%m/%y - %T", pTimeStruct);
+
+		sMsg.append("[" + sLogName + "]" + "[" + sSeverity + "]" + "[" + cTimeBuffer + "]: " + IN_rData + "\r\n");
 
 		if(!rLogFile.Write(sMsg))
 		{
@@ -212,20 +212,20 @@ bool Log::WriteAndDisplay(string const& InsData)
 	return false;
 }
 
-bool Log::WriteAndDisplay(string const& InsData, ELogSeverity IneLogSeverity)
+bool Log::WriteAndDisplay(string const& IN_rData, ELogSeverity IN_eLogSeverity)
 {
 	//if pass custom checks and input data is not empty
-	if (!InsData.empty())
+	if (!IN_rData.empty())
 	{
 		ERRORCODE iErrorCode = 0;
-		tm* rTimeStruct;
+		tm* pTimeStruct;
 		string sSeverity = "";
 		string sMsg = "";
 
-		TranslateSeverity(IneLogSeverity, sSeverity);
+		TranslateSeverity(IN_eLogSeverity, sSeverity);
 
 		//get time since eppoch using C function
-		rTimeStruct = localtime(&rTime);
+		pTimeStruct = localtime(&rTime);
 
 		//check if localtime_s returned an error code
 		#ifdef _WIN32
@@ -234,7 +234,7 @@ bool Log::WriteAndDisplay(string const& InsData, ELogSeverity IneLogSeverity)
 			strerror_s(cErrorMsg, sizeof(cErrorMsg), iErrorCode);
 			cerr << "[" << sLogName << "][LogException]: " << cErrorMsg << "\r\n";
 		}
-		#elif defined __linux__
+		#elif defined(__linux__)
 		//check if localtime_s returned an error code
 		if (iErrorCode)
 		{
@@ -244,9 +244,9 @@ bool Log::WriteAndDisplay(string const& InsData, ELogSeverity IneLogSeverity)
 		#endif
 
 		//format the eppoch time to a string format with structure date and time
-		strftime(cTimeBuffer, sizeof(cTimeBuffer), "%d/%m/%y - %T", rTimeStruct);
+		strftime(cTimeBuffer, sizeof(cTimeBuffer), "%d/%m/%y - %T", pTimeStruct);
 
-		sMsg.append("[" + sLogName + "]" + "[" + sSeverity + "]" + "[" + cTimeBuffer + "]: " + InsData + "\r\n");
+		sMsg.append("[" + sLogName + "]" + "[" + sSeverity + "]" + "[" + cTimeBuffer + "]: " + IN_rData + "\r\n");
 
 		if(!rLogFile.Write(sMsg))
 		{
@@ -270,41 +270,41 @@ void Log::DisplayAll()
 	cout << rLogFile.Read();
 }
 
-void Log::TranslateSeverity(ELogSeverity IneLogSeverity, string& InsTranslatedSeverity)
+void Log::TranslateSeverity(ELogSeverity IN_eLogSeverity, string& IN_rTranslatedSeverity)
 {
-	switch (IneLogSeverity)
+	switch (IN_eLogSeverity)
 	{
-		case ELogSeverity::ELS_Info:
+		case ELogSeverity::K_LOG_SEVERITY_INFO:
 			{
-				InsTranslatedSeverity = "INFO";
+				IN_rTranslatedSeverity = "INFO";
 				break;
 			}
 
-		case ELogSeverity::ELS_Warning:
+		case ELogSeverity::K_LOG_SEVERITY_WARNING:
 			{
-				InsTranslatedSeverity = "WARNING";
+				IN_rTranslatedSeverity = "WARNING";
 				break;
 			}
 
-		case ELogSeverity::ELS_Error:
+		case ELogSeverity::K_LOG_SEVERITY_ERROR:
 			{
-				InsTranslatedSeverity = "ERROR";
+				IN_rTranslatedSeverity = "ERROR";
 				break;
 			}
 
-		case ELogSeverity::ELS_Critical :
+		case ELogSeverity::K_LOG_SEVERITY_CRITICAL:
 			{
-				InsTranslatedSeverity = "CRITICAL";
+				IN_rTranslatedSeverity = "CRITICAL";
 				break;
 			}
 
 		default:
-			InsTranslatedSeverity = "INFO";
+			IN_rTranslatedSeverity = "INFO";
 	}
 }
 
 void Log::Init()
-{ 
+{
 	++iID;
 
 	rTime = time(0);

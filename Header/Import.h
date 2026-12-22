@@ -4,9 +4,9 @@
 #include <vector>
 #include <string>
 
-#include <assimp/Importer.hpp>
-#include <assimp/scene.h>
-#include <assimp/postprocess.h>
+#include "assimp/Importer.hpp"
+#include "assimp/scene.h"
+#include "assimp/postprocess.h"
 
 #include "Vector.h"
 #include "Mesh.h"
@@ -17,12 +17,12 @@ using std::string, std::vector;
 
 using Assimp::Importer;
 
-using KronosPrim::uint32;
+using Kronos::Primitives::uint32;
 
 
 /** @class Import
 *   @brief Singleton importer class.
-*    
+*
 *   The singleton class imports object from files.
 */
 //Load Object
@@ -37,8 +37,8 @@ public:
 
 
     //Load Object
-    static void LoadModel(char const* InsPath, Model& InrModel);
-    static inline void LoadModel(string& InsPath, Model& InrModel);
+    static void LoadModel(char const* IN_sPath, Model& IN_rModel);
+    static inline void LoadModel(string& IN_sPath, Model& IN_rModel);
 
     static Import* GetInstance();
 
@@ -48,19 +48,18 @@ protected:
 
 private:
 
-    static Import* rImport;
+    static Import* pImport;
 
     Import();
     ~Import();
-	
+
     //Process scene nodes
-	static void ProcessNode(string const& InsDirectory, aiNode* InrNode, aiScene const* InrScene, vector<Mesh>& InrMeshes);
+	static void ProcessNode(string const& IN_sDirectory, aiNode* IN_rNode, aiScene const* IN_rScene, vector<Mesh>& IN_rMeshes);
     //Load mesh object
-	static Mesh ProcessMesh(string const& InsDirectory, aiMesh* InrMesh, aiScene const* InrScene);
+	static Mesh ProcessMesh(string const& IN_sDirectory, aiMesh* IN_rMesh, aiScene const* IN_rScene);
     //Load texture for material linking
-	static vector<Texture> LoadMaterialTextures(string const& InsDirectory, aiMaterial* InrMat, aiTextureType InrType);
+	static vector<Texture> LoadMaterialTextures(string const& IN_sDirectory, aiMaterial* IN_rMat, aiTextureType IN_rType);
 
 };
 
-inline void Import::LoadModel(string& InsPath, Model& InrModel) { LoadModel(InsPath.c_str(), InrModel); }
-
+inline void Import::LoadModel(string& IN_sPath, Model& IN_rModel) { LoadModel(IN_sPath.c_str(), IN_rModel); }

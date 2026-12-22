@@ -2,52 +2,52 @@
 
 FileHandler::FileHandler() {}
 
-FileHandler::FileHandler(char const* IncPath, char const* IncFileName, ios_base::openmode IniFlagType) :
-iBitFlagMode(IniFlagType),
-sFileName(IncFileName),
-sFilePath(IncPath) { Init(); }
+FileHandler::FileHandler(char const* IN_cPath, char const* IN_cFileName, ios_base::openmode IN_iFlagType) :
+iBitFlagMode(IN_iFlagType),
+sFileName(IN_cFileName),
+sFilePath(IN_cPath) { Init(); }
 
-FileHandler::FileHandler(string const& InsPath, string const& InsFileName, ios_base::openmode IniFlagType) :
-iBitFlagMode(IniFlagType),
-sFileName(InsFileName),
-sFilePath(InsPath) { Init(); }
+FileHandler::FileHandler(string const& IN_sPath, string const& IN_sFileName, ios_base::openmode IN_iFlagType) :
+iBitFlagMode(IN_iFlagType),
+sFileName(IN_sFileName),
+sFilePath(IN_sPath) { Init(); }
 
-FileHandler::FileHandler(FileHandler const& InrFileHandler)
+FileHandler::FileHandler(FileHandler const& IN_rFileHandler)
 {
-	sFilePath = InrFileHandler.sFileName;
-	sFilePath = InrFileHandler.sFilePath;
-	iBitFlagMode = InrFileHandler.iBitFlagMode;
+	sFilePath = IN_rFileHandler.sFileName;
+	sFilePath = IN_rFileHandler.sFilePath;
+	iBitFlagMode = IN_rFileHandler.iBitFlagMode;
 }
 
-FileHandler::FileHandler(FileHandler && InrFileHandler)
+FileHandler::FileHandler(FileHandler && IN_rFileHandler)
 {
-	if(this != &InrFileHandler)
+	if(this != &IN_rFileHandler)
 	{
-		sFilePath = InrFileHandler.sFileName;
-		sFilePath = InrFileHandler.sFilePath;
-		iBitFlagMode = InrFileHandler.iBitFlagMode;
+		sFilePath = IN_rFileHandler.sFileName;
+		sFilePath = IN_rFileHandler.sFilePath;
+		iBitFlagMode = IN_rFileHandler.iBitFlagMode;
 	}
 }
 
-FileHandler FileHandler::operator=(FileHandler const& InrFileHandler)
+FileHandler FileHandler::operator=(FileHandler const& IN_rFileHandler)
 {
-	sFilePath = InrFileHandler.sFileName;
-	sFilePath = InrFileHandler.sFilePath;
-	iBitFlagMode = InrFileHandler.iBitFlagMode;
+	sFilePath = IN_rFileHandler.sFileName;
+	sFilePath = IN_rFileHandler.sFilePath;
+	iBitFlagMode = IN_rFileHandler.iBitFlagMode;
 
-	return InrFileHandler;
+	return IN_rFileHandler;
 }
 
-FileHandler FileHandler::operator=(FileHandler && InrFileHandler)
+FileHandler FileHandler::operator=(FileHandler && IN_rFileHandler)
 {
-	if(this != &InrFileHandler)
+	if(this != &IN_rFileHandler)
 	{
-		sFilePath = InrFileHandler.sFileName;
-		sFilePath = InrFileHandler.sFilePath;
-		iBitFlagMode = InrFileHandler.iBitFlagMode;
+		sFilePath = IN_rFileHandler.sFileName;
+		sFilePath = IN_rFileHandler.sFilePath;
+		iBitFlagMode = IN_rFileHandler.iBitFlagMode;
 	}
 
-	return InrFileHandler;
+	return IN_rFileHandler;
 }
 
 void FileHandler::Init()
@@ -80,7 +80,7 @@ bool FileHandler::CreateFile()
 
 		if (!CheckState())
 			cerr << "[FileHandlerException]: Failed to close file\r\n";
-		
+
 		rFile.clear();
 	}
 
@@ -89,7 +89,7 @@ bool FileHandler::CreateFile()
 
 bool FileHandler::CreateDirectory()
 {
-	if (!exists(sFilePath) && !create_directory(sFilePath, rErrorCode))
+	if (!exists(sFilePath) && !create_directory(sFilePath, rErrCode))
 	{
 		ShowErrorCode("Failed to create directory");
 		return false;
@@ -98,26 +98,26 @@ bool FileHandler::CreateDirectory()
 	return true;
 }
 
-void FileHandler::SetFullPath(string const& InsPath)
+void FileHandler::SetFullPath(string const& IN_sPath)
 {
-	if(!InsPath.empty())
+	if(!IN_sPath.empty())
 	{
-		SetFileName(InsPath.substr(InsPath.find_last_of('/') + 1));
-		SetFilePath(InsPath.substr(0, (InsPath.find_last_of('/') + 1)));
+		SetFileName(IN_sPath.substr(IN_sPath.find_last_of('/') + 1));
+		SetFilePath(IN_sPath.substr(0, (IN_sPath.find_last_of('/') + 1)));
 	}
 }
 
 bool FileHandler::Check()
 {
-	space_info DriveSpaceInfo = space(sFilePath, rErrorCode);
+	space_info DriveSpaceInfo = space(sFilePath, rErrCode);
 
-	if (rErrorCode.value() != 0)
+	if (rErrCode.value() != 0)
 		ShowErrorCode("Failed to request drive memory info");
 
 	//check drive if it has enough space (min 4mb)
 	if (DriveSpaceInfo.available > iMinFileSizeBytes)
 	{
-		if (exists(sFilePath + sFileName, rErrorCode) && CheckState())
+		if (exists(sFilePath + sFileName, rErrCode) && CheckState())
 			return true;
 		else
 			ShowErrorCode("File not found - Error Category");
@@ -186,12 +186,12 @@ string FileHandler::ReadCustom()
 	return rStreamData.str();
 }
 
-bool FileHandler::Write(string const& InsData)
+bool FileHandler::Write(string const& IN_sData)
 {
 	rFile.open(sFilePath + sFileName, ios_base::out | ios_base::app);
 
 	if(Check())
-		rFile << InsData;
+		rFile << IN_sData;
 	else
 	{
 		cerr << "[FileHnadlerException]: Failed to open file\r\n";
@@ -207,12 +207,12 @@ bool FileHandler::Write(string const& InsData)
 	return true;
 }
 
-bool FileHandler::WriteCustom(string const& InsData)
+bool FileHandler::WriteCustom(string const& IN_sData)
 {
 	rFile.open(sFilePath + sFileName, static_cast<ios_base::openmode>(iBitFlagMode));
 
 	if(Check())
-		rFile << InsData;
+		rFile << IN_sData;
 	else
 	{
 		cerr << "[FileHnadlerException]: Failed to open file\r\n";
@@ -228,8 +228,12 @@ bool FileHandler::WriteCustom(string const& InsData)
 	return true;
 }
 
-void FileHandler::ShowErrorCode(string const& InsCustomErrorMessage)
+void FileHandler::ShowErrorCode(string const& IN_sCustomErrorMessage)
 {
-	cerr << "[FileHandlerException]:" << " Error Category - " << rErrorCode.category().name() << ", Code: " << rErrorCode.value() << ", Error: " << rErrorCode.message() << " - " << InsCustomErrorMessage << "\r\n";
-	rErrorCode.clear();
+	cerr << "[FileHandlerException]:" << " Error Category - " <<
+	rErrCode.category().name() << ", Code: " <<
+	rErrCode.value() << ", Error: " <<
+	rErrCode.message() << " - " << IN_sCustomErrorMessage << "\r\n";
+
+	rErrCode.clear();
 }

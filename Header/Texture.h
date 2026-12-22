@@ -2,8 +2,8 @@
 
 #include <iostream>
 
-#include <assimp/scene.h>
 #include <stb/stb_image.h>
+#include "assimp/scene.h"
 
 #include "Primitives.h"
 #include "Standard.h"
@@ -11,142 +11,229 @@
 #include "Log.h"
 
 using std::cout, std::string, std::cerr, std::to_string;
-using KronosPrim::uint32, KronosPrim::int32, KronosPrim::uint32;
+using Kronos::Primitives::uint32, Kronos::Primitives::int32, Kronos::Primitives::uint32;
 
 
-/** @enum EGLTextureParameter
+/** @enum ETexParam
 	@brief opengl enum texture parameter*/
-enum class EGLTextureParameter:uint32
+enum class ETexParam:uint32
 {
-    EGLTP_DepthStencilTextureMode = GL_DEPTH_STENCIL_TEXTURE_MODE,
-    EGLTP_BaseLevel = GL_TEXTURE_BASE_LEVEL,
-    EGLTP_CompareFunc = GL_TEXTURE_COMPARE_FUNC,
-    EGLTP_CompoareMode = GL_TEXTURE_COMPARE_MODE,
-    EGLTP_LodBias = GL_TEXTURE_LOD_BIAS,
-    EGLTP_MinFilter = GL_TEXTURE_MIN_FILTER,
-    EGLTP_MagFilter = GL_TEXTURE_MAG_FILTER,
-    EGLTP_MinLod = GL_TEXTURE_MIN_LOD,
-    EGLTP_MaxLod = GL_TEXTURE_MAX_LOD,
-    EGLTP_MaxLevel = GL_TEXTURE_MAX_LEVEL,
-    EGLTP_SwizzleR = GL_TEXTURE_SWIZZLE_R,
-    EGLTP_SwizzleG = GL_TEXTURE_SWIZZLE_G,
-    EGLTP_SwizzleB = GL_TEXTURE_SWIZZLE_B,
-    EGLTP_SwizzleA = GL_TEXTURE_SWIZZLE_A,
-    EGLTP_WrapS = GL_TEXTURE_WRAP_S,
-    EGLTP_WrapT = GL_TEXTURE_WRAP_T,
-    EGLTP_WrapR = GL_TEXTURE_WRAP_R,
-    EGLTP_BorderColor = GL_TEXTURE_BORDER_COLOR,
-    EGLTP_SwizzleRGBA = GL_TEXTURE_SWIZZLE_RGBA
+    K_TEX_PARAM_DEPTH_STENCIL_TEX_MODE = GL_DEPTH_STENCIL_TEXTURE_MODE,
+    K_TEX_PARAM_BASE_LEVEL = GL_TEXTURE_BASE_LEVEL,
+    K_TEX_PARAM_COMPARE_FUNC = GL_TEXTURE_COMPARE_FUNC,
+    K_TEX_PARAM_COMPARE_MODE = GL_TEXTURE_COMPARE_MODE,
+    K_TEX_PARAM_LOD_BIAS = GL_TEXTURE_LOD_BIAS,
+    K_TEX_PARAM_MIN_FILTER = GL_TEXTURE_MIN_FILTER,
+    K_TEX_PARAM_MAG_FILTER = GL_TEXTURE_MAG_FILTER,
+    K_TEX_PARAM_MIN_LOD = GL_TEXTURE_MIN_LOD,
+    K_TEX_PARAM_MAX_LOD = GL_TEXTURE_MAX_LOD,
+    K_TEX_PARAM_MAX_LEVEL = GL_TEXTURE_MAX_LEVEL,
+    K_TEX_PARAM_SWIZZLE_R = GL_TEXTURE_SWIZZLE_R,
+    K_TEX_PARAM_SWIZZLE_G = GL_TEXTURE_SWIZZLE_G,
+    K_TEX_PARAM_SWIZZLE_B = GL_TEXTURE_SWIZZLE_B,
+    K_TEX_PARAM_SWIZZLE_A = GL_TEXTURE_SWIZZLE_A,
+    K_TEX_PARAM_WRAP_S = GL_TEXTURE_WRAP_S,
+    K_TEX_PARAM_WRAP_T = GL_TEXTURE_WRAP_T,
+    K_TEX_PARAM_WRAP_R = GL_TEXTURE_WRAP_R,
+    K_TEX_PARAM_BORDER_COLOR = GL_TEXTURE_BORDER_COLOR,
+    K_TEX_PARAM_SWIZZLE_RGBA = GL_TEXTURE_SWIZZLE_RGBA
 };
 
-/** @enum EGLTextureWrap
+/** @enum ETexWrap
 	@brief opengl enum texture wrap type*/
-enum class EGLTextureWrap:uint32
+enum class ETexWrap:uint32
 {
-    EGLTW_Repeat = GL_REPEAT,
-    EGLTW_Mirror = GL_MIRRORED_REPEAT,
-    EGLTW_Clip = GL_CLAMP_TO_EDGE,
-    EGLTW_Border = GL_CLAMP_TO_BORDER
+    K_TEX_WRAP_REPEAT = GL_REPEAT,
+    K_TEX_WRAP_MIRROR = GL_MIRRORED_REPEAT,
+    K_TEX_WRAP_CLIP = GL_CLAMP_TO_EDGE,
+    K_TEX_WRAP_BORDER = GL_CLAMP_TO_BORDER
 };
 
-/** @enum EGLTextureMagFilter
+/** @enum ETexMagFilter
 	@brief opengl texture filter*/
-enum class EGLTextureMagFilter:uint32
+enum class ETexMagFilter:uint32
 {
-    EGLTMF_Linear = GL_LINEAR,
-    EGLTMF_Nearest = GL_NEAREST
+    K_TEX_MAG_FILTER_LINEAR = GL_LINEAR,
+    K_TEX_MAG_FILTER_NEAREST = GL_NEAREST
 };
 
-/** @enum EGLTextureMinFilter
+/** @enum ETexMinFilter
 	@brief opengl mipmap filter*/
-enum class EGLTextureMinFilter:uint32
+enum class ETexMinFilter:uint32
 {
-    EGLTMF_Linear = GL_LINEAR,
-    EGLTMF_Nearest = GL_NEAREST,
-    EGLTMF_NearestMipMapLinear = GL_NEAREST_MIPMAP_LINEAR,
-    EGLTMF_NearestMipMapNearest = GL_NEAREST_MIPMAP_NEAREST,
-    EGLTMF_LinearMipMapNearest = GL_LINEAR_MIPMAP_NEAREST,
-    EGLTMF_LinearMipMapLinear = GL_LINEAR_MIPMAP_LINEAR
+    K_TEX_MIN_FILTER_LINEAR = GL_LINEAR,
+    K_TEX_MIN_FILTER_NEAREST = GL_NEAREST,
+    K_TEX_MIN_FILTER_NEAREST_MIPMAP_LINEAR = GL_NEAREST_MIPMAP_LINEAR,
+    K_TEX_MIN_FILTER_NEAREST_MIPMAP_NEAREST = GL_NEAREST_MIPMAP_NEAREST,
+    K_TEX_MIN_FILTER_LINEAR_MIPMAP_NEAREST = GL_LINEAR_MIPMAP_NEAREST,
+    K_TEX_MIN_FILTER_LINEAR_MIPMAP_LINEAR = GL_LINEAR_MIPMAP_LINEAR
 };
 
-/** @enum EGLTextureSlot
+/** @enum ETexSlot
 	@brief opengl Texture slot*/
-enum EGLTextureSlot:uint32
+enum ETexSlot:uint32
 {
-    EGLTS_Slot0 = GL_TEXTURE0,
-    EGLTS_Slot1 = GL_TEXTURE1,
-    EGLTS_Slot2 = GL_TEXTURE2,
-    EGLTS_Slot3 = GL_TEXTURE3,
-    EGLTS_Slot4 = GL_TEXTURE4,
-    EGLTS_Slot5 = GL_TEXTURE5,
-    EGLTS_Slot6 = GL_TEXTURE6,
-    EGLTS_Slot7 = GL_TEXTURE7,
-    EGLTS_Slot8 = GL_TEXTURE8,
-    EGLTS_Slot9 = GL_TEXTURE9,
-    EGLTS_Slot10 = GL_TEXTURE10,
-    EGLTS_Slot11 = GL_TEXTURE11,
-    EGLTS_Slot12 = GL_TEXTURE12,
-    EGLTS_Slot13 = GL_TEXTURE13,
-    EGLTS_Slot14 = GL_TEXTURE14,
-    EGLTS_Slot15 = GL_TEXTURE15
+    K_TEX_SLOT0 = GL_TEXTURE0,
+    K_TEX_SLOT1 = GL_TEXTURE1,
+    K_TEX_SLOT2 = GL_TEXTURE2,
+    K_TEX_SLOT3 = GL_TEXTURE3,
+    K_TEX_SLOT4 = GL_TEXTURE4,
+    K_TEX_SLOT5 = GL_TEXTURE5,
+    K_TEX_SLOT6 = GL_TEXTURE6,
+    K_TEX_SLOT7 = GL_TEXTURE7,
+    K_TEX_SLOT8 = GL_TEXTURE8,
+    K_TEX_SLOT9 = GL_TEXTURE9,
+    K_TEX_SLOT10 = GL_TEXTURE10,
+    K_TEX_SLOT11 = GL_TEXTURE11,
+    K_TEX_SLOT12 = GL_TEXTURE12,
+    K_TEX_SLOT13 = GL_TEXTURE13,
+    K_TEX_SLOT14 = GL_TEXTURE14,
+    K_TEX_SLOT15 = GL_TEXTURE15,
+    K_TEX_SLOT16 = GL_TEXTURE16,
+    K_TEX_SLOT17 = GL_TEXTURE17,
+    K_TEX_SLOT18 = GL_TEXTURE18,
+    K_TEX_SLOT19 = GL_TEXTURE19,
+    K_TEX_SLOT20 = GL_TEXTURE20,
+    K_TEX_SLOT21 = GL_TEXTURE21,
+    K_TEX_SLOT22 = GL_TEXTURE22,
+    K_TEX_SLOT23 = GL_TEXTURE23,
+    K_TEX_SLOT24 = GL_TEXTURE24,
+    K_TEX_SLOT25 = GL_TEXTURE25,
+    K_TEX_SLOT26 = GL_TEXTURE26,
+    K_TEX_SLOT27 = GL_TEXTURE27,
+    K_TEX_SLOT28 = GL_TEXTURE28,
+    K_TEX_SLOT29 = GL_TEXTURE29,
+    K_TEX_SLOT30 = GL_TEXTURE30,
+    K_TEX_SLOT31 = GL_TEXTURE31
 };
 
-/** @enum EGLTextureDataType
+/** @enum ETexDataType
 	@brief opengl texture data type*/
-enum class EGLTextureDataType:uint32
+enum class ETexDataType:uint32
 {
-    EGLTDT_Texture1D = GL_TEXTURE_1D,
-    EGLTDT_Texture1DArray = GL_TEXTURE_1D_ARRAY,
-    EGLTDT_Texture2D = GL_TEXTURE_2D,
-    EGLTDT_Texture2DArray = GL_TEXTURE_2D_ARRAY,
-    EGLTDT_Texture2DMultisample = GL_TEXTURE_2D_MULTISAMPLE,
-    EGLTDT_Texture2DMultisampleArray = GL_TEXTURE_2D_MULTISAMPLE_ARRAY,
-    EGLTDT_Texture3D = GL_TEXTURE_3D,
-    EGLTDT_TextureCubeMap = GL_TEXTURE_CUBE_MAP,
-    EGLTDT_TextureCubeMapArray = GL_TEXTURE_CUBE_MAP_ARRAY,
+    K_TEX_DATA_TYPE_1D = GL_TEXTURE_1D,
+    K_TEX_DATA_TYPE_1D_ARRAY = GL_TEXTURE_1D_ARRAY,
+    K_TEX_DATA_TYPE_2D = GL_TEXTURE_2D,
+    K_TEX_DATA_TYPE_2D_ARRAY = GL_TEXTURE_2D_ARRAY,
+    K_TEX_DATA_TYPE_2D_MULTISAMPLE = GL_TEXTURE_2D_MULTISAMPLE,
+    K_TEX_DATA_TYPE_2D_MULTISAMPLEARRAY = GL_TEXTURE_2D_MULTISAMPLE_ARRAY,
+    K_TEX_DATA_TYPE_3D = GL_TEXTURE_3D,
+    K_TEX_DATA_TYPE_CUBEMAP = GL_TEXTURE_CUBE_MAP,
+    K_TEX_DATA_TYPE_CUBEMAP_ARRAY = GL_TEXTURE_CUBE_MAP_ARRAY,
 };
 
-/** @enum ETextureType
+/** @enum ETexType
 	@brief Assimp imported texture type*/
-enum class ETextureType:uint32
+enum class ETexType:uint32
 {
-    ETT_Diffuse = aiTextureType::aiTextureType_DIFFUSE,
-    ETT_Albedo = aiTextureType::aiTextureType_BASE_COLOR,
-    ETT_Specular = aiTextureType::aiTextureType_SPECULAR,
-    ETT_Rougness = aiTextureType::aiTextureType_SHININESS,
-    ETT_Metalness = aiTextureType::aiTextureType_METALNESS,
-    ETT_Emissive = aiTextureType::aiTextureType_EMISSIVE,
-    ETT_Reflection = aiTextureType::aiTextureType_REFLECTION,
-    ETT_Height = aiTextureType::aiTextureType_HEIGHT,
-    ETT_Normal = aiTextureType::aiTextureType_NORMALS,
-    ETT_Displacement = aiTextureType::aiTextureType_DISPLACEMENT,
-    ETT_Ambient = aiTextureType::aiTextureType_AMBIENT,
-    ETT_AO = aiTextureType::aiTextureType_AMBIENT_OCCLUSION,
-    ETT_Transmision = aiTextureType::aiTextureType_TRANSMISSION,
-    ETT_Unknown = aiTextureType::aiTextureType_UNKNOWN,
-    ETT_None = aiTextureType::aiTextureType_NONE,
-    ETT_ClearCoat = aiTextureType::aiTextureType_CLEARCOAT,
-    ETT_DiffuseRoughness = aiTextureType::aiTextureType_DIFFUSE_ROUGHNESS,
-    ETT_Emission_Color = aiTextureType::aiTextureType_EMISSION_COLOR,
-    ETT_Lightmap = aiTextureType::aiTextureType_LIGHTMAP,
-    ETT_NormalCamera = aiTextureType::aiTextureType_NORMAL_CAMERA,
-    ETT_Opacity = aiTextureType::aiTextureType_OPACITY,
-    ETT_Sheen = aiTextureType::aiTextureType_SHEEN,
-    ETT_RGB_Mask = 22,
-    ETT_RGBA_Mask = 23
+    K_TEX_TYPE_DIFFUSE = aiTextureType::aiTextureType_DIFFUSE,
+    K_TEX_TYPE_ALBEDO = aiTextureType::aiTextureType_BASE_COLOR,
+    K_TEX_TYPE_SPECULAR = aiTextureType::aiTextureType_SPECULAR,
+    K_TEX_TYPE_ROUGNESS = aiTextureType::aiTextureType_SHININESS,
+    K_TEX_TYPE_METALNESS = aiTextureType::aiTextureType_METALNESS,
+    K_TEX_TYPE_EMISSIVE = aiTextureType::aiTextureType_EMISSIVE,
+    K_TEX_TYPE_REFLECTION = aiTextureType::aiTextureType_REFLECTION,
+    K_TEX_TYPE_HEIGHT = aiTextureType::aiTextureType_HEIGHT,
+    K_TEX_TYPE_NORMAL = aiTextureType::aiTextureType_NORMALS,
+    K_TEX_TYPE_DISPLACEMENT = aiTextureType::aiTextureType_DISPLACEMENT,
+    K_TEX_TYPE_AMBIENT = aiTextureType::aiTextureType_AMBIENT,
+    K_TEX_TYPE_AO = aiTextureType::aiTextureType_AMBIENT_OCCLUSION,
+    K_TEX_TYPE_TRANSMISION = aiTextureType::aiTextureType_TRANSMISSION,
+    K_TEX_TYPE_UNKNOWN = aiTextureType::aiTextureType_UNKNOWN,
+    K_TEX_TYPE_NONE = aiTextureType::aiTextureType_NONE,
+    K_TEX_TYPE_CLEARCOAT = aiTextureType::aiTextureType_CLEARCOAT,
+    K_TEX_TYPE_DIFFUSEROUGHNESS = aiTextureType::aiTextureType_DIFFUSE_ROUGHNESS,
+    K_TEX_TYPE_EMISSION_COLOR = aiTextureType::aiTextureType_EMISSION_COLOR,
+    K_TEX_TYPE_LIGHTMAP = aiTextureType::aiTextureType_LIGHTMAP,
+    K_TEX_TYPE_NORMALCAMERA = aiTextureType::aiTextureType_NORMAL_CAMERA,
+    K_TEX_TYPE_OPACITY = aiTextureType::aiTextureType_OPACITY,
+    K_TEX_TYPE_SHEEN = aiTextureType::aiTextureType_SHEEN,
+    K_TEX_TYPE_RGB_MASK = 22,
+    K_TEX_TYPE_RGBA_MASK = 23
 };
 
-/** @enum EGLTextureFormat
+/** @enum ETexFormat
 	@brief opengl texture channel format*/
-enum class EGLTextureFormat:uint32
+enum class ETexFormat:uint32
 {
-    EGLTF_RED = GL_RED,
-    EGLTF_GREEN = GL_GREEN,
-    EGLTF_BLUE = GL_BLUE,
-    EGLTF_ALPHA = GL_ALPHA,
-    EGLTF_RGB = GL_RGB,
-    EGLTF_RGBA = GL_RGBA
+    K_TEX_FORMAT_RED = GL_RED,
+    K_TEX_FORMAT_GREEN = GL_GREEN,
+    K_TEX_FORMAT_BLUE = GL_BLUE,
+    K_TEX_FORMAT_ALPHA = GL_ALPHA,
+    K_TEX_FORMAT_RGB = GL_RGB,
+    K_TEX_FORMAT_RGBA = GL_RGBA
 };
+
+
+struct STexProperty
+{
+    ETexType eTexType = ETexType::K_TEX_TYPE_ALBEDO;
+    ETexDataType eTexDataType = ETexDataType::K_TEX_DATA_TYPE_2D;
+    ETexSlot eTexSlot = ETexSlot::K_TEX_SLOT0;
+    ETexWrap eTexWrapS = ETexWrap::K_TEX_WRAP_REPEAT;
+    ETexWrap eTexWrapT = ETexWrap::K_TEX_WRAP_REPEAT;
+    ETexMinFilter eTexMinFilter = ETexMinFilter::K_TEX_MIN_FILTER_NEAREST_MIPMAP_NEAREST;
+    ETexMagFilter eTexMagFilter = ETexMagFilter::K_TEX_MAG_FILTER_NEAREST;
+    ETexFormat eTexFormat = ETexFormat::K_TEX_FORMAT_RGB;
+    ETexFormat eTexInternalFormat = ETexFormat::K_TEX_FORMAT_RGB;
+
+    STexProperty() {};
+
+
+    STexProperty(STexProperty const& IN_rTexProperty):
+         eTexType(IN_rTexProperty.eTexType),
+         eTexDataType(IN_rTexProperty.eTexDataType),
+         eTexSlot(IN_rTexProperty.eTexSlot),
+         eTexWrapS(IN_rTexProperty.eTexWrapS),
+         eTexWrapT(IN_rTexProperty.eTexWrapT),
+         eTexMinFilter(IN_rTexProperty.eTexMinFilter),
+         eTexMagFilter(IN_rTexProperty.eTexMagFilter),
+         eTexFormat(IN_rTexProperty.eTexFormat),
+         eTexInternalFormat(IN_rTexProperty.eTexFormat) {}
+
+    STexProperty(STexProperty const&& IN_rTexProperty):
+         eTexType(IN_rTexProperty.eTexType),
+         eTexDataType(IN_rTexProperty.eTexDataType),
+         eTexSlot(IN_rTexProperty.eTexSlot),
+         eTexWrapS(IN_rTexProperty.eTexWrapS),
+         eTexWrapT(IN_rTexProperty.eTexWrapT),
+         eTexMinFilter(IN_rTexProperty.eTexMinFilter),
+         eTexMagFilter(IN_rTexProperty.eTexMagFilter),
+         eTexFormat(IN_rTexProperty.eTexFormat),
+         eTexInternalFormat(IN_rTexProperty.eTexFormat) {}
+
+
+    STexProperty operator=(STexProperty const& IN_rTexProperty)
+    {
+         eTexType = IN_rTexProperty.eTexType;
+         eTexDataType = IN_rTexProperty.eTexDataType;
+         eTexSlot = IN_rTexProperty.eTexSlot;
+         eTexWrapS = IN_rTexProperty.eTexWrapS;
+         eTexWrapT = IN_rTexProperty.eTexWrapT;
+         eTexMinFilter = IN_rTexProperty.eTexMinFilter;
+         eTexMagFilter = IN_rTexProperty.eTexMagFilter;
+         eTexFormat = IN_rTexProperty.eTexFormat;
+         eTexInternalFormat = IN_rTexProperty.eTexFormat;
+
+         return IN_rTexProperty;
+    }
+
+    STexProperty operator=(STexProperty const&& IN_rTexProperty)
+    {
+         eTexType = IN_rTexProperty.eTexType;
+         eTexDataType = IN_rTexProperty.eTexDataType;
+         eTexSlot = IN_rTexProperty.eTexSlot;
+         eTexWrapS = IN_rTexProperty.eTexWrapS;
+         eTexWrapT = IN_rTexProperty.eTexWrapT;
+         eTexMinFilter = IN_rTexProperty.eTexMinFilter;
+         eTexMagFilter = IN_rTexProperty.eTexMagFilter;
+         eTexFormat = IN_rTexProperty.eTexFormat;
+         eTexInternalFormat = IN_rTexProperty.eTexFormat;
+
+         return IN_rTexProperty;
+    }
+};
+
 
 /** @class Texture
 *   @brief handles textures*/
@@ -156,150 +243,193 @@ public:
     bool bGenerateMipMap = true;
     static bool bInvertYOnLoad;
 
-    uint32 iTextureId = 0;
+    uint32 iTexId = 0;
 
-    int32 iWidth = 1024, iHeight = static_cast<int32>(static_cast<float>(iWidth) * (9/16)), iChannels = 0;
+    int32 iWidth = 1024, iHeight = static_cast<int32>(static_cast<float>(iWidth) * (9.f/16.f)), iChannels = 0;
 
     string sPath;
 
-    Texture(char const* IncImagePath, ETextureType IneTextureType, EGLTextureDataType IneTextureDataType, EGLTextureSlot IneTextureSlot, EGLTextureFormat IneTextureFormat);
-    Texture(char const* IncImagePath, ETextureType IneTextureType, EGLTextureDataType IneTextureDataType, EGLTextureSlot IneTextureSlot, EGLTextureFormat IneTextureFormat, EGLTextureFormat IneInternalFormat);
-    Texture(char const* IncImagePath, ETextureType IneTextureType, EGLTextureDataType IneTextureDataType, EGLTextureSlot IneTextureSlot);
-    Texture(char const* IncImagePath, aiTextureType IneTextureType, EGLTextureDataType IneTextureDataType, EGLTextureSlot IneTextureSlot);
-    Texture(int32 IniWidth, int32 IniHeight, ETextureType IneTextureType, EGLTextureDataType IneTextureDataType, EGLTextureSlot IneTextureSlot, EGLTextureFormat IneTextureFormat);
-    Texture(Texture const&);
-    Texture(Texture&& InrTexture);
-    
+    Texture(char const* IN_cImagePath,
+         ETexType IN_eTexType,
+         ETexDataType IN_eTexDataType,
+         ETexSlot IN_eTexSlot,
+         ETexFormat IN_eTexFormat);
 
-    Texture operator=(Texture&& InrTexture);
-    Texture operator=(Texture const& InrTexture);
+    Texture(char const* IN_cImagePath,
+        ETexType IN_eTexType,
+        ETexDataType IN_eTexDataType,
+        ETexSlot IN_eTexSlot,
+        ETexFormat IN_eTexFormat,
+        ETexFormat IN_eInternalFormat);
+
+    Texture(char const* IN_cImagePath,
+        ETexType IN_eTexType,
+        ETexDataType IN_eTexDataType,
+        ETexSlot IN_eTexSlot);
+
+    Texture(char const* IN_cImagePath,
+        aiTextureType IN_eTexType,
+        ETexDataType IN_eTexDataType,
+        ETexSlot IN_eTexSlot);
+
+    Texture(int32 IN_iWidth,
+        int32 IN_iHeight,
+        ETexType IN_eTexType,
+        ETexDataType IN_eTexDataType,
+        ETexSlot IN_eTexSlot,
+        ETexFormat IN_eTexFormat);
+
+    Texture(Texture const&);
+    Texture(Texture&& IN_rTex);
+
+
+    Texture operator=(Texture&& IN_rTex);
+    Texture operator=(Texture const& IN_rTex);
 
     ~Texture();
 
+    void Destroy();
+
 
     //Set
-    inline void SetId(uint32 IniTextureId);
+    inline void SetId(uint32 IN_iTexId);
 
-    inline void SetTextureWrap(EGLTextureWrap IneTextureWrapS, EGLTextureWrap IneTextureWrapT);
-    inline void SetTextureWrap(EGLTextureWrap IneTextureWrap);
-    inline void SetTextureWrapS(EGLTextureWrap IneTextureWrap);
-    inline void SetTextureWrapT(EGLTextureWrap IneTextureWrap);
+    inline void SetTexWrap(
+        ETexWrap IN_eTexWrapS,
+        ETexWrap IN_eTexWrapT);
 
-    inline void SetTextureType(ETextureType IneTextureType);
-    inline void SetTextureType(aiTextureType IneTextureType);
+    inline void SetTexWrap(ETexWrap IN_eTexWrap);
+    inline void SetTexWrapS(ETexWrap IN_eTexWrap);
+    inline void SetTexWrapT(ETexWrap IN_eTexWrap);
 
-    inline void SetTextureMinMagFilter(EGLTextureMinFilter IneTextureMinFilter, EGLTextureMagFilter IneTextureMagFilter);
-    inline void SetTextureMinFilter(EGLTextureMinFilter IneTextureFilter);
-    inline void SetTextureMagFilter(EGLTextureMagFilter IneTextureFilter);
+    inline void SetTexType(ETexType IN_eTexType);
+    inline void SetTexType(aiTextureType IN_eTexType);
+
+    inline void SetTexMinMagFilter(
+        ETexMinFilter IN_eTexMinFilter,
+        ETexMagFilter IN_eTexMagFilter);
+
+    inline void SetTexMinFilter(ETexMinFilter IN_eTexFilter);
+    inline void SetTexMagFilter(ETexMagFilter IN_eTexFilter);
+
+    inline void SetTexProperty(STexProperty const& IN_rTexProperty);
 
     //Get
     constexpr inline uint32 GetId() const;
 
-    inline EGLTextureWrap GetTextureWrapS() const;
-    inline EGLTextureWrap GetTextureWrapT() const;
+    inline ETexWrap GetTexWrapS() const;
+    inline ETexWrap GetTexWrapT() const;
 
-    inline EGLTextureMinFilter GetTextureMinFilter() const;
-    inline EGLTextureMagFilter GetTextureMagFilter() const;
+    inline ETexMinFilter GetTexMinFilter() const;
+    inline ETexMagFilter GetTexMaxFilter() const;
 
-    inline EGLTextureSlot GetTextureSlot() const;
-    inline ETextureType GetTextureType() const;
-    inline EGLTextureDataType GetTextureDataType() const;
+    inline ETexSlot GetTexSlot() const;
+    inline ETexType GetTexType() const;
+    inline ETexDataType GetTexDataType() const;
+
+    inline STexProperty GetTexProperty() const;
 
     inline void Active() const;
     inline void Use() const;
 
 protected:
-    ETextureType eTextureType = ETextureType::ETT_Albedo;
-    EGLTextureDataType eTextureDataType = EGLTextureDataType::EGLTDT_Texture2D;
-    EGLTextureSlot eTextureSlot = EGLTextureSlot::EGLTS_Slot0;
-    EGLTextureWrap eTextureWrapS = EGLTextureWrap::EGLTW_Repeat, eTextureWrapT = EGLTextureWrap::EGLTW_Repeat;
-    EGLTextureMinFilter eTextureMinFilter = EGLTextureMinFilter::EGLTMF_NearestMipMapNearest;
-    EGLTextureMagFilter eTextureMagFilter = EGLTextureMagFilter::EGLTMF_Nearest;
-    EGLTextureFormat eTextureFormat = EGLTextureFormat::EGLTF_RGB;
-    EGLTextureFormat eTextureInternalFormat = EGLTextureFormat::EGLTF_RGB;
+    STexProperty rTexProperty = STexProperty();
 
-    Log* rLog = new Log("LogTexture");
+    Log* pLog = new Log("LogTexture");
 
-    void Initialization();
+    void Init();
 
 private:
-    unsigned char* PixelData = NULL;
+    unsigned char* pPixelData = NULL;
 };
 
 
 
-inline void Texture::SetId(uint32 IniId) { iTextureId = IniId; }
+inline void Texture::SetId(uint32 IN_iId) { iTexId = IN_iId; }
 
-inline void Texture::SetTextureWrap(EGLTextureWrap IneTextureWrapS, EGLTextureWrap IneTextureWrapT)
+inline void Texture::SetTexWrap(
+    ETexWrap IN_eTexWrapS,
+    ETexWrap IN_eTexWrapT)
 {
-    SetTextureWrapS(IneTextureWrapS);
-    SetTextureWrapT(IneTextureWrapT);
+    SetTexWrapS(IN_eTexWrapS);
+    SetTexWrapT(IN_eTexWrapT);
 }
 
-inline void Texture::SetTextureWrap(EGLTextureWrap IneTextureWrap)
+inline void Texture::SetTexWrap(ETexWrap IN_eTexWrap)
 {
-    SetTextureWrapS(IneTextureWrap);
-    SetTextureWrapT(IneTextureWrap);
+    SetTexWrapS(IN_eTexWrap);
+    SetTexWrapT(IN_eTexWrap);
 }
 
-inline void Texture::SetTextureWrapS(EGLTextureWrap IneTextureWrap)
+inline void Texture::SetTexWrapS(ETexWrap IN_eTexWrap)
 {
-    eTextureWrapS = IneTextureWrap;
+    rTexProperty.eTexWrapS = IN_eTexWrap;
 
-    glTexParameteri(static_cast<GLenum>(eTextureDataType),
-    static_cast<GLenum>(EGLTextureParameter::EGLTP_WrapS),
-    static_cast<GLint>(eTextureWrapS));
+    glTexParameteri(static_cast<GLenum>(rTexProperty.eTexDataType),
+    static_cast<GLenum>(ETexParam::K_TEX_PARAM_WRAP_S),
+    static_cast<GLint>(rTexProperty.eTexWrapS));
 }
 
-inline void Texture::SetTextureWrapT(EGLTextureWrap IneTextureWrap)
+inline void Texture::SetTexWrapT(ETexWrap IN_eTexWrap)
 {
-    eTextureWrapT = IneTextureWrap;
+    rTexProperty.eTexWrapT = IN_eTexWrap;
 
-    glTexParameteri(static_cast<GLenum>(eTextureDataType),
-    static_cast<GLenum>(EGLTextureParameter::EGLTP_WrapT),
-    static_cast<GLint>(eTextureWrapT));
+    glTexParameteri(static_cast<GLenum>(rTexProperty.eTexDataType),
+    static_cast<GLenum>(ETexParam::K_TEX_PARAM_WRAP_T),
+    static_cast<GLint>(rTexProperty.eTexWrapT));
 }
 
-inline void Texture::SetTextureMinMagFilter(EGLTextureMinFilter IneTextureMinFilter, EGLTextureMagFilter IneTextureMagFilter)
+inline void Texture::SetTexMinMagFilter(
+    ETexMinFilter IN_eTexMinFilter,
+    ETexMagFilter IN_eTexMagFilter)
 {
-    SetTextureMinFilter(IneTextureMinFilter);
-    SetTextureMagFilter(IneTextureMagFilter);
+    SetTexMinFilter(IN_eTexMinFilter);
+    SetTexMagFilter(IN_eTexMagFilter);
 }
 
-inline void Texture::SetTextureMinFilter(EGLTextureMinFilter IneTextureFilter)
+inline void Texture::SetTexMinFilter(ETexMinFilter IN_eTexFilter)
 {
-    eTextureMinFilter = IneTextureFilter;
+    rTexProperty.eTexMinFilter = IN_eTexFilter;
 
-    glTexParameteri(static_cast<GLenum>(eTextureDataType),
-    static_cast<GLenum>(EGLTextureParameter::EGLTP_MinFilter),
-    static_cast<GLint>(eTextureMinFilter));
+    glTexParameteri(static_cast<GLenum>(rTexProperty.eTexDataType),
+    static_cast<GLenum>(ETexParam::K_TEX_PARAM_MIN_FILTER),
+    static_cast<GLint>(rTexProperty.eTexMinFilter));
 }
 
-inline void Texture::SetTextureMagFilter(EGLTextureMagFilter IneTextureFilter)
+inline void Texture::SetTexMagFilter(ETexMagFilter IN_eTexFilter)
 {
-    eTextureMagFilter = IneTextureFilter;
+    rTexProperty.eTexMagFilter = IN_eTexFilter;
 
-    glTexParameteri(static_cast<GLenum>(eTextureDataType),
-    static_cast<GLenum>(EGLTextureParameter::EGLTP_MagFilter),
-    static_cast<GLint>(eTextureMagFilter));
+    glTexParameteri(static_cast<GLenum>(rTexProperty.eTexDataType),
+    static_cast<GLenum>(ETexParam::K_TEX_PARAM_MAG_FILTER),
+    static_cast<GLint>(rTexProperty.eTexMagFilter));
 }
 
-inline void Texture::SetTextureType(ETextureType IneTextureType) { eTextureType = IneTextureType; }
-inline void Texture::SetTextureType(aiTextureType InaiTextureType) { eTextureType = static_cast<ETextureType>(InaiTextureType); }
+inline void Texture::SetTexType(ETexType IN_eTexType) { rTexProperty.eTexType = IN_eTexType; }
+inline void Texture::SetTexType(aiTextureType IN_eTexType) { rTexProperty.eTexType = static_cast<ETexType>(IN_eTexType); }
 
-constexpr inline uint32 Texture::GetId() const { return iTextureId; }
+inline void Texture::SetTexProperty(const STexProperty &IN_rTexProperty) { rTexProperty = IN_rTexProperty; }
 
-inline EGLTextureWrap Texture::GetTextureWrapS() const { return eTextureWrapS; }
-inline EGLTextureWrap Texture::GetTextureWrapT() const { return eTextureWrapT; }
+constexpr inline uint32 Texture::GetId() const { return iTexId; }
 
-inline EGLTextureMinFilter Texture::GetTextureMinFilter() const { return eTextureMinFilter; }
-inline EGLTextureMagFilter Texture::GetTextureMagFilter() const { return eTextureMagFilter; }
+inline ETexWrap Texture::GetTexWrapS() const { return rTexProperty.eTexWrapS; }
+inline ETexWrap Texture::GetTexWrapT() const { return rTexProperty.eTexWrapT; }
 
-inline EGLTextureSlot Texture::GetTextureSlot() const { return eTextureSlot; }
+inline ETexMinFilter Texture::GetTexMinFilter() const { return rTexProperty.eTexMinFilter; }
+inline ETexMagFilter Texture::GetTexMaxFilter() const { return rTexProperty.eTexMagFilter; }
 
-inline ETextureType Texture::GetTextureType() const { return eTextureType; }
-inline EGLTextureDataType Texture::GetTextureDataType() const { return eTextureDataType; }
+inline ETexSlot Texture::GetTexSlot() const { return rTexProperty.eTexSlot; }
 
-inline void Texture::Active() const { glActiveTexture(static_cast<GLenum>(eTextureSlot)); }
+inline ETexType Texture::GetTexType() const { return rTexProperty.eTexType; }
+inline ETexDataType Texture::GetTexDataType() const { return rTexProperty.eTexDataType; }
 
-inline void Texture::Use() const { glBindTexture(static_cast<GLenum>(EGLTextureDataType::EGLTDT_Texture2D), iTextureId); }
+inline STexProperty Texture::GetTexProperty() const { return rTexProperty; }
+
+inline void Texture::Active() const { glActiveTexture(static_cast<GLenum>(rTexProperty.eTexSlot)); }
+
+inline void Texture::Use() const
+{
+    glBindTexture(
+        static_cast<GLenum>(ETexDataType::K_TEX_DATA_TYPE_2D),
+        iTexId);
+}

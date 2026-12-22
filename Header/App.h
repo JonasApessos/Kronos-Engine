@@ -1,22 +1,23 @@
 #pragma once
 
 #include <string>
-#include <glm/glm.hpp>
-#include <assimp/version.h>
+
+#include "glm/glm.hpp"
+#include "assimp/version.h"
 
 #include "Log.h"
 #include "Canvas.h"
 
-using std::string;
+using std::string, std::to_string;
 
 /** @class App
 * 	@brief class to manage the application
-* 
+*
 */
 class App
 {
 public:
-	App(int iniCommandIndex, char** IncCommandArguments); /*!< @brief default constructor*/
+	App(int IN_iCommandIndex, char** IN_cCommandArguments); /*!< @brief default constructor*/
 
 	~App(); /*!< @brief default destructor*/
 
@@ -28,7 +29,7 @@ public:
 
 	bool Init(Canvas const* InrCanvas);
 
-	inline bool IsInitSuccess() const; /*!< @return bool @brief true on succesful init*/
+	inline bool IsInitSuccess() const; /*!< @return bool @brief true on succesful IN_it*/
 
 	inline string GetAppName() const;
 
@@ -53,9 +54,11 @@ private:
 
 	bool InitGLFW();
 	bool InitGlad();
-	bool InitImgui(Canvas const *InrCanvas);
+	bool InitImgui(Canvas const* InrCanvas);
 
 	void DestroyImguiContext();
+
+	void GLFWErrorCallback(int IN_iErrorCode, const char* IN_cDescription);
 };
 
 inline bool App::IsInitSuccess() const { return bIsInitSuccess; }
@@ -66,4 +69,4 @@ inline string App::GetGladVersion() const { return string(to_string(GLAD_VERSION
 inline string App::GetOpenglVersion() const { return string(reinterpret_cast<const char*>(glGetString(GL_VERSION))); }
 inline string App::GetAssimpVersion() const { return string(to_string(aiGetVersionMajor()) + "." + to_string(aiGetVersionMinor()) + "." + to_string(aiGetVersionPatch()) + "." + to_string(aiGetVersionRevision())); }
 inline string App::GetGLMVersion() const { return to_string(GLM_VERSION); }
-inline string App::GetImguiVersion() const { return string(IMGUI_VERSION); }
+inline string App::GetImguiVersion() const { return IMGUI_VERSION; }

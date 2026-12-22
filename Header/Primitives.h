@@ -3,9 +3,14 @@
 #include <stdint.h>
 #include <error.h>
 
-/** @namespace KronosPrim
+namespace Kronos
+{
+
+
+
+/** @namespace Primitives
 * 	@brief namespace containing primitives*/
-namespace KronosPrim
+namespace Primitives
 {
 
 	typedef uint8_t uint8; //!< unsigned integer of size 1 byte
@@ -20,22 +25,22 @@ namespace KronosPrim
 	typedef int64_t int64; //!< integer of size 8 byte
 	typedef __int128_t int128; //!< integer of size 16 byte
 
-	/** @struct SFloatQuarter 
+	/** @struct SQuarter
 	* @brief struct to support full floating point precision of 1 by 1 byte
 	* @warning EXPERIMENTAL*/
 	//----<THIS IS FOR FUTURE TESTING, DO NOT USE>----//
-	struct SFloatQuarter
+	struct SQuarter
 	{
 		bool sign; //!< Flag for positive or negative value
 		uint8 exponent; //!< floating point exponent
 		uint8 decimal; //!< floating point decimal
 	};
 
-	/** @struct SFloatHalf
+	/** @struct SHalf
 	* @brief struct to support full floating point precision of 2 by 2 byte
 	* @warning EXPERIMENTAL*/
 	//----<THIS IS FOR FUTURE TESTING, DO NOT USE>----//
-	struct SFloatHalf
+	struct SHalf
 	{
 		bool sign; //!< Flag for positive or negative value
 		uint16 exponent; //!< floating point exponent
@@ -74,4 +79,6 @@ namespace KronosPrim
 		uint128 exponent; //!< floating point exponent
 		uint128 decimal; //!< floating point decimal
 	};
+}
+
 }

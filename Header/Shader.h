@@ -8,7 +8,7 @@
 #include <sstream>
 #include <iostream>
 
-#include <glm/glm.hpp>
+#include "glm/glm.hpp"
 
 #include "Primitives.h"
 #include "Standard.h"
@@ -17,31 +17,31 @@
 #include "FileHandler.h"
 
 using std::cout, std::string, std::ifstream, std::stringstream, std::to_string;
-using KronosPrim::int32, KronosPrim::uint32;
+using Kronos::Primitives::int32, Kronos::Primitives::uint32;
 using glm::vec3, glm::mat2, glm::mat3, glm::mat4;
 
-/** @enum EGLShaderInfo
+/** @enum EShaderInfo
 	@brief shader Info*/
-enum class EGLShaderInfo : uint32
+enum class EShaderInfo : uint32
 {
-    EGLSI_ShaderType = GL_SHADER_TYPE,
-    EGLSI_DeleteStatus = GL_DELETE_STATUS,
-    EGLSI_CompileStatus = GL_COMPILE_STATUS,
-    EGLSI_InfoLogLength = GL_INFO_LOG_LENGTH,
-    EGLSI_ShaderSourceLength = GL_SHADER_SOURCE_LENGTH
+    K_SHADER_INFO_TYPE = GL_SHADER_TYPE,
+    K_SHADER_INFO_DELETE_STATUS = GL_DELETE_STATUS,
+    K_SHADER_INFO_COMPILE_STATUS = GL_COMPILE_STATUS,
+    K_SHADER_INFO_INFO_LOG_LENGTH = GL_INFO_LOG_LENGTH,
+    K_SHADER_INFO_SOURCE_LENGTH = GL_SHADER_SOURCE_LENGTH
 };
 
 /** @enum EShaderCompilationType
 	@brief shader compilation type*/
 enum class EShaderCompilationType : uint32
 {
-    ESCT_Vertex = 0,
-    ESCT_Fragment = 1,
-    ESCT_Geometry = 2,
-    ESCT_Tessellation = 3,
-    ESCT_Mesh = 4,
-    ESCT_Raytracing = 5,
-    ESCT_Compute = 6
+    K_SHADER_COMP_TYPE_VERTEX = 0,
+    K_SHADER_COMP_TYPE_FRAGMENT = 1,
+    K_SHADER_COMP_TYPE_GEOMETRY = 2,
+    K_SHADER_COMP_TYPE_TESSELLATION = 3,
+    K_SHADER_COMP_TYPE_MESH = 4,
+    K_SHADER_COMP_TYPE_RAYTRACING = 5,
+    K_SHADER_COMP_TYPE_COMPUTE = 6
 };
 
 /** @class Shader
@@ -54,25 +54,48 @@ public:
 
     string sShaderFile;
 
-    Shader(char const* IncVertPath, char const* IncFragPath);
-    
+    string sVertPath, sFragPath;
+
+    Shader();
+    Shader(char const* IN_cVertPath, char const* IN_cFragPath);
+
     ~Shader();
 
-    inline void Use();
-    void CompileShader(uint32& IniShaderID, char const* IncShaderCode, EShaderCompilationType IneShaderType);
-    void CreateShaderProg(uint32& IniVertShaderID, uint32& IniFragShaderID);
+    inline char const* GetVertPath();
+    inline char const* GetFragPath();
 
-    inline void SetBool(string const& InsName, bool InbValue) const;
-    inline void SetInt(string const& InsName, int32 IniValue) const;
-    inline void SetFloat(string const& InsName, float InfVaule) const;
-    inline void SetVec2(string const& InsName, float InfUniform) const;
-    inline void SetVec2(string const& InsName, float InfX, float InfY) const;
-    inline void SetVec3(string const& InsName, vec3 const& InfValue) const;
-    inline void SetVec3(string const& InsName, float InfX, float InfY, float InfZ) const;
-    inline void SetVec3(string const& InsName, float InfUniform) const;
-    inline void SetMat2(string const& InsName, mat2 const& InfValue) const;
-    inline void SetMat3(string const& InsName, mat3 const& InfValue) const;
-    inline void SetMat4(string const& InsName, mat4 const& InfVaule) const;
+    inline void SetVertPath();
+    inline void SetFragPath();
+
+    inline void SetBool(string const& IN_sName, bool IN_bValue) const;
+
+    inline void SetInt(string const& IN_sName, int32 IN_iValue) const;
+
+    inline void SetFloat(string const& IN_sName, float IN_fVaule) const;
+
+    inline void SetVec2(string const& IN_sName, float IN_fUniform) const;
+    inline void SetVec2(string const& IN_sName, float IN_fX, float IN_fY) const;
+
+    inline void SetVec3(string const& IN_sName, vec3 const& IN_rValue) const;
+    inline void SetVec3(string const& IN_sName, float IN_fX, float IN_fY, float IN_fZ) const;
+    inline void SetVec3(string const& IN_sName, float IN_fUniform) const;
+
+    inline void SetMat2(string const& IN_sName, mat2 const& IN_rValue) const;
+
+    inline void SetMat3(string const& IN_sName, mat3 const& IN_rValue) const;
+
+    inline void SetMat4(string const& IN_sName, mat4 const& IN_fVaule) const;
+
+    inline void Use();
+
+    void CompileShader(
+        uint32& IN_iShaderID,
+        char const* IN_cShaderCode,
+        EShaderCompilationType IN_eShaderType);
+
+    void CreateShaderProg(
+        uint32& IN_iVertShaderID,
+        uint32& IN_iFragShaderID);
 
 protected:
     Log rLog = Log("LogShader");
@@ -82,59 +105,118 @@ private:
 
 };
 
-inline void Shader::SetBool(string const& InsName, bool InbValue) const
+inline void Shader::SetBool(
+    string const& IN_sName,
+    bool IN_bValue) const
 {
-    glUniform1i(glGetUniformLocation(iShaderProgID, InsName.c_str()), InbValue);
+    glUniform1i(
+        glGetUniformLocation(iShaderProgID, IN_sName.c_str()),
+        IN_bValue);
 }
 
-inline void Shader::SetInt(string const& InsName, int32 IniValue) const
+inline void Shader::SetInt(
+    string const& IN_sName,
+    int32 IN_iValue) const
 {
-    glUniform1i(glGetUniformLocation(iShaderProgID, InsName.c_str()), IniValue);
+    glUniform1i(
+        glGetUniformLocation(iShaderProgID, IN_sName.c_str()),
+        IN_iValue);
 }
 
-inline void Shader::SetFloat(string const& InsName, float InfValue) const
+inline void Shader::SetFloat(
+    string const& IN_sName,
+    float IN_rValue) const
 {
-    glUniform1f(glGetUniformLocation(iShaderProgID, InsName.c_str()), InfValue);
+    glUniform1f(
+        glGetUniformLocation(iShaderProgID, IN_sName.c_str()),
+        IN_rValue);
 }
 
-inline void Shader::SetVec2(string const& InsName, float InfUniform) const
+inline void Shader::SetVec2(
+    string const& IN_sName,
+    float IN_fUniform) const
 {
-    glUniform2f(glGetUniformLocation(iShaderProgID, InsName.c_str()), InfUniform, InfUniform);
+    glUniform2f(
+        glGetUniformLocation(iShaderProgID, IN_sName.c_str()),
+        IN_fUniform,
+        IN_fUniform);
 }
 
-inline void Shader::SetVec2(string const& InsName, float InfX, float InfY) const
+inline void Shader::SetVec2(
+    string const& IN_sName,
+    float IN_fX, float IN_fY) const
 {
-    glUniform2f(glGetUniformLocation(iShaderProgID, InsName.c_str()), InfX, InfY);
+    glUniform2f(
+        glGetUniformLocation(iShaderProgID, IN_sName.c_str()),
+        IN_fX,
+        IN_fY);
 }
 
-inline void Shader::SetVec3(string const& InsName, vec3 const& InfValue) const
+inline void Shader::SetVec3(
+    string const& IN_sName,
+    vec3 const& IN_rValue) const
 {
-    glUniform3fv(glGetUniformLocation(iShaderProgID, InsName.c_str()), 1, &InfValue[0]);
+    glUniform3fv(
+        glGetUniformLocation(iShaderProgID, IN_sName.c_str()),
+        1,
+        &IN_rValue[0]);
 }
 
-inline void Shader::SetVec3(string const& InsName, float InfUniform) const
+inline void Shader::SetVec3(
+    string const& IN_sName,
+    float IN_fUniform) const
 {
-    glUniform3f(glGetUniformLocation(iShaderProgID, InsName.c_str()), InfUniform, InfUniform, InfUniform);
+    glUniform3f(
+        glGetUniformLocation(iShaderProgID, IN_sName.c_str()),
+        IN_fUniform,
+        IN_fUniform,
+        IN_fUniform);
 }
 
-inline void Shader::SetVec3(string const& InsName, float InfX, float InfY, float InfZ) const
+inline void Shader::SetVec3(
+    string const& IN_sName,
+    float IN_fX,
+    float IN_fY,
+    float IN_fZ) const
 {
-    glUniform3f(glGetUniformLocation(iShaderProgID, InsName.c_str()), InfX, InfY, InfZ);
+    glUniform3f(
+        glGetUniformLocation(iShaderProgID, IN_sName.c_str()),
+        IN_fX,
+        IN_fY,
+        IN_fZ);
 }
 
-inline void Shader::SetMat2(string const& InsName, mat2 const& InrValue) const
+inline void Shader::SetMat2(
+    string const& IN_sName,
+    mat2 const& IN_rValue) const
 {
-    glUniformMatrix2fv(glGetUniformLocation(iShaderProgID, InsName.c_str()), 1, GL_FALSE, &InrValue[0][0]);
+    glUniformMatrix2fv(
+        glGetUniformLocation(iShaderProgID, IN_sName.c_str()),
+        1,
+        GL_FALSE,
+        &IN_rValue[0][0]);
 }
 
-inline void Shader::SetMat3(string const& InsName, mat3 const& InrValue) const
+inline void Shader::SetMat3(
+    string const& IN_sName,
+    mat3 const& IN_rValue) const
 {
-    glUniformMatrix3fv(glGetUniformLocation(iShaderProgID, InsName.c_str()), 1, GL_FALSE, &InrValue[0][0]);
+    glUniformMatrix3fv(
+        glGetUniformLocation(iShaderProgID, IN_sName.c_str()),
+        1,
+        GL_FALSE,
+        &IN_rValue[0][0]);
 }
 
-inline void Shader::SetMat4(string const& InsName, mat4 const& InrValue) const
+inline void Shader::SetMat4(
+    string const& IN_sName,
+    mat4 const& IN_rValue) const
 {
-    glUniformMatrix4fv(glGetUniformLocation(iShaderProgID, InsName.c_str()), 1, GL_FALSE, &InrValue[0][0]);
+    glUniformMatrix4fv(
+        glGetUniformLocation(iShaderProgID, IN_sName.c_str()),
+        1,
+        GL_FALSE,
+        &IN_rValue[0][0]);
 }
 
 inline void Shader::Use() { glUseProgram(iShaderProgID); }

@@ -1,40 +1,40 @@
 #include "Vector.h"
 
 
-SVector::SVector() noexcept : 
-rPosition(vec3(0.0f)),
-rNormal(vec3(0.0f)),
+SVector::SVector() noexcept :
+rPos(vec3(0.0f)),
+rNorm(vec3(0.0f)),
 rTexCoords(vec2(0.0f)) {}
 
-SVector::SVector(vec3 const& InrPos, vec3 const& InrNorm, vec2 const& InrTexCoord) noexcept : 
-rPosition(InrPos),
-rNormal(InrNorm),
-rTexCoords(InrTexCoord) {}
+SVector::SVector(vec3 const& IN_rPos, vec3 const& IN_rNorm, vec2 const& IN_rTexCoord) noexcept :
+rPos(IN_rPos),
+rNorm(IN_rNorm),
+rTexCoords(IN_rTexCoord) {}
 
-SVector::SVector(SVector const& InrVertex) noexcept : 
-rPosition(InrVertex.rPosition),
-rNormal(InrVertex.rNormal),
-rTexCoords(InrVertex.rTexCoords) {}
+SVector::SVector(SVector const& IN_rVert) noexcept :
+rPos(IN_rVert.rPos),
+rNorm(IN_rVert.rNorm),
+rTexCoords(IN_rVert.rTexCoords) {}
 
-SVector::SVector(SVector&& InrVertex) noexcept :
-rPosition(InrVertex.rPosition),
-rNormal(InrVertex.rNormal),
-rTexCoords(InrVertex.rTexCoords) {}
+SVector::SVector(SVector&& IN_rVert) noexcept :
+rPos(IN_rVert.rPos),
+rNorm(IN_rVert.rNorm),
+rTexCoords(IN_rVert.rTexCoords) {}
 
-SVector SVector::operator=(SVector const& InrVertex) noexcept
+SVector SVector::operator=(SVector const& IN_rVert) noexcept
 {
-	rPosition = InrVertex.rPosition;
-	rNormal = InrVertex.rNormal;
-	rTexCoords = InrVertex.rTexCoords;
+	rPos = IN_rVert.rPos;
+	rNorm = IN_rVert.rNorm;
+	rTexCoords = IN_rVert.rTexCoords;
 
-	return InrVertex;
+	return IN_rVert;
 }
 
-SVector SVector::operator=(SVector&& InrVertex) noexcept
+SVector SVector::operator=(SVector&& IN_rVert) noexcept
 {
-	rPosition = InrVertex.rPosition;
-	rNormal = InrVertex.rNormal;
-	rTexCoords = InrVertex.rTexCoords;
+	rPos = IN_rVert.rPos;
+	rNorm = IN_rVert.rNorm;
+	rTexCoords = IN_rVert.rTexCoords;
 
-	return InrVertex;
+	return IN_rVert;
 }

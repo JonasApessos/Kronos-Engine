@@ -1,26 +1,45 @@
 #include "KronosEngine.h"
+#include "GLFW/glfw3.h"
+#include <string>
 
-using glm::vec3, glm::vec2 , glm::mat4;
+constexpr int32 I_CANVAS_WIDTH = 1024;
+constexpr int32 I_CANVAS_HEIGHT = static_cast<int32>(static_cast<float>(I_CANVAS_WIDTH) * 9.f / 16.f);
 
-using std::cout, std::exception;
+float fMouseLastX = I_CANVAS_WIDTH * 0.5f, fMouseLastY = I_CANVAS_HEIGHT * 0.5f;
 
-constexpr int32 CanvasWidth = 1280;
-constexpr int32 CanvasHeight = static_cast<int32>(static_cast<float>(CanvasWidth) * 9.f / 16.f);
+Camera rMainCamera(
+	vec3(0.f, 0.f, 10.f),
+	vec3(0.f, 0.f, 1.f),
+	vec3(0.f, 1.f, 0.f),
+	45.f,
+	(16.f / 9.f),
+	10.f,
+	0.1f,
+	100.f);
 
-float MouseLastX = CanvasWidth * 0.5f, MouseLastY = CanvasHeight * 0.5f;
-
-Camera rMainCamera(vec3(0.f, 0.f, 10.f), vec3(0.f, 0.f, 1.f), vec3(0.f, 1.f, 0.f), 45.f, (16.f / 9.f), 10.f, 0.1f, 100.f);
-
-float DeltaTime = 0.f, LastFrame = 0.f;
+float fDeltaTime = 0.f, fLastFrame = 0.f;
 
 Log rGlobalLog("Log");
 
-static int Index = 0;
+static int iIndex = 0;
 
-const char* ctest[] = {"test1", "test2", "Test3", "Test4", "Test5", "Test6", "Test7", "Test8", "Test9"};
+const char* ctest[] = {
+	"test1",
+	"test2",
+	"Test3",
+	"Test4",
+	"Test5",
+	"Test6",
+	"Test7",
+	"Test8",
+	"Test9"};
 
-bool FirstMouse = true;
+bool bIsFirstMouse = true;
 
+void GLFWErrorHandler(int IN_iErr, char const* IN_cDescription)
+{
+    rGlobalLog.WriteAndDisplay("GLFW Internal Error["+ std::to_string(IN_iErr) + "]: " + string(IN_cDescription));
+}
 
 GLvoid DepthView() noexcept
 {
@@ -47,17 +66,22 @@ GLvoid MaterialView() noexcept
 
 GLvoid CanvasRenderLoop()
 {
-	const float CurrentFrame = static_cast<float>(glfwGetTime());
+    const float fCurrentFrame = static_cast<float>(glfwGetTime());
 
-	DeltaTime = CurrentFrame - LastFrame;
-	LastFrame = CurrentFrame;
+    if (fCurrentFrame == 0)
+        rGlobalLog.WriteAndDisplay("Failed to get program lifetime clock, is GLFW initialized correctly?");
+    else
+    {
 
-	rMainCamera.Update();
+        fDeltaTime = fCurrentFrame - fLastFrame;
+	    fLastFrame = fCurrentFrame;
+
+        rMainCamera.Update();
+    }
 }
 
-void GUIMainMenu(Canvas* InrCanvas)
+void GUIMainMenu(Canvas* IN_pCanvas)
 {
-	bool IsMainCanvasVisible = true;
 
 	if(ImGui::BeginMainMenuBar())
 	{
@@ -92,29 +116,29 @@ void GUIMainMenu(Canvas* InrCanvas)
 	}
 }
 
-void GUICreatorTab(Canvas* InrCanvas)
+void GUICreatorTab(Canvas* IN_pCanvas)
 {
-	bool IsMainCanvasVisible = true;
+	bool bIsMainCanvasVisible = true;
 
 	//Creator Tab
 	if(ImGui::Begin("Creator Tab",
-	&IsMainCanvasVisible,
+	&bIsMainCanvasVisible,
 	ImGuiWindowFlags_NoCollapse |
 	ImGuiWindowFlags_NoResize |
 	ImGuiWindowFlags_NoDecoration |
 	ImGuiWindowFlags_NoMove |
 	ImGuiWindowFlags_NoBringToFrontOnFocus))
 	{
-		
+
 		ImGui::SetWindowPos(
 			ImVec2(
 				0.f,
-				18.f));
+				0.f));
 
 		ImGui::SetWindowSize(
 			ImVec2(
-				static_cast<float>(InrCanvas->GetWidth()) * 0.166f,
-				static_cast<float>(InrCanvas->GetHeight()) * 0.667f));
+				static_cast<float>(IN_pCanvas->GetWidth()) * 0.166f,
+				static_cast<float>(IN_pCanvas->GetHeight()) * 0.667f));
 
 		ImGui::Text("Creator TAB");
 
@@ -122,14 +146,14 @@ void GUICreatorTab(Canvas* InrCanvas)
 	}
 }
 
-void GUIOutlineTab(Canvas* InrCanvas)
+void GUIOutlineTab(Canvas* IN_pCanvas)
 {
 
-	bool IsMainCanvasVisible = true;
+	bool bIsMainCanvasVisible = true;
 
 	//Outliner Tab
 	if(ImGui::Begin("Outliner",
-	&IsMainCanvasVisible,
+	&bIsMainCanvasVisible,
 	ImGuiWindowFlags_NoCollapse |
 	ImGuiWindowFlags_NoResize |
 	ImGuiWindowFlags_NoDecoration |
@@ -138,13 +162,13 @@ void GUIOutlineTab(Canvas* InrCanvas)
 	{
 		ImGui::SetWindowPos(
 			ImVec2(
-				static_cast<float>(InrCanvas->GetWidth()) - static_cast<float>(InrCanvas->GetWidth()) * 0.166f,
-				18.f));
+				static_cast<float>(IN_pCanvas->GetWidth()) - static_cast<float>(IN_pCanvas->GetWidth()) * 0.166f,
+				0.f));
 
 		ImGui::SetWindowSize(
 			ImVec2(
-			static_cast<float>(InrCanvas->GetWidth()) * 0.166f,
-			static_cast<float>(InrCanvas->GetHeight()) * 0.667f));
+			static_cast<float>(IN_pCanvas->GetWidth()) * 0.166f,
+			static_cast<float>(IN_pCanvas->GetHeight()) * 0.667f));
 
 		if(ImGui::BeginTabBar("OutlineTab"))
 		{
@@ -158,21 +182,21 @@ void GUIOutlineTab(Canvas* InrCanvas)
 		if(ImGui::BeginListBox(
 			"OutlineList",
 			ImVec2(
-				static_cast<float>(InrCanvas->GetWidth()) * 0.166f,
-				static_cast<float>(InrCanvas->GetHeight()) * 0.667f)))
+				static_cast<float>(IN_pCanvas->GetWidth()) * 0.166f,
+				static_cast<float>(IN_pCanvas->GetHeight()) * 0.667f)))
 		{
 
-			bool is_selected = false;
+			bool bIsSelected = false;
 
 			for (int n = 0; n < IM_ARRAYSIZE(ctest); n++)
 			{
-				is_selected = (Index == n);
-				
-				if (ImGui::Selectable(ctest[n], is_selected))
-					Index = n;
+				bIsSelected = (iIndex == n);
+
+				if (ImGui::Selectable(ctest[n], bIsSelected))
+					iIndex = n;
 
 				// Set the initial focus when opening the combo (scrolling + keyboard navigation focus)
-				if (is_selected)
+				if (bIsSelected)
 					ImGui::SetItemDefaultFocus();
 			}
 			ImGui::EndListBox();
@@ -182,15 +206,15 @@ void GUIOutlineTab(Canvas* InrCanvas)
 	}
 }
 
-void GUIAssetTab(Canvas* InrCanvas)
+void GUIAssetTab(Canvas* IN_pCanvas)
 {
 
-	bool IsMainCanvasVisible = true;
+	bool bIsMainCanvasVisible = true;
 
 	//Asset Browser Tab
-	if(ImGui::Begin("Asset Browser Tab", 
-	&IsMainCanvasVisible,
-	ImGuiWindowFlags_NoCollapse | 
+	if(ImGui::Begin("Asset Browser Tab",
+	&bIsMainCanvasVisible,
+	ImGuiWindowFlags_NoCollapse |
 	ImGuiWindowFlags_NoResize |
 	ImGuiWindowFlags_NoDecoration |
 	ImGuiWindowFlags_NoMove |
@@ -199,12 +223,12 @@ void GUIAssetTab(Canvas* InrCanvas)
 		ImGui::SetWindowPos(
 			ImVec2(
 				0.f,
-				static_cast<float>(InrCanvas->GetHeight()) * 0.667f + 18.f));
+				static_cast<float>(IN_pCanvas->GetHeight()) * 0.667f));
 
 		ImGui::SetWindowSize(
 			ImVec2(
-			static_cast<float>(InrCanvas->GetWidth()),
-			static_cast<float>(InrCanvas->GetHeight()) * 0.333f - 18.f));
+			static_cast<float>(IN_pCanvas->GetWidth()),
+			static_cast<float>(IN_pCanvas->GetHeight()) * 0.333f));
 
 		ImGui::Text("Asset TAB");
 
@@ -212,7 +236,7 @@ void GUIAssetTab(Canvas* InrCanvas)
 	}
 }
 
-bool GUISetupStyle(Canvas* InrCanvas)
+bool GUISetupStyle(Canvas* IN_pCanvas)
 {
 	ImGuiStyle& rStyle = ImGui::GetStyle();
 
@@ -232,40 +256,46 @@ bool GUISetupStyle(Canvas* InrCanvas)
 }
 
 
-void SetupRenderer(Renderer* InrRenderer)
+void SetupRenderer(Renderer* IN_pRenderer)
 {
-	InrRenderer->EnableMode(EGLEnable::EGLE_DepthTest, true);
-	InrRenderer->EnableMode(EGLEnable::EGLE_StencilTest, true);
-	InrRenderer->EnableMode(EGLEnable::EGLE_CullFace, true);
-	InrRenderer->EnableMode(EGLEnable::EGLE_ProgramPointSize, true);
+	IN_pRenderer->EnableMode(EEnableMode::K_ENABLE_MODE_DEPTH_TEST, true);
+	IN_pRenderer->EnableMode(EEnableMode::K_ENABLE_MODE_STENCIL_TEST, true);
+	IN_pRenderer->EnableMode(EEnableMode::K_ENABLE_MODE_CULL_FACE, true);
+	IN_pRenderer->EnableMode(EEnableMode::K_ENABLE_MODE_PROGRAM_POINT_SIZE, true);
 
 	glPointSize(10);
 
-	InrRenderer->SetCullFace(EGLCullFace::EGLCF_Back);
+	IN_pRenderer->SetCullFace(ECullFace::K_CULL_BACK);
 
-	InrRenderer->EnableDepthMask(true);
-	InrRenderer->SetDepthFunc(EGLFunc::EGLDF_Less);
+	IN_pRenderer->EnableDepthMask(true);
+	IN_pRenderer->SetDepthFunc(EFunc::K_FUNC_LESS);
 
-	InrRenderer->SetStencilMask(0xFF);
-	InrRenderer->SetStencilFunc(EGLFunc::EGLDF_GEqual, 1, 0xFF);
+	IN_pRenderer->SetStencilMask(0xFF);
+	IN_pRenderer->SetStencilFunc(EFunc::K_FUNC_GEQUAL, 1, 0xFF);
 
-	InrRenderer->SetStencilOp(EGLStencilOp::EGLSO_Keep);
+	IN_pRenderer->SetStencilOp(EStencilOp::K_STENCIL_KEEP);
 
-	InrRenderer->SetPolygonMode(EGLCullFace::EGLCF_FrontAndBack, EGLPolygonMode::EGLP_Fill);
+	IN_pRenderer->SetPolygonMode(ECullFace::K_CULL_FRONT_AND_BACK, EPolygonMode::K_POLY_MODE_FILL);
 
-	InrRenderer->SetClearColor(.2f * 0.3f, .4f * 0.3f, .3f * 0.3f, 1.f);
+	IN_pRenderer->SetClearColor(.2f * 0.3f, .4f * 0.3f, .3f * 0.3f, 1.f);
 
-	InrRenderer->SetClearBuffer(EGLClearBuffer::EGLC_ColorBufferBit | EGLClearBuffer::EGLC_DepthBufferBit | EGLClearBuffer::EGLC_StencilBufferBit);
+	IN_pRenderer->SetClearBuffer(
+		EClearBuffer::K_CLEAR_BUFFER_COLOR_BIT |
+		EClearBuffer::K_CLEAR_BUFFER_DEPTH_BIT |
+		EClearBuffer::K_CLEAR_BUFFER_STENCIL_BIT);
 
 }
 
 void OnMouseScroll()
 {
-	SMouseScrollInputFrame rMouseScrollInput = InputManager::GetInstance()->GetMouseScrollInputFrame();
+	SMouseScrollInputFrame rMouseScrollInput = ManagerInput::GetInstance()->GetMouseScrollInputFrame();
 
-	ImGui_ImplGlfw_ScrollCallback(InputManager::GetCurrentWindow(), rMouseScrollInput.dScrollX, rMouseScrollInput.dScrollY);
+	ImGui_ImplGlfw_ScrollCallback(
+		ManagerInput::GetCurrentWindow(),
+		rMouseScrollInput.dScrollX,
+		rMouseScrollInput.dScrollY);
 
-	rMainCamera.SetFOV(rMainCamera.GetFOV() - static_cast<float>(rMouseScrollInput.dScrollY));
+	rMainCamera.SetFOV(rMainCamera.GetFOV() - static_cast<float>(rMouseScrollInput.dScrollY) * fDeltaTime);
 
 	if (rMainCamera.GetFOV() < 1.0f)
 		rMainCamera.SetFOV(1.0f);
@@ -275,123 +305,85 @@ void OnMouseScroll()
 
 void OnMouseMove()
 {
-	SMouseMotionInputFrame rMouseMotion = InputManager::GetInstance()->GetMouseMotionInputFrame();
+	SMouseMotionInputFrame rMouseMotion = ManagerInput::GetInstance()->GetMouseMotionInputFrame();
 
-	ImGui_ImplGlfw_CursorPosCallback(InputManager::GetCurrentWindow(), rMouseMotion.dXPos, rMouseMotion.dYPos);
+	ImGui_ImplGlfw_CursorPosCallback(
+		ManagerInput::GetCurrentWindow(),
+		rMouseMotion.dXPos,
+		rMouseMotion.dYPos);
 
 	const float XPos = static_cast<float>(rMouseMotion.dXPos);
 	const float YPos = static_cast<float>(rMouseMotion.dYPos);
 
-	if (FirstMouse)
+	if (bIsFirstMouse)
 	{
-		MouseLastX = XPos;
-		MouseLastY = YPos;
-		FirstMouse = false;
+		fMouseLastX = XPos;
+		fMouseLastY = YPos;
+		bIsFirstMouse = false;
 	}
 
-	const float XOffset = (XPos - MouseLastX) * 4.0f * DeltaTime;
-	const float YOffset = (MouseLastY - YPos) * 4.0f * DeltaTime;
+	const float XOffset = (XPos - fMouseLastX) * 4.0f * fDeltaTime;
+	const float YOffset = (fMouseLastY - YPos) * 4.0f * fDeltaTime;
 
-	MouseLastX = XPos;
-	MouseLastY = YPos;
+	fMouseLastX = XPos;
+	fMouseLastY = YPos;
 
 	rMainCamera.AddYaw(XOffset);
 	rMainCamera.AddPitch(YOffset);
 }
 
-void MoveCameraForwards()
-{
-	rMainCamera.TravelForwards(1.0f * DeltaTime);
-}
-
-void MoveCameraBackwards()
-{
-	rMainCamera.TravelForwards(-1.0f * DeltaTime);
-}
-
-void MoveCameraLeftwards()
-{
-	rMainCamera.TravelSideways(-1.0f * DeltaTime);
-}
-
-void MoveCameraRightwards()
-{
-	rMainCamera.TravelSideways(1.0f * DeltaTime);
-}
-
-void ExecuteInputManager(int Stop)
-{
-	while(Stop)
-	{
-		InputManager::GetInstance()->ProcessInput();
-	}
-}
+void MoveCameraForwards() {	rMainCamera.TravelForwards(1.0f * fDeltaTime); }
+void MoveCameraBackwards() { rMainCamera.TravelForwards(-1.0f * fDeltaTime); }
+void MoveCameraLeftwards() { rMainCamera.TravelSideways(-1.0f * fDeltaTime); }
+void MoveCameraRightwards() { rMainCamera.TravelSideways(1.0f * fDeltaTime); }
 
 int main(int argc, char **argv)
 {
-	try 
-	{
-		App* rKronosApp = new App(argc, argv);
 
-		Canvas* rMainCanvas = new Canvas(CanvasWidth, CanvasHeight, "Kronos Engine");
+	try
+	{
+
+	    glfwSetErrorCallback(GLFWErrorHandler);
+
+		App *rKronosApp = new App(argc, argv);
+
+
+		Canvas* rMainCanvas = new Canvas(I_CANVAS_WIDTH, I_CANVAS_HEIGHT, "Kronos Engine");
 
 		if (rKronosApp->Init(rMainCanvas))
 		{
 			rGlobalLog.WriteAndDisplay("OpenGL Driver version: " + rKronosApp->GetOpenglVersion());
 			rGlobalLog.WriteAndDisplay("OpenGL Loaded version: " + rKronosApp->GetGladVersion());
 			rGlobalLog.WriteAndDisplay("GLFW version: " + rKronosApp->GetGLFWVersion());
-			rGlobalLog.WriteAndDisplay("Imgui version: " + rKronosApp->GetImguiVersion());
 			rGlobalLog.WriteAndDisplay("Assimp version: " + rKronosApp->GetAssimpVersion());
 			rGlobalLog.WriteAndDisplay("GLM Version: " + rKronosApp->GetGLMVersion());
+			rGlobalLog.WriteAndDisplay("Imgui version: " + rKronosApp->GetImguiVersion());
 
 			rMainCamera.SetMinRotation(vec3(-360.0f, -89.0f, -360.0f));
 			rMainCamera.SetMaxRotation(vec3(360.0f, 89.0f, 360.0f));
 
 			GUISetupStyle(rMainCanvas);
 
-			glViewport(
-				rMainCanvas->GetWidth()*0.166,
-				rMainCanvas->GetHeight()*0.333,
-				rMainCanvas->GetWidth() - rMainCanvas->GetWidth()*0.333,
-				rMainCanvas->GetHeight()*0.667);
-			
-			
-			//glfwSetCursorPosCallback(rMainCanvas->GetCanvas(), MouseCallback);
-			//glfwSetScrollCallback(rMainCanvas->GetCanvas(), ScrollCallback);
-			
-			GLint nrAttributes;
-			glGetIntegerv(GL_MAX_VERTEX_ATTRIBS, &nrAttributes);
-			
-			rGlobalLog.WriteAndDisplay("Maximum nr if vertex attributes supported: " + to_string(nrAttributes));
+			GLint iNRAttributes;
+			glGetIntegerv(GL_MAX_VERTEX_ATTRIBS, &iNRAttributes);
 
-			Texture* FrameBufferTexture = new Texture(
-				rMainCanvas->GetWidth(),
-				rMainCanvas->GetHeight(),
-				ETextureType::ETT_Albedo,
-				EGLTextureDataType::EGLTDT_Texture2D,
-				EGLTextureSlot::EGLTS_Slot0,
-				EGLTextureFormat::EGLTF_RGB);
+			rGlobalLog.WriteAndDisplay("Maximum nr if vertex attributes supported: " + to_string(iNRAttributes));
 
-			Framebuffer* rFramebuffer = new Framebuffer(
-				EGLFramebufferOp::EGLFO_FrameBuffer,
-				EGLFramebufferAttach::EGLFA_Color,
-				EGLFramebufferTex::EGLFT_Texture2D,
-				FrameBufferTexture,
-				0);
 
-			Renderer* rViewportRenderer = new Renderer();
+			Renderer* pViewportRenderer = new Renderer();
 
 			Shader rShaderLight("Resource/Shader/Light.vs", "Resource/Shader/Light.fs");
 			Shader rShaderCubeLight("Resource/Shader/LightColorCube.vs", "Resource/Shader/LightColorCube.fs");
 			Shader rShaderStencil("Resource/Shader/Stencil.vs", "Resource/Shader/Stencil.fs");
+			Shader rSolid("Resource/Shader/Solid.vs", "Resource/Shader/Solid.fs");
 
 
-			SetupRenderer(rViewportRenderer);
+			SetupRenderer(pViewportRenderer);
 
 			glfwSwapInterval(1);
 
 			rMainCamera.SetYaw(-89.0f);
-			
+
 			mat4 View = rMainCamera.GetView();
 			mat4 Projection = rMainCamera.GetProjection();
 			vec3 CameraPosition = -rMainCamera.GetLocation();
@@ -400,16 +392,43 @@ int main(int argc, char **argv)
 
 			GizmoTransform Gizmo = GizmoTransform();
 
-			Gizmo.ConstructGizmo();
+			Gizmo.GenGizmo();
 
-			InputManager::GetInstance()->SetCurrentWindow(rMainCanvas->GetWindow());
+			ManagerInput::GetInstance()->SetCurrentWindow(rMainCanvas->GetWindow());
 
-			InputManager::GetInstance()->BindInput("MoveForwards", EInputKey::EIK_W, EInputState::EIS_Hold, &MoveCameraForwards);
-			InputManager::GetInstance()->BindInput("MoveBackwords", EInputKey::EIK_S, EInputState::EIS_Hold, &MoveCameraBackwards);
-			InputManager::GetInstance()->BindInput("MoveLeftwards", EInputKey::EIK_A, EInputState::EIS_Hold, &MoveCameraLeftwards);
-			InputManager::GetInstance()->BindInput("MoveRightwords", EInputKey::EIK_D, EInputState::EIS_Hold, &MoveCameraRightwards);
-			InputManager::GetInstance()->BindInput("MouseMovement", EDeviceType::EDT_Mouse, &OnMouseMove);
-			InputManager::GetInstance()->BindInput("MouseScroll",EDeviceType::EDT_Mouse, &OnMouseScroll);
+			ManagerInput::GetInstance()->BindInput(
+				"MoveForwards",
+				EInputKey::K_INPUT_KEY_W,
+				EInputState::K_INPUT_STATE_HOLD,
+				&MoveCameraForwards);
+
+			ManagerInput::GetInstance()->BindInput(
+				"MoveBackwords",
+				EInputKey::K_INPUT_KEY_S,
+				EInputState::K_INPUT_STATE_HOLD,
+				&MoveCameraBackwards);
+
+			ManagerInput::GetInstance()->BindInput(
+				"MoveLeftwards",
+				EInputKey::K_INPUT_KEY_A,
+				EInputState::K_INPUT_STATE_HOLD,
+				&MoveCameraLeftwards);
+
+			ManagerInput::GetInstance()->BindInput(
+				"MoveRightwords",
+				EInputKey::K_INPUT_KEY_D,
+				EInputState::K_INPUT_STATE_HOLD,
+				&MoveCameraRightwards);
+
+			ManagerInput::GetInstance()->BindInput(
+				"MouseMovement",
+				EDeviceType::K_DEVICE_TYPE_MOUSE,
+				&OnMouseMove);
+
+			ManagerInput::GetInstance()->BindInput(
+				"MouseScroll",
+				EDeviceType::K_DEVICE_TYPE_MOUSE,
+				&OnMouseScroll);
 
 			//Main loop
 			while (!glfwWindowShouldClose(rMainCanvas->GetWindow()))
@@ -429,7 +448,7 @@ int main(int argc, char **argv)
 				Projection = rMainCamera.GetProjection();
 
 				CameraPosition = -rMainCamera.GetLocation();
-				
+
 				rShaderCubeLight.Use();
 				rShaderCubeLight.SetVec3("ObjectColor", 1.0f, 0.5f, 0.31f);
 				rShaderCubeLight.SetVec3("LightColor", 1.0f, 1.0f, 1.0f);
@@ -441,23 +460,27 @@ int main(int argc, char **argv)
 				rShaderCubeLight.SetMat4("Projection", Projection);
 				rShaderCubeLight.SetMat4("Model", Gizmo.GetTransformMatrix());
 
-				Gizmo.Draw(rShaderCubeLight);
+				rSolid.Use();
+				rSolid.SetMat4("View", View);
+				rSolid.SetMat4("Projection", Projection);
+				rSolid.SetMat4("Model", Gizmo.GetTransformMatrix());
+
+				Gizmo.Draw(rSolid);
 
 				ImGui::Render();
 				ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
-				
+
 				glfwSwapBuffers(rMainCanvas->GetWindow());
-				rViewportRenderer->Clear();
-				InputManager::GetInstance()->ProcessInput();
+				pViewportRenderer->Clear();
+				ManagerInput::GetInstance()->ProcessInput();
 				glfwPollEvents();
 			}
 
-			delete rFramebuffer;
-			delete rViewportRenderer;
+			delete pViewportRenderer;
 		}
 		else
 			return -1;
-		
+
 		delete rMainCanvas;
 		delete rKronosApp;
 

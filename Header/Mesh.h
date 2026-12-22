@@ -3,8 +3,8 @@
 #include <string>
 #include <vector>
 
-#include <glm/glm.hpp>
-#include <glm/gtc/matrix_transform.hpp>
+#include "glm/glm.hpp"
+#include "glm/gtc/matrix_transform.hpp"
 
 #include "Math.h"
 #include "Object.h"
@@ -16,119 +16,119 @@ using std::string, std::vector, std::to_string, std::hash, std::end, std::begin,
 
 using glm::vec4, glm::rotate;
 
-using KronosPrim::uint32, KronosPrim::uint64;
+using Kronos::Primitives::uint32, Kronos::Primitives::uint64;
 
-enum class EGLBufferTarget : uint32
+enum class EBufferTarget : uint32
 {
-	EGLBDT_ArrayBuffer = GL_ARRAY_BUFFER,
-	EGLBDT_AtomicCounterBuffer = GL_ATOMIC_COUNTER_BUFFER,
-	EGLBDT_CopyReadBuffer = GL_COPY_READ_BUFFER,
-	EGLBDT_CopyWriteBuffer = GL_COPY_WRITE_BUFFER,
-	EGLBDT_DispatchIndirectBuffer = GL_DISPATCH_INDIRECT_BUFFER,
-	EGLBDT_DrawIndirectBuffer = GL_DRAW_INDIRECT_BUFFER,
-	EGLBDT_ElementArrayBuffer = GL_ELEMENT_ARRAY_BUFFER,
-	EGLBDT_PixelPackBuffer = GL_PIXEL_PACK_BUFFER,
-	EGLBDT_PixelUnpackBuffer = GL_PIXEL_UNPACK_BUFFER,
-	EGLBDT_QueryBuffer = GL_QUERY_BUFFER,
-	EGLBDT_ShaderStorageBuffer = GL_SHADER_STORAGE_BUFFER,
-	EGLBDT_TextureBuffer = GL_TEXTURE_BUFFER,
-	EGLBDT_TransformFeedbackBuffer = GL_TRANSFORM_FEEDBACK_BUFFER,
-	EGLBDT_UniformBuffer = GL_UNIFORM_BUFFER
+	K_BUFFER_TARGET_ARRAY = GL_ARRAY_BUFFER,
+	K_BUFFER_TARGET_ATOMIC_COUNTER = GL_ATOMIC_COUNTER_BUFFER,
+	K_BUFFER_TARGET_COPY_READ = GL_COPY_READ_BUFFER,
+	K_BUFFER_TARGET_COPY_WRITE = GL_COPY_WRITE_BUFFER,
+	K_BUFFER_TARGET_DISPATCH_INDIRECT = GL_DISPATCH_INDIRECT_BUFFER,
+	K_BUFFER_TARGET_DRAW_INDIRECT = GL_DRAW_INDIRECT_BUFFER,
+	K_BUFFER_TARGET_ELEMENT_ARRAY = GL_ELEMENT_ARRAY_BUFFER,
+	K_BUFFER_TARGET_PIXEL_PACK = GL_PIXEL_PACK_BUFFER,
+	K_BUFFER_TARGET_PIXEL_UNPACK = GL_PIXEL_UNPACK_BUFFER,
+	K_BUFFER_TARGET_QUERY = GL_QUERY_BUFFER,
+	K_BUFFER_TARGET_SHADER_STORAGE = GL_SHADER_STORAGE_BUFFER,
+	K_BUFFER_TARGET_TEXTURE = GL_TEXTURE_BUFFER,
+	K_BUFFER_TARGET_TRANSFORM_FEEDBACK = GL_TRANSFORM_FEEDBACK_BUFFER,
+	K_BUFFER_TARGET_UNIFORM = GL_UNIFORM_BUFFER
 };
 
-enum class EGLBufferTUsage : uint32
+enum class EBufferTexUsage : uint32
 {
-	EGLBDU_StreamDraw = GL_STREAM_DRAW,
-	EGLBDU_StreamRead = GL_STREAM_READ,
-	EGLBDU_StreamCopy = GL_STREAM_COPY,
-	EGLBDU_StaticDraw = GL_STATIC_DRAW,
-	EGLBDU_StaticRead = GL_STATIC_READ,
-	EGLBDU_StaticCopy = GL_STATIC_COPY,
-	EGLBDU_DynamicDraw = GL_DYNAMIC_DRAW,
-	EGLBDU_DynamicRead = GL_DYNAMIC_READ,
-	EGLBDU_DynamicCopy = GL_DYNAMIC_COPY
+	K_BUFFER_TEX_USAGE_STREAM_DRAW = GL_STREAM_DRAW,
+	K_BUFFER_TEX_USAGE_STREAM_READ = GL_STREAM_READ,
+	K_BUFFER_TEX_USAGE_STREAM_COPY = GL_STREAM_COPY,
+	K_BUFFER_TEX_USAGE_STATIC_DRAW = GL_STATIC_DRAW,
+	K_BUFFER_TEX_USAGE_STATIC_READ = GL_STATIC_READ,
+	K_BUFFER_TEX_USAGE_STATIC_COPY = GL_STATIC_COPY,
+	K_BUFFER_TEX_USAGE_DYNAMIC_DRAW = GL_DYNAMIC_DRAW,
+	K_BUFFER_TEX_USAGE_DYNAMIC_READ = GL_DYNAMIC_READ,
+	K_BUFFER_TEX_USAGE_DYNAMIC_COPY = GL_DYNAMIC_COPY
 };
 
-enum class EGLDrawMode : uint32
+enum class EDrawMode : uint32
 {
-	EGLDM_Points = GL_POINTS,
-	EGLDM_LineStrip = GL_LINE_STRIP,
-	EGLDM_LineLoop = GL_LINE_LOOP,
-	EGLDM_Lines = GL_LINES,
-	EGLDM_LineStripAdjacency = GL_LINE_STRIP_ADJACENCY,
-	EGLDM_LinesAdjacency = GL_LINES_ADJACENCY,
-	EGLDM_TriangleStrip = GL_TRIANGLE_STRIP,
-	EGLDM_TriangleFan = GL_TRIANGLE_FAN,
-	EGLDM_Triangles = GL_TRIANGLES,
-	EGLDM_TriangleStripAdjacency = GL_TRIANGLE_STRIP_ADJACENCY,
-	EGLDM_TrianglesAdjacency = GL_TRIANGLES_ADJACENCY,
-	EGLDM_Pathes = GL_PATCHES
+	K_DRAW_MODE_POINTS = GL_POINTS,
+	K_DRAW_MODE_LINE_STRIP = GL_LINE_STRIP,
+	K_DRAW_MODE_LINE_LOOP = GL_LINE_LOOP,
+	K_DRAW_MODE_LINES = GL_LINES,
+	K_DRAW_MODE_LINE_STRIP_ADJACENCY = GL_LINE_STRIP_ADJACENCY,
+	K_DRAW_MODE_LINES_ADJACENCY = GL_LINES_ADJACENCY,
+	K_DRAW_MODE_TRIANGLE_STRIP = GL_TRIANGLE_STRIP,
+	K_DRAW_MODE_TRIANGLE_FAN = GL_TRIANGLE_FAN,
+	K_DRAW_MODE_TRIANGLES = GL_TRIANGLES,
+	K_DRAW_MODE_TRIANGLE_STRIP_ADJACENCY = GL_TRIANGLE_STRIP_ADJACENCY,
+	K_DRAW_MODE_TRIANGLES_ADJACENCY = GL_TRIANGLES_ADJACENCY,
+	K_DRAW_MODE_PATHES = GL_PATCHES
 };
 
 
 /** @class MeshBase
 *   @brief Abstract class for geometry mesh.
-*    
+*
 *   Abstract class to manage geometry mesh.
 */
 class MeshBase : public Object3D
 {
 public:
 	/**
-	 * @param InrVertices 
-	 * @param InrIndices 
+	 * @param IN_rVert
+	 * @param IN_rIndices
 	 * @brief Constructor
 	 */
-	MeshBase(vector<SVector>& InrVertices, vector<uint32>& InrIndices);
+	MeshBase(vector<SVector>& IN_rVert, vector<uint32>& IN_rIndices);
 	/**
-	 * @param InrVertices 
-	 * @param InrIndices
-	 * @param InrTextures
+	 * @param IN_rVert
+	 * @param IN_rIndices
+	 * @param IN_rTex
 	 * @brief Constructor
 	 * @deprecated This Will be removed in the future
 	*/
-	MeshBase(vector<SVector>& InrVertices, vector<uint32>& InrIndices, vector<Texture>& InrTextures);
+	MeshBase(vector<SVector>& IN_rVert, vector<uint32>& IN_rIndices, vector<Texture>& IN_rTex);
 	/**
-	 * @param InrBaseMesh
+	 * @param IN_rBaseMesh
 	 * @brief Copy constructor
 	*/
-	MeshBase(MeshBase const& InrBaseMesh);
+	MeshBase(MeshBase const& IN_rBaseMesh);
 	/**
-	 * @param InrBaseMesh
+	 * @param IN_rBaseMesh
 	 * @brief Move Constructor
 	*/
-	MeshBase(MeshBase&& InrBaseMesh);
-	
+	MeshBase(MeshBase&& IN_rBaseMesh);
+
 	virtual ~MeshBase() = 0; //!< @brief Destructor
 
-	constexpr inline void SetDrawMode(EGLDrawMode IneDrawMode);
+	constexpr inline void SetDrawMode(EDrawMode IN_eDrawMode);
 
-	constexpr inline uint32 GetVAO() const;	//!< Get the Vertex Array ID
-	constexpr inline uint32 GetVBO() const; //!< Get the Vertex Buffer ID
-	constexpr inline uint32 GetEBO() const; //!< Get the Element Buffer ID
+	constexpr inline uint32 GetVAO() const;	//!< Get the Vertex Array Object
+	constexpr inline uint32 GetVBO() const; //!< Get the Vertex Buffer Object
+	constexpr inline uint32 GetEBO() const; //!< Get the Element Buffer Object
 
 	inline vector<SVector> GetVertices() const; //!< Get Vertices array
 	inline vector<uint32> GetIndices() const; //!< Get Indices array
 	inline vector<Texture> GetTextures() const; //!< Get Textures array @deprecated This will be removed in the future
 
-	inline EGLDrawMode GetDrawMode() const;
+	inline EDrawMode GetDrawMode() const;
 
-	inline void TranslateOffset(vec3 const& InrVector);
-	inline void RotateOffset(float InfRad, vec3 const& InrVector);
-	inline void ScaleOffset(vec3 const& InrVector);
+	inline void TranslateOffset(vec3 const& IN_rVect);
+	inline void RotateOffset(float IN_fRad, vec3 const& IN_rVect);
+	inline void ScaleOffset(vec3 const& IN_rVect);
 
-	virtual void Draw(Shader& InrShader) = 0; //!< Abstract method, Draw the mesh list
+	virtual void Draw(Shader& IN_rShader) = 0; //!< Abstract method, Draw the mesh list
 
-	inline void Merge(MeshBase const& InrMesh);
+	inline void Merge(MeshBase const& IN_rMesh);
 
 protected:
-	uint32 VAO, VBO, EBO;
+	uint32 iVAO, iVBO, iEBO;
 
-	vector<SVector> rVertices; //!< Vertices Array
+	vector<SVector> rVert; //!< Vertices Array
 	vector<uint32> rIndices; //!< Indices Array
-	vector<Texture> rTextures; //!< Textures Array @deprecated This Will be removed in the future
+	vector<Texture> rTex; //!< Textures Array @deprecated This Will be removed in the future
 
-	EGLDrawMode eDrawMode = EGLDrawMode::EGLDM_Triangles;
+	EDrawMode eDrawMode = EDrawMode::K_DRAW_MODE_TRIANGLES;
 
 	virtual void SetupMesh() = 0; //!< Abstract method, Setup the geometric mesh, runs on construction of object
 
@@ -136,76 +136,74 @@ private:
 	static uint64 iNumMeshes;
 };
 
-constexpr inline void MeshBase::SetDrawMode(EGLDrawMode IneDrawMode) { eDrawMode = IneDrawMode; }
+constexpr inline void MeshBase::SetDrawMode(EDrawMode IN_eDrawMode) { eDrawMode = IN_eDrawMode; }
 
-constexpr inline uint32 MeshBase::GetVAO() const { return VAO; }
-constexpr inline uint32 MeshBase::GetVBO() const { return VBO; }
-constexpr inline uint32 MeshBase::GetEBO() const { return EBO; }
+constexpr inline uint32 MeshBase::GetVAO() const { return iVAO; }
+constexpr inline uint32 MeshBase::GetVBO() const { return iVBO; }
+constexpr inline uint32 MeshBase::GetEBO() const { return iEBO; }
 
-inline vector<SVector> MeshBase::GetVertices() const { return rVertices; }
+inline vector<SVector> MeshBase::GetVertices() const { return rVert; }
 inline vector<uint32> MeshBase::GetIndices() const { return rIndices; }
-inline vector<Texture> MeshBase::GetTextures() const { return rTextures; }
+inline vector<Texture> MeshBase::GetTextures() const { return rTex; }
 
-inline EGLDrawMode MeshBase::GetDrawMode() const { return eDrawMode; }
+inline EDrawMode MeshBase::GetDrawMode() const { return eDrawMode; }
 
-inline void MeshBase::TranslateOffset(vec3 const& InrVector) 
+inline void MeshBase::TranslateOffset(vec3 const& IN_rVect)
 {
 	uint32 i = 0;
 
-	while(i < rVertices.size())
+	while(i < rVert.size())
 	{
-		rVertices[i].rPosition += InrVector;
-		
-		++i;
-	}
-}
-
-inline void MeshBase::RotateOffset(float InfRad, vec3 const& InrVector)
-{
-	uint32 i = 0;
-
-	mat4 MatTest = mat4(1.0f);
-
-	MatTest = glm::rotate(MatTest, InfRad, InrVector);
-
-	while(i < rVertices.size())
-	{
-		rVertices[i].rPosition = MatTest * vec4(rVertices[i].rPosition, 0.f);
+		rVert[i].rPos += IN_rVect;
 
 		++i;
 	}
 }
 
-inline void MeshBase::ScaleOffset(vec3 const& InrVector)
+inline void MeshBase::RotateOffset(float IN_fRad, vec3 const& IN_rVect)
 {
 	uint32 i = 0;
 
-	while(i < rVertices.size())
+	const mat4 MatTest = glm::rotate(mat4(1.0f), IN_fRad, IN_rVect);
+
+	while(i < rVert.size())
 	{
-		rVertices[i].rPosition *= InrVector;
+		rVert[i].rPos = MatTest * vec4(rVert[i].rPos, 0.f);
 
 		++i;
 	}
 }
 
-inline void MeshBase::Merge(MeshBase const& InrMesh)
+inline void MeshBase::ScaleOffset(vec3 const& IN_rVect)
+{
+	uint32 i = 0;
+
+	while(i < rVert.size())
+	{
+		rVert[i].rPos *= IN_rVect;
+
+		++i;
+	}
+}
+
+inline void MeshBase::Merge(MeshBase const& IN_rMesh)
 {
 	uint32 iLoop = 0;
 	//Max index element
 	uint32 iMaxElem = 0;
 
 	//Merge vertices
-	rVertices.insert(end(rVertices), begin(InrMesh.rVertices), end(InrMesh.rVertices));
+	rVert.insert(end(rVert), begin(IN_rMesh.rVert), end(IN_rMesh.rVert));
 
-	rIndices.reserve(InrMesh.rIndices.size());
+	rIndices.reserve(IN_rMesh.rIndices.size());
 
 	iMaxElem = *max_element(begin(rIndices), end(rIndices))+1;
 
 	//Merge indices with offset
-	while(iLoop < InrMesh.rIndices.size())
+	while(iLoop < IN_rMesh.rIndices.size())
 	{
-		rIndices.emplace_back((InrMesh.rIndices[iLoop] + iMaxElem));
-	
+		rIndices.emplace_back((IN_rMesh.rIndices[iLoop] + iMaxElem));
+
 		++iLoop;
 	}
 }
@@ -213,41 +211,41 @@ inline void MeshBase::Merge(MeshBase const& InrMesh)
 /** @class Mesh
 *   @brief class to manages geometry
 *	@todo move the texture array to a material class for better managment
-*    
+*
 *   class to manages geometry
 */
-class Mesh : public MeshBase 
+class Mesh : public MeshBase
 {
 public:
 	/**
-	 * @param InrVertices 
-	 * @param InrIndices
+	 * @param IN_rVert
+	 * @param IN_rIndices
 	 * @brief Constructor
 	 */
-	Mesh(vector<SVector>& InrVertices, vector<uint32>& InrIndices);
+	Mesh(vector<SVector>& IN_rVert, vector<uint32>& IN_rIndices);
 	/**
-	 * @param InrVertices 
-	 * @param InrIndices 
-	 * @param InrTextures
+	 * @param IN_rVert
+	 * @param IN_rIndices
+	 * @param IN_rTex
 	 * @brief Constructor
 	 * @deprecated this constructor will be removed.
 	 */
-	Mesh(vector<SVector>& InrVertices, vector<uint32>& InrIndices, vector<Texture>& InrTextures);
+	Mesh(vector<SVector>& IN_rVert, vector<uint32>& IN_rIndices, vector<Texture>& IN_rTex);
 	/**
-	 * @param InrMesh
+	 * @param IN_rMesh
 	 * @brief Copy constructor
 	 */
-	Mesh(Mesh const& InrMesh);
+	Mesh(Mesh const& IN_rMesh);
 	/**
-	 * @param InrMesh
+	 * @param IN_rMesh
 	 * @brief Move constructor
 	 */
-	Mesh(Mesh&& InrMesh);
+	Mesh(Mesh&& IN_rMesh);
 
-	Mesh operator=(Mesh const& InrMesh);
-	Mesh operator=(Mesh&& InrMesh);
+	Mesh operator=(Mesh const& IN_rMesh);
+	Mesh operator=(Mesh&& IN_rMesh);
 
-	void Draw(Shader& InrShader) override;
+	void Draw(Shader& IN_rShader) override;
 
 	~Mesh();
 
@@ -257,5 +255,5 @@ protected:
 
 	virtual void SetupMesh() override;
 private:
-	
+
 };

@@ -2,24 +2,23 @@
 
 #include <iostream>
 
-#include "MacroUtils.h"
-
 #define __STDC_WANT_LIB_EXT1__ 1
 
+#include "MacroUtils.h"
 #include "Primitives.h"
 #include "FileHandler.h"
 
-using KronosPrim::int32, KronosPrim::uint32;
+using Kronos::Primitives::int32, Kronos::Primitives::uint32;
 using std::cout, std::cerr;
 
 /** @enum ELogSeverity
 * 	@brief enum for log severity*/
 enum class ELogSeverity : uint32
 {
-	ELS_Info = 0,
-	ELS_Warning = 1,
-	ELS_Error = 2,
-	ELS_Critical = 3
+	K_LOG_SEVERITY_INFO = 0,
+	K_LOG_SEVERITY_WARNING = 1,
+	K_LOG_SEVERITY_ERROR = 2,
+	K_LOG_SEVERITY_CRITICAL = 3
 };
 
 /** @class Log
@@ -31,29 +30,29 @@ public:
 	string sLogName = "LogDefault";
 
 	Log();
-	Log(string const& InsLogName);
-	Log(string const& InsLogName, string const& InsFilePath, string const& InsFileName);
-	Log(string const& InsLogName, string const& InsFilePath, string const& InsFileName, int32 IniBitFlagMode);
-	Log(Log&& InrLog) noexcept;
-	Log(Log const& InrLog);
+	Log(string const& IN_sLogName);
+	Log(string const& IN_sLogName, string const& IN_sFilePath, string const& IN_sFileName);
+	Log(string const& IN_sLogName, string const& IN_sFilePath, string const& IN_sFileName, int32 IN_iBitFlagMode);
+	Log(Log&& IN_rLog) noexcept;
+	Log(Log const& IN_rLog);
 
 	~Log();
 
-	Log& operator=(Log const& InrLog) noexcept;
-	Log& operator=(Log&& InrLog) noexcept;
+	Log& operator=(Log const& IN_rLog) noexcept;
+	Log& operator=(Log&& IN_rLog) noexcept;
 
 	//Write to log file at specified file in construction
 	//by default INFO severity level is used
-	bool Write(string const& InsData);
+	bool Write(string const& IN_sData);
 	//version with custom severity
-	bool Write(string const& InsData, ELogSeverity IneLogSeverity);
+	bool Write(string const& IN_sData, ELogSeverity IN_eLogSeverity);
 
 	//Write to log file at specified file in construction
 	//by default INFO severity level is used
 	//dislay to console the log after writing
-	bool WriteAndDisplay(string const& InsData);
+	bool WriteAndDisplay(string const& IN_sData);
 	//version with custom severity
-	bool WriteAndDisplay(string const& InsData, ELogSeverity);
+	bool WriteAndDisplay(string const& IN_sData, ELogSeverity);
 
 	//Read and return buffer string with log message
 	string Read();
@@ -62,10 +61,10 @@ public:
 	void DisplayAll();
 
 	//Translate enum severity level to string
-	void TranslateSeverity(ELogSeverity IneLogSeverity, string& InsTranslatedString);
+	void TranslateSeverity(ELogSeverity IN_eLogSeverity, string& IN_sTranslatedString);
 
 	//Set
-	inline void SetLogName(string const& InsLogName);
+	inline void SetLogName(string const& IN_sLogName);
 
 	//Get
 	inline string GetLogName() const;
@@ -75,10 +74,10 @@ protected:
 
 	#ifdef _WIN32
 	char cErrorMsg[256] = "";
-	#elif defined __linux__
+	#elif defined(__linux__)
 	char* cErrorMsg;
 	#endif
-	
+
 
 	time_t rTime = 0;
 	tm rTimeStruct = tm();
@@ -93,7 +92,7 @@ private:
 
 
 
-inline void Log::SetLogName(string const& InsLogName) { sLogName = InsLogName; }
+inline void Log::SetLogName(string const& IN_sLogName) { sLogName = IN_sLogName; }
 
 
 inline string Log::GetLogName() const { return sLogName; }
